@@ -1,0 +1,321 @@
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>مكتب محاماة برطعة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Heebo:wght@500;700;800&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap">
+<style>
+/* Layout: a deep olive band carries the promise and the rights-check tool side by side;
+   everything below is a quiet single column of stone-coloured sections. */
+:root {
+  --bg: #F2F4F0; --surface: #FFFFFF; --ink: #14231F; --muted: #586862;
+  --band: #123A33; --band-ink: #EEF3EF; --band-muted: #B4C6BF;
+  --accent: #D9A036; --accent-ink: #1B1405; --line: #D5DBD5; --ok: #1F7A5C;
+  --display: "Noto Kufi Arabic", "Heebo", "Segoe UI", Tahoma, sans-serif;
+  --body: "IBM Plex Sans Arabic", "IBM Plex Sans Hebrew", "Segoe UI", Tahoma, sans-serif;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1513; --surface: #15201D; --ink: #E6ECE8; --muted: #9AA9A3;
+  --band: #0F2B26; --band-ink: #EEF3EF; --band-muted: #A9BDB5;
+  --accent: #E0AC48; --accent-ink: #1B1405; --line: #26332F; --ok: #55C29C; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0D1513; --surface: #15201D; --ink: #E6ECE8; --muted: #9AA9A3;
+  --band: #0F2B26; --band-ink: #EEF3EF; --band-muted: #A9BDB5;
+  --accent: #E0AC48; --accent-ink: #1B1405; --line: #26332F; --ok: #55C29C; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.7 }
+[lang="he"] { --display: "Heebo", "Noto Kufi Arabic", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans Hebrew", "IBM Plex Sans Arabic", "Segoe UI", sans-serif }
+h1, h2, h3 { font-family: var(--display); line-height: 1.3; margin: 0; text-wrap: balance }
+p { margin: 0 }
+button { font: inherit; color: inherit; cursor: pointer }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.wrap { max-width: 1080px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+/* band */
+.band { background: var(--band); color: var(--band-ink);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1rem); padding-bottom: 3.5rem }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: .5rem 2.5rem }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.05rem }
+.brand small { display: block; font-family: var(--body); font-weight: 400; color: var(--band-muted); font-size: .85rem }
+.lang { display: flex; border: 1px solid var(--band-muted); border-radius: 999px; overflow: hidden }
+.lang button { background: none; border: 0; padding: .3rem .9rem; color: var(--band-ink); font-size: .9rem }
+.lang button[aria-pressed="true"] { background: var(--band-ink); color: var(--band) ; font-weight: 600 }
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start }
+.hero > * { min-width: 0 }
+.years { font-family: var(--display); font-weight: 800; font-size: clamp(4.5rem, 13vw, 8rem); line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums }
+.years span { font-size: .22em; font-weight: 700; color: var(--band-ink); margin-inline-start: .4em }
+h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 800; margin-top: 1rem }
+.lead { color: var(--band-muted); margin-top: 1rem; max-width: 34em }
+.fields { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; padding: 0; list-style: none }
+.fields li { border: 1px solid color-mix(in srgb, var(--band-muted) 50%, transparent); border-radius: 999px; padding: .15rem .8rem; font-size: .9rem }
+
+/* checker */
+.check { background: var(--surface); color: var(--ink); border-radius: var(--r); padding: 1.5rem; box-shadow: 0 18px 40px -20px rgba(0,0,0,.5) }
+.check h2 { font-size: 1.25rem }
+.check .sub { color: var(--muted); font-size: .92rem; margin-top: .25rem }
+.prog { display: flex; gap: 6px; margin-block: 1.1rem }
+.prog i { flex: 1; height: 4px; border-radius: 2px; background: var(--line) }
+.prog i.on { background: var(--accent) }
+.q { font-weight: 600; margin-bottom: .75rem }
+.opts { display: grid; gap: .5rem }
+.opts button { text-align: start; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem }
+.opts button:hover { border-color: var(--accent) }
+.back { background: none; border: 0; color: var(--muted); padding: .5rem 0; margin-top: .6rem; font-size: .9rem; text-decoration: underline }
+.res h3 { font-size: 1.05rem; color: var(--ok) }
+.res ul { margin: .6rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: .4rem; font-size: .95rem }
+.res .urgent { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); border-radius: 10px; padding: .6rem .8rem; margin-top: .8rem; font-weight: 500; font-size: .95rem }
+.name { width: 100%; margin-top: 1rem; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit }
+.cta { display: block; text-align: center; text-decoration: none; background: var(--accent); color: var(--accent-ink); font-weight: 700; border: 0; border-radius: 10px; padding: .8rem 1rem; margin-top: .7rem; width: 100% }
+.ghost { background: none; border: 1px solid var(--line); color: var(--ink); font-weight: 500 }
+.fine { color: var(--muted); font-size: .8rem; margin-top: .8rem }
+
+/* sections */
+section { padding-block: 3.5rem }
+section + section { border-top: 1px solid var(--line) }
+.sec-h { font-size: 1.6rem; font-weight: 700; margin-bottom: 1.75rem }
+.areas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 3rem }
+.areas h3 { font-size: 1.1rem; margin-bottom: .35rem }
+.areas p, .steps p { color: var(--muted) }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; counter-reset: s; padding: 0; margin: 0; list-style: none }
+.steps li { counter-increment: s; min-width: 0 }
+.steps li::before { content: counter(s); font-family: var(--display); font-weight: 800; font-size: 2rem; color: var(--accent); display: block; line-height: 1.2 }
+.steps h3 { font-size: 1.05rem; margin-block: .3rem }
+.faq { max-width: 44em; display: grid; gap: .6rem }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem }
+summary { font-weight: 600; cursor: pointer }
+details p { color: var(--muted); margin-top: .5rem }
+footer { background: var(--band); color: var(--band-muted); padding-block: 2rem; font-size: .9rem }
+footer strong { color: var(--band-ink); font-family: var(--display) }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 2rem }
+  .areas, .steps { grid-template-columns: 1fr }
+  section { padding-block: 2.5rem }
+}
+</style>
+
+<div id="page" lang="ar" dir="rtl">
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div class="brand"><span data-t="brand"></span><small data-t="brandSub"></small></div>
+    <div class="lang" role="group" aria-label="اللغة / שפה">
+      <button id="lang-ar" type="button" data-lang="ar">العربية</button>
+      <button id="lang-he" type="button" data-lang="he">עברית</button>
+    </div>
+  </div>
+  <div class="hero">
+    <div>
+      <div class="years">30<span data-t="years"></span></div>
+      <h1 data-t="h1"></h1>
+      <p class="lead" data-t="lead"></p>
+      <ul class="fields">
+        <li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li><li data-t="f4"></li>
+      </ul>
+    </div>
+    <div class="check" id="check" aria-live="polite"></div>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <section>
+    <h2 class="sec-h" data-t="areasH"></h2>
+    <div class="areas">
+      <div><h3 data-t="a1h"></h3><p data-t="a1p"></p></div>
+      <div><h3 data-t="a2h"></h3><p data-t="a2p"></p></div>
+      <div><h3 data-t="a3h"></h3><p data-t="a3p"></p></div>
+      <div><h3 data-t="a4h"></h3><p data-t="a4p"></p></div>
+    </div>
+  </section>
+  <section>
+    <h2 class="sec-h" data-t="stepsH"></h2>
+    <ol class="steps">
+      <li><h3 data-t="s1h"></h3><p data-t="s1p"></p></li>
+      <li><h3 data-t="s2h"></h3><p data-t="s2p"></p></li>
+      <li><h3 data-t="s3h"></h3><p data-t="s3p"></p></li>
+    </ol>
+  </section>
+  <section>
+    <h2 class="sec-h" data-t="faqH"></h2>
+    <div class="faq">
+      <details><summary data-t="q1"></summary><p data-t="r1"></p></details>
+      <details><summary data-t="q2"></summary><p data-t="r2"></p></details>
+      <details><summary data-t="q3"></summary><p data-t="r3"></p></details>
+      <details><summary data-t="q4"></summary><p data-t="r4"></p></details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p><strong data-t="brand"></strong> · <span data-t="addr"></span></p>
+  <p data-t="disc"></p>
+</div></footer>
+</div>
+
+<script>
+// ---- Office details: fill these in ----
+const CONFIG = {
+  whatsapp: "",            // digits only with country code, e.g. "9725XXXXXXXX". Empty = visitor picks the contact.
+  name: { ar: "مكتب محاماة · برطعة", he: "משרד עורכי דין · ברטעה" }
+};
+
+const T = {
+  ar: {
+    brand: CONFIG.name.ar, brandSub: "تأمين وطني · إصابات عمل · حوادث طرق · قوانين العمل",
+    years: "سنة خبرة",
+    h1: "حقّك لا يضيع لأنك لم تعرف أنه موجود",
+    lead: "منذ ثلاثين عامًا نرافق مصابين وعمالًا من وادي عارة والمنطقة أمام التأمين الوطني، شركات التأمين والمحاكم. افحص وضعك في دقيقة، والاستشارة الأولى بدون التزام.",
+    f1: "تأمين وطني", f2: "إصابات عمل", f3: "حوادث طرق", f4: "قوانين العمل",
+    areasH: "مجالات عملنا",
+    a1h: "التأمين الوطني", a1p: "مخصّصات العجز العام، الخدمات الخاصة والتنقّل، مرافقة في اللجان الطبية والاستئناف على قراراتها.",
+    a2h: "إصابات العمل", a2p: "الاعتراف بالإصابة، بدل إصابة، نسبة عجز دائمة، ودعوى تعويض ضد المشغّل أو شركة التأمين عند الإهمال.",
+    a3h: "حوادث الطرق", a3p: "تعويض عن الألم والمعاناة، فقدان الدخل ومصاريف العلاج. القانون يعوّض المصاب حتى لو كان هو المذنب في الحادث.",
+    a4h: "قوانين العمل", a4p: "تعويضات الفصل، ساعات إضافية، قسائم راتب ناقصة وحقوق اجتماعية لم تُدفع. نمثّل أيضًا مشغّلين باستشارة ثابتة.",
+    stepsH: "كيف نعمل",
+    s1h: "فحص أوّلي", s1p: "تجيب عن ثلاثة أسئلة وترسلها عبر واتساب. نعود إليك خلال يوم عمل.",
+    s2h: "جمع المستندات", s2p: "نحدّد معك ما يلزم: تقارير طبية، قسائم راتب، نموذج ب.ل 250 أو تقرير الشرطة.",
+    s3h: "إدارة الملف حتى النهاية", s3p: "نقدّم الطلبات، نحضّرك للّجنة الطبية ونمثّلك في المحكمة. تتلقّى تحديثًا في كل مرحلة.",
+    faqH: "أسئلة شائعة",
+    q1: "أُصبت في العمل. ما أول شيء أفعله؟", r1: "توجّه لتلقّي علاج طبي واذكر أن الإصابة حدثت في العمل، واطلب من المشغّل نموذج ب.ل 250. طلب بدل الإصابة يُقدَّم على نموذج ب.ل 211، ويُفضَّل تقديمه خلال 12 شهرًا من يوم الإصابة.",
+    q2: "رفض التأمين الوطني طلبي. هل انتهى الأمر؟", r2: "لا. يمكن الاعتراض على قرار اللجنة الطبية أو تقديم دعوى لمحكمة العمل، لكن المدة محدودة. أرسل لنا كتاب الرفض في أقرب وقت.",
+    q3: "كم تكلّف الاستشارة؟", r3: "الفحص الأوّلي بدون تكلفة. في معظم ملفات الأضرار الجسدية الأتعاب نسبة من المبلغ الذي تحصل عليه فقط، ونتّفق عليها كتابيًا قبل البدء.",
+    q4: "هل يجب أن أحضر إلى المكتب في برطعة؟", r4: "ليس بالضرورة. معظم المستندات تُرسل عبر واتساب، وللمصابين الذين يصعب عليهم التنقّل نصل نحن إليهم.",
+    addr: "برطعة، وادي عارة",
+    disc: "المعلومات في هذه الصفحة عامة ولا تُعتبر استشارة قانونية. كل حالة تُفحص بحسب ظروفها.",
+    cH: "افحص حقوقك في دقيقة", cSub: "ثلاثة أسئلة، بدون تسجيل.",
+    back: "رجوع", restart: "فحص جديد",
+    resH: "هذا ما يستحق الفحص في حالتك",
+    namePh: "الاسم (اختياري)", send: "أرسل التفاصيل عبر واتساب", copy: "انسخ الملخّص", copied: "تم النسخ",
+    fine: "هذا فحص أوّلي عام وليس استشارة قانونية.",
+    msgHead: "مرحبًا، أجريت فحص الحقوق في الموقع:", msgName: "الاسم"
+  },
+  he: {
+    brand: CONFIG.name.he, brandSub: "ביטוח לאומי · תאונות עבודה · תאונות דרכים · דיני עבודה",
+    years: "שנות ניסיון",
+    h1: "זכות לא צריכה ללכת לאיבוד רק כי לא ידעת שהיא קיימת",
+    lead: "שלושים שנה אנחנו מלווים נפגעים ועובדים מוואדי עארה והסביבה מול הביטוח הלאומי, חברות הביטוח ובתי המשפט. בדקו את המצב שלכם בדקה. הייעוץ הראשוני ללא התחייבות.",
+    f1: "ביטוח לאומי", f2: "תאונות עבודה", f3: "תאונות דרכים", f4: "דיני עבודה",
+    areasH: "תחומי העיסוק",
+    a1h: "ביטוח לאומי", a1p: "נכות כללית, שירותים מיוחדים וניידות, ליווי בוועדות רפואיות וערעור על החלטותיהן.",
+    a2h: "תאונות עבודה", a2p: "הכרה בפגיעה, דמי פגיעה, קביעת נכות צמיתה, ותביעת פיצויים נגד המעסיק או המבטח במקרה של רשלנות.",
+    a3h: "תאונות דרכים", a3p: "פיצוי על כאב וסבל, אובדן הכנסה והוצאות רפואיות. החוק מפצה את הנפגע גם אם הוא אשם בתאונה.",
+    a4h: "דיני עבודה", a4p: "פיצויי פיטורים, שעות נוספות, תלושי שכר חסרים וזכויות סוציאליות שלא שולמו. מייצגים גם מעסיקים בליווי שוטף.",
+    stepsH: "איך עובדים איתנו",
+    s1h: "בדיקה ראשונית", s1p: "עונים על שלוש שאלות ושולחים בוואטסאפ. חוזרים אליכם בתוך יום עבודה.",
+    s2h: "איסוף מסמכים", s2p: "מגדירים יחד מה נדרש: מסמכים רפואיים, תלושי שכר, טופס בל/250 או אישור משטרה.",
+    s3h: "ניהול התיק עד הסוף", s3p: "מגישים את התביעות, מכינים אתכם לוועדה הרפואית ומייצגים בבית המשפט. מקבלים עדכון בכל שלב.",
+    faqH: "שאלות נפוצות",
+    q1: "נפגעתי בעבודה. מה הדבר הראשון שעושים?", r1: "פונים לטיפול רפואי ומציינים שהפגיעה אירעה בעבודה, ומבקשים מהמעסיק טופס בל/250. תביעה לדמי פגיעה מוגשת בטופס בל/211, ורצוי להגיש אותה בתוך 12 חודשים מיום הפגיעה.",
+    q2: "הביטוח הלאומי דחה את התביעה שלי. זה הסוף?", r2: "לא. אפשר לערער על החלטת הוועדה הרפואית או להגיש תביעה לבית הדין לעבודה, אבל המועדים קצרים. שלחו לנו את מכתב הדחייה בהקדם.",
+    q3: "כמה עולה הייעוץ?", r3: "הבדיקה הראשונית ללא עלות. ברוב תיקי נזקי הגוף שכר הטרחה הוא אחוז מהסכום שתקבלו בלבד, ומסוכם בכתב לפני שמתחילים.",
+    q4: "חייבים להגיע למשרד בברטעה?", r4: "לא בהכרח. את רוב המסמכים שולחים בוואטסאפ, ולנפגעים שקשה להם להתנייד אנחנו מגיעים הביתה.",
+    addr: "ברטעה, ואדי עארה",
+    disc: "המידע בעמוד זה כללי ואינו מהווה ייעוץ משפטי. כל מקרה נבחן לפי נסיבותיו.",
+    cH: "בדקו את הזכויות שלכם בדקה", cSub: "שלוש שאלות, בלי הרשמה.",
+    back: "חזרה", restart: "בדיקה חדשה",
+    resH: "זה מה שכדאי לבדוק במקרה שלכם",
+    namePh: "שם (לא חובה)", send: "שליחת הפרטים בוואטסאפ", copy: "העתקת הסיכום", copied: "הועתק",
+    fine: "זו בדיקה ראשונית כללית ולא ייעוץ משפטי.",
+    msgHead: "שלום, מילאתי את בדיקת הזכויות באתר:", msgName: "שם"
+  }
+};
+
+const Q = [
+  { id: "topic", ar: "ما الذي حدث؟", he: "מה קרה?", o: [
+    ["work", "أُصبت في العمل أو في الطريق إليه", "נפגעתי בעבודה או בדרך אליה"],
+    ["road", "حادث طرق", "תאונת דרכים"],
+    ["dis", "مرض أو إعاقة تمنعني من العمل", "מחלה או מגבלה שמונעת ממני לעבוד"],
+    ["labor", "فُصلت من العمل أو لم أحصل على حقوقي", "פוטרתי או שלא קיבלתי את הזכויות שלי"]] },
+  { id: "when", ar: "متى حدث ذلك؟", he: "מתי זה קרה?", o: [
+    ["y1", "خلال السنة الأخيرة", "בשנה האחרונה"],
+    ["y3", "قبل سنة إلى 3 سنوات", "לפני שנה עד 3 שנים"],
+    ["y7", "قبل 3 إلى 7 سنوات", "לפני 3 עד 7 שנים"],
+    ["old", "قبل أكثر من 7 سنوات", "לפני יותר מ־7 שנים"]] },
+  { id: "filed", ar: "هل قدّمت طلبًا أو دعوى؟", he: "הגשתם כבר תביעה?", o: [
+    ["no", "لا، لم أفعل شيئًا بعد", "לא, עוד לא עשיתי כלום"],
+    ["wait", "قدّمت وأنتظر الردّ", "הגשתי ואני מחכה לתשובה"],
+    ["rej", "رُفض طلبي أو حصلت على مبلغ قليل", "התביעה נדחתה או שקיבלתי מעט"]] }
+];
+
+const R = {
+  work: { ar: ["الاعتراف بالحادث كإصابة عمل في التأمين الوطني وبدل إصابة عن أيام الغياب.", "تحديد نسبة عجز دائمة ومنحة أو مخصّص شهري.", "دعوى تعويض ضد المشغّل أو شركة التأمين إذا كان هناك إهمال في شروط الأمان."],
+          he: ["הכרה באירוע כפגיעה בעבודה בביטוח הלאומי ודמי פגיעה על ימי ההיעדרות.", "קביעת אחוזי נכות צמיתה ומענק או קצבה חודשית.", "תביעת פיצויים נגד המעסיק או המבטח אם הייתה רשלנות בתנאי הבטיחות."] },
+  road: { ar: ["تعويض من شركة التأمين عن الألم والمعاناة، حتى لو كنت المذنب في الحادث.", "فقدان الدخل ومصاريف العلاج والمواصلات.", "إذا وقع الحادث أثناء العمل أو في الطريق إليه: حقوق إضافية من التأمين الوطني."],
+          he: ["פיצוי מחברת הביטוח על כאב וסבל, גם אם אתם אשמים בתאונה.", "אובדן הכנסה, הוצאות רפואיות ונסיעות.", "אם התאונה אירעה בעבודה או בדרך אליה: זכויות נוספות מהביטוח הלאומי."] },
+  dis:  { ar: ["مخصّص عجز عام من التأمين الوطني.", "مخصّص خدمات خاصة أو تنقّل بحسب الحالة.", "تأمين فقدان القدرة على العمل في صندوق التقاعد أو بوليصة خاصة."],
+          he: ["קצבת נכות כללית מהביטוח הלאומי.", "קצבת שירותים מיוחדים או ניידות, לפי המצב.", "ביטוח אובדן כושר עבודה בקרן הפנסיה או בפוליסה פרטית."] },
+  labor:{ ar: ["تعويضات فصل وبدل إشعار مسبق.", "ساعات إضافية، أيام إجازة ونقاهة لم تُدفع.", "إيداعات تقاعد ناقصة وقسائم راتب غير مطابقة."],
+          he: ["פיצויי פיטורים ודמי הודעה מוקדמת.", "שעות נוספות, ימי חופשה ודמי הבראה שלא שולמו.", "הפקדות חסרות לפנסיה ותלושי שכר שאינם תואמים."] }
+};
+
+function urgent(a, L) {
+  const ar = L === "ar";
+  if (a.filed === "rej") return ar ? "المدة للاعتراض على الرفض محدودة. أرسل لنا كتاب القرار اليوم." : "המועד לערער על דחייה קצר. שלחו לנו את מכתב ההחלטה עוד היום.";
+  if (a.topic === "work" && a.when === "y1" && a.filed === "no") return ar ? "يُفضّل تقديم الطلب للتأمين الوطني خلال 12 شهرًا من يوم الإصابة. لا تؤجّل." : "רצוי להגיש את התביעה לביטוח הלאומי בתוך 12 חודשים מיום הפגיעה. לא לדחות.";
+  if (a.when === "old" && a.topic !== "dis") return ar ? "قد يكون هناك تقادم بعد 7 سنوات. إذا كان المصاب قاصرًا وقت الحادث فالوضع مختلف، ويستحق الفحص." : "ייתכן שחלה התיישנות אחרי 7 שנים. אם הנפגע היה קטין בזמן האירוע המצב שונה, וכדאי לבדוק.";
+  if (a.when === "y7" && a.topic !== "dis") return ar ? "الوقت يقترب من مدة التقادم (7 سنوات في معظم الدعاوى). يُفضّل الفحص قريبًا." : "מתקרבים לתקופת ההתיישנות (7 שנים ברוב התביעות). כדאי לבדוק בקרוב.";
+  return "";
+}
+
+let lang = "ar", step = 0, ans = {};
+try { lang = localStorage.getItem("lang") || "ar" } catch (e) {}
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function summary() {
+  const t = T[lang], lines = [t.msgHead];
+  Q.forEach(q => { const o = q.o.find(o => o[0] === ans[q.id]); if (o) lines.push("• " + q[lang] + " " + o[lang === "ar" ? 1 : 2]) });
+  const n = ($("#visitor-name") || {}).value;
+  if (n && n.trim()) lines.push(t.msgName + ": " + n.trim());
+  return lines.join("\n");
+}
+
+function renderCheck() {
+  const t = T[lang], box = $("#check"), i = lang === "ar" ? 1 : 2;
+  let h = `<h2>${t.cH}</h2><p class="sub">${t.cSub}</p><div class="prog">` +
+    Q.map((_, k) => `<i class="${k < step || step >= Q.length ? "on" : k === step ? "on" : ""}"></i>`).join("") + `</div>`;
+  if (step < Q.length) {
+    const q = Q[step];
+    h += `<p class="q">${q[lang]}</p><div class="opts">` +
+      q.o.map(o => `<button type="button" id="opt-${q.id}-${o[0]}" data-v="${o[0]}">${o[i]}</button>`).join("") + `</div>`;
+    if (step > 0) h += `<button type="button" class="back" id="check-back">${t.back}</button>`;
+  } else {
+    const u = urgent(ans, lang);
+    h += `<div class="res"><h3>${t.resH}</h3><ul>` + R[ans.topic][lang].map(x => `<li>${x}</li>`).join("") + `</ul>` +
+      (u ? `<p class="urgent">${u}</p>` : "") + `</div>` +
+      `<input class="name" id="visitor-name" type="text" autocomplete="name" placeholder="${esc(t.namePh)}" aria-label="${esc(t.namePh)}">` +
+      `<a class="cta" id="send-wa" target="_blank" rel="noopener" href="#">${t.send}</a>` +
+      `<button type="button" class="cta ghost" id="copy-sum">${t.copy}</button>` +
+      `<button type="button" class="back" id="check-restart">${t.restart}</button><p class="fine">${t.fine}</p>`;
+  }
+  box.innerHTML = h;
+  const wa = $("#send-wa");
+  if (wa) {
+    const upd = () => wa.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(summary());
+    upd(); $("#visitor-name").addEventListener("input", upd);
+  }
+}
+
+$("#check").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.v) { ans[Q[step].id] = b.dataset.v; step++; renderCheck() }
+  else if (b.id === "check-back") { step--; renderCheck() }
+  else if (b.id === "check-restart") { step = 0; ans = {}; renderCheck() }
+  else if (b.id === "copy-sum") {
+    const done = () => { b.textContent = T[lang].copied; setTimeout(() => b.textContent = T[lang].copy, 1600) };
+    (navigator.clipboard ? navigator.clipboard.writeText(summary()) : Promise.reject()).then(done).catch(() => {
+      const ta = document.createElement("textarea"); ta.value = summary(); ta.style.cssText = "width:100%;margin-top:.6rem;min-height:7rem";
+      b.after(ta); ta.select();
+    });
+  }
+});
+
+function setLang(l) {
+  lang = l; try { localStorage.setItem("lang", l) } catch (e) {}
+  const p = $("#page"); p.lang = l; p.dir = "rtl";
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = T[l][el.dataset.t]);
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  renderCheck();
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(lang === "he" ? "he" : "ar");
+</script>
