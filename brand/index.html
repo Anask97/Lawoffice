@@ -5,17 +5,17 @@
 <style>
 /* Layout: one reading column; an olive opening band, then numbered chapters of the plan. */
 :root {
-  --bg: #F2F4F0; --surface: #FFFFFF; --ink: #14231F; --muted: #586862; --line: #D5DBD5;
-  --olive: #123A33; --olive-ink: #EEF3EF; --olive-muted: #B4C6BF; --gold: #D9A036; --gold-soft: #F4E6C8; --gold-ink: #1B1405;
+  --bg: #F4F5F7; --surface: #FFFFFF; --ink: #141B2B; --muted: #5A6478; --line: #D7DBE3;
+  --olive: #17284A; --olive-ink: #EEF1F7; --olive-muted: #B7C0D3; --gold: #D27850; --gold-soft: #F6E2D6; --gold-ink: #1B1405;
   --display: "Heebo", "Noto Kufi Arabic", system-ui, sans-serif;
   --body: "IBM Plex Sans Hebrew", "Heebo", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0D1513; --surface: #15201D; --ink: #E6ECE8; --muted: #9AA9A3; --line: #26332F;
-  --olive: #0F2B26; --olive-ink: #EEF3EF; --olive-muted: #A9BDB5; --gold: #E0AC48; --gold-soft: #3A2F18; --gold-ink: #1B1405; color-scheme: dark } }
+  --bg: #0B1020; --surface: #131A2B; --ink: #E6E9F0; --muted: #9AA3B5; --line: #252D40;
+  --olive: #111C33; --olive-ink: #EEF1F7; --olive-muted: #AFB9CE; --gold: #E08A62; --gold-soft: #3A2419; --gold-ink: #1B1405; color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #0D1513; --surface: #15201D; --ink: #E6ECE8; --muted: #9AA9A3; --line: #26332F;
-  --olive: #0F2B26; --olive-ink: #EEF3EF; --olive-muted: #A9BDB5; --gold: #E0AC48; --gold-soft: #3A2F18; --gold-ink: #1B1405; color-scheme: dark }
+  --bg: #0B1020; --surface: #131A2B; --ink: #E6E9F0; --muted: #9AA3B5; --line: #252D40;
+  --olive: #111C33; --olive-ink: #EEF1F7; --olive-muted: #AFB9CE; --gold: #E08A62; --gold-soft: #3A2419; --gold-ink: #1B1405; color-scheme: dark }
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.75 }
 h1, h2, h3 { font-family: var(--display); line-height: 1.3; margin: 0; text-wrap: balance }
@@ -53,8 +53,8 @@ ul.tick li::before { content: ""; position: absolute; inset-inline-start: 0; top
 .sw div { height: 64px }
 .sw p { padding: .5rem .7rem; font-size: .85rem }
 .sw code { color: var(--muted); font-size: .8rem }
-.seal { width: 96px; height: 96px; border-radius: 50%; background: #123A33; display: grid; place-items: center; flex-shrink: 0 }
-.seal span { width: 84px; height: 84px; border-radius: 50%; border: 1.5px solid #D9A036; display: grid; place-items: center; color: #D9A036; font: 800 2.6rem/1 "Noto Kufi Arabic", "Heebo", sans-serif }
+.seal { width: 96px; height: 96px; border-radius: 50%; background: #17284A; display: grid; place-items: center; flex-shrink: 0 }
+.seal span { width: 84px; height: 84px; border-radius: 50%; border: 1.5px solid #D27850; display: grid; place-items: center; color: #D27850; font: 800 2.6rem/1 "Noto Kufi Arabic", "Heebo", sans-serif }
 .logo-row { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap }
 .logo-row .names b { font-family: var(--display); font-size: 1.4rem; display: block }
 .type { display: grid; gap: .5rem }
@@ -81,7 +81,7 @@ tr:last-child td { border-bottom: 0 }
 .phase b { font-family: var(--display); color: var(--olive) }
 :root[data-theme="dark"] .phase b { color: var(--gold) }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .phase b { color: var(--gold) } }
-.done li::before { background: #1F7A5C }
+.done li::before { background: #2E6FB0 }
 footer { padding-block: 2rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line) }
 @media (max-width: 760px) {
   .thesis, .grid2, .grid3, .facts, .dodont { grid-template-columns: 1fr }
@@ -132,13 +132,13 @@ footer { padding-block: 2rem; color: var(--muted); font-size: .85rem; border-top
     <div class="seal"><span style="font-family:Heebo">כ</span></div>
     <div class="names"><b>מוניר כבהא · עורכי דין</b><b style="font-family:'Noto Kufi Arabic'">منير كبها · محامون</b><span class="muted">ברטעה · מאז 1996</span></div>
   </div>
-  <p class="muted" style="margin-block:1rem 1.25rem">החותם הוא עיגול זית עם טבעת ואות בזהב, ערבית או עברית לפי השפה. הוא מתאים לשלט, לחותמת על מסמכים, לפרופיל בוואטסאפ ובפייסבוק ולאייקון של האתר. כדאי שמעצב גרפי יהפוך אותו ללוגו סופי. זו נקודת מוצא, לא לוגו גמור.</p>
+  <p class="muted" style="margin-block:1rem 1.25rem">החותם הוא עיגול כחול לילה עם טבעת ואות בנחושת, ערבית או עברית לפי השפה. הוא מתאים לשלט, לחותמת על מסמכים, לפרופיל בוואטסאפ ובפייסבוק ולאייקון של האתר. כדאי שמעצב גרפי יהפוך אותו ללוגו סופי. זו נקודת מוצא, לא לוגו גמור.</p>
   <div class="swatches">
-    <div class="sw"><div style="background:#123A33"></div><p>ירוק זית<br><code>#123A33</code></p></div>
-    <div class="sw"><div style="background:#D9A036"></div><p>זהב פליז<br><code>#D9A036</code></p></div>
-    <div class="sw"><div style="background:#F2F4F0"></div><p>אבן<br><code>#F2F4F0</code></p></div>
-    <div class="sw"><div style="background:#14231F"></div><p>דיו<br><code>#14231F</code></p></div>
-    <div class="sw"><div style="background:#586862"></div><p>אפור זית<br><code>#586862</code></p></div>
+    <div class="sw"><div style="background:#17284A"></div><p>כחול לילה<br><code>#17284A</code></p></div>
+    <div class="sw"><div style="background:#D27850"></div><p>נחושת<br><code>#D27850</code></p></div>
+    <div class="sw"><div style="background:#F4F5F7"></div><p>נייר<br><code>#F4F5F7</code></p></div>
+    <div class="sw"><div style="background:#141B2B"></div><p>דיו<br><code>#141B2B</code></p></div>
+    <div class="sw"><div style="background:#5A6478"></div><p>אפור פלדה<br><code>#5A6478</code></p></div>
   </div>
   <div class="grid2" style="margin-top:1.5rem">
     <div class="card type"><span class="muted" style="font-size:.85rem">כותרות בעברית: Heebo · טקסט: IBM Plex Sans Hebrew</span><span class="t1">הזכות שלך לא הולכת לאיבוד</span></div>
