@@ -1,0 +1,224 @@
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>תוכנית צמיחה למשרד כבהא</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;700;800&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=Noto+Kufi+Arabic:wght@700&display=swap">
+<style>
+/* Layout: one reading column; an olive opening band, then numbered chapters of the plan. */
+:root {
+  --bg: #F2F4F0; --surface: #FFFFFF; --ink: #14231F; --muted: #586862; --line: #D5DBD5;
+  --olive: #123A33; --olive-ink: #EEF3EF; --olive-muted: #B4C6BF; --gold: #D9A036; --gold-soft: #F4E6C8; --gold-ink: #1B1405;
+  --display: "Heebo", "Noto Kufi Arabic", system-ui, sans-serif;
+  --body: "IBM Plex Sans Hebrew", "Heebo", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1513; --surface: #15201D; --ink: #E6ECE8; --muted: #9AA9A3; --line: #26332F;
+  --olive: #0F2B26; --olive-ink: #EEF3EF; --olive-muted: #A9BDB5; --gold: #E0AC48; --gold-soft: #3A2F18; --gold-ink: #1B1405; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0D1513; --surface: #15201D; --ink: #E6ECE8; --muted: #9AA9A3; --line: #26332F;
+  --olive: #0F2B26; --olive-ink: #EEF3EF; --olive-muted: #A9BDB5; --gold: #E0AC48; --gold-soft: #3A2F18; --gold-ink: #1B1405; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.75 }
+h1, h2, h3 { font-family: var(--display); line-height: 1.3; margin: 0; text-wrap: balance }
+p { margin: 0 }
+a { color: inherit }
+.wrap { max-width: 980px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.band { background: var(--olive); color: var(--olive-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 3rem); padding-bottom: 3rem }
+.eyebrow { font-size: .85rem; font-weight: 600; letter-spacing: .04em; color: var(--gold) }
+.band h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800; margin-top: .5rem }
+.band .lead { color: var(--olive-muted); margin-top: 1rem; max-width: 40em; font-size: 1.1rem }
+.thesis { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem }
+.thesis > div { border: 1px solid color-mix(in srgb, var(--olive-muted) 35%, transparent); border-radius: 12px; padding: 1.1rem 1.2rem; min-width: 0 }
+.thesis b { display: block; font-family: var(--display); color: var(--gold); font-size: 1.05rem }
+.thesis span { color: var(--olive-muted); font-size: .95rem }
+section { padding-block: 3rem }
+section + section { border-top: 1px solid var(--line) }
+.ch { display: flex; align-items: baseline; gap: .8rem; margin-bottom: 1.25rem }
+.ch i { font-style: normal; font-family: var(--display); font-weight: 800; color: var(--gold); font-size: 1.6rem; font-variant-numeric: tabular-nums }
+.ch h2 { font-size: clamp(1.4rem, 3.4vw, 1.9rem); font-weight: 800 }
+.prose { display: grid; gap: .9rem; max-width: 46em }
+.muted { color: var(--muted) }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem }
+.grid2 > *, .grid3 > * { min-width: 0 }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem }
+.card h3 { font-size: 1.1rem; margin-bottom: .4rem }
+.card.feat { background: var(--olive); color: var(--olive-ink); border-color: var(--olive) }
+.card.feat .muted { color: var(--olive-muted) }
+.price { font-family: var(--display); font-weight: 700; color: var(--gold); margin-top: .6rem }
+ul.tick { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .35rem }
+ul.tick li { padding-inline-start: 1.3rem; position: relative }
+ul.tick li::before { content: ""; position: absolute; inset-inline-start: 0; top: .7em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--gold) }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .75rem }
+.sw { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--surface) }
+.sw div { height: 64px }
+.sw p { padding: .5rem .7rem; font-size: .85rem }
+.sw code { color: var(--muted); font-size: .8rem }
+.seal { width: 96px; height: 96px; border-radius: 50%; background: #123A33; display: grid; place-items: center; flex-shrink: 0 }
+.seal span { width: 84px; height: 84px; border-radius: 50%; border: 1.5px solid #D9A036; display: grid; place-items: center; color: #D9A036; font: 800 2.6rem/1 "Noto Kufi Arabic", "Heebo", sans-serif }
+.logo-row { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap }
+.logo-row .names b { font-family: var(--display); font-size: 1.4rem; display: block }
+.type { display: grid; gap: .5rem }
+.type .t1 { font: 800 2rem/1.2 "Heebo", sans-serif }
+.type .t2 { font: 700 1.7rem/1.3 "Noto Kufi Arabic", sans-serif }
+.dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+.dodont > div { min-width: 0 }
+.dodont h3 { font-size: 1rem; margin-bottom: .4rem }
+.bad { color: #A33A2B }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem }
+.fact { border-top: 3px solid var(--olive); padding-top: .8rem; min-width: 0 }
+.fact b { display: block; font-family: var(--display); font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums }
+.fact span { font-size: .92rem; color: var(--muted) }
+.src { font-size: .78rem; color: var(--muted); word-break: break-word }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface) }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; min-width: 560px }
+th, td { text-align: start; padding: .7rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top }
+th { color: var(--muted); font-weight: 600; font-size: .85rem }
+tr:last-child td { border-bottom: 0 }
+.note { background: var(--gold-soft); border-radius: 10px; padding: .9rem 1.1rem }
+.timeline { display: grid; gap: 1rem }
+.phase { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; align-items: start }
+.phase > div { min-width: 0 }
+.phase b { font-family: var(--display); color: var(--olive) }
+:root[data-theme="dark"] .phase b { color: var(--gold) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .phase b { color: var(--gold) } }
+.done li::before { background: #1F7A5C }
+footer { padding-block: 2rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line) }
+@media (max-width: 760px) {
+  .thesis, .grid2, .grid3, .facts, .dodont { grid-template-columns: 1fr }
+  .phase { grid-template-columns: 1fr; gap: .2rem }
+}
+</style>
+
+<div dir="rtl" lang="he">
+<header class="band"><div class="wrap">
+  <p class="eyebrow">תוכנית עבודה · דצמבר 2026</p>
+  <h1>משרד עורכי דין מוניר כבהא: ממשרד של אדם אחד למשרד בוטיק</h1>
+  <p class="lead">30 שנה של מוניטין בביטוח לאומי, תאונות ודיני עבודה הם הבסיס. ההצעה היא להוסיף לו זרוע שנייה של שירות לעסקים, ולבנות את שתיהן כך שהמשרד יעבוד גם כשאבא לא בחדר.</p>
+  <div class="thesis">
+    <div><b>זרוע 1: נזקי גוף וזכויות</b><span>התחום שאבא מכיר הכי טוב. תיקים גדולים, שכר טרחה באחוזים, מגיעים מהפניות.</span></div>
+    <div><b>זרוע 2: עסקים</b><span>הכנסה חודשית קבועה (ריטיינר) מעסקים, מעסיקים, קבלנים ועסקים משפחתיים בוואדי עארה ובכל הארץ.</span></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<section>
+  <div class="ch"><i>1</i><h2>מה כבר נעשה באתר</h2></div>
+  <p class="muted" style="margin-bottom:1rem">האתר הוא האפליקציה "מגיע לי" ב־Base44, אחרי שינוי מלא. השינויים נשמרו כנקודת שחזור, ועדיין לא פורסמו.</p>
+  <div class="grid2">
+    <div class="card"><h3>נוסף</h3><ul class="tick done">
+      <li>מיתוג חדש: חותם, צבעים, פונטים, ושם המשרד בכל הדפים</li>
+      <li>ערבית ועברית עם מתג שפה. ברירת המחדל ערבית</li>
+      <li>בדיקת תאונות דרכים, שלא הייתה קיימת, כולל התראת התיישנות וחריג קטינים</li>
+      <li>דף "לעסקים" עם שלוש חבילות, כולל חבילת 360, וטופס פנייה</li>
+      <li>דפי תלושי שכר וחיסכון לכל ילד, שקודם הובילו למבוי סתום</li>
+      <li>כפתור וואטסאפ בכל דף, עם סיכום התשובות</li>
+      <li>מסך ניהול פניות בכתובת /admin: סטטוס, הערות, דחיפות</li>
+    </ul></div>
+    <div class="card"><h3>הוסר או תוקן</h3><ul class="tick">
+      <li>ארבע המלצות לקוח שלא היו אמיתיות, עם סכומים. כללי הלשכה אוסרים המלצות מטעות</li>
+      <li>תמונות עורכי דין שנוצרו ב־AI, והתואר "מומחה"</li>
+      <li>"100% מאובטח" ו"60 שניות"</li>
+      <li>אבטחה: כל מבקר יכול היה לקרוא את כל הפניות עם הפרטים האישיים. עכשיו רק מנהל רואה אותן</li>
+    </ul></div>
+  </div>
+  <p class="note" style="margin-top:1rem">חסר: תשעת השאלונים המפורטים (נכות, סיעוד, לידה וכו') עדיין בעברית בלבד. התרגום שלהם לערבית הוא השלב הבא באתר.</p>
+</section>
+
+<section>
+  <div class="ch"><i>2</i><h2>חבילת המיתוג</h2></div>
+  <div class="logo-row">
+    <div class="seal"><span>ك</span></div>
+    <div class="seal"><span style="font-family:Heebo">כ</span></div>
+    <div class="names"><b>מוניר כבהא · עורכי דין</b><b style="font-family:'Noto Kufi Arabic'">منير كبها · محامون</b><span class="muted">ברטעה · מאז 1996</span></div>
+  </div>
+  <p class="muted" style="margin-block:1rem 1.25rem">החותם הוא עיגול זית עם טבעת ואות בזהב, ערבית או עברית לפי השפה. הוא מתאים לשלט, לחותמת על מסמכים, לפרופיל בוואטסאפ ובפייסבוק ולאייקון של האתר. כדאי שמעצב גרפי יהפוך אותו ללוגו סופי. זו נקודת מוצא, לא לוגו גמור.</p>
+  <div class="swatches">
+    <div class="sw"><div style="background:#123A33"></div><p>ירוק זית<br><code>#123A33</code></p></div>
+    <div class="sw"><div style="background:#D9A036"></div><p>זהב פליז<br><code>#D9A036</code></p></div>
+    <div class="sw"><div style="background:#F2F4F0"></div><p>אבן<br><code>#F2F4F0</code></p></div>
+    <div class="sw"><div style="background:#14231F"></div><p>דיו<br><code>#14231F</code></p></div>
+    <div class="sw"><div style="background:#586862"></div><p>אפור זית<br><code>#586862</code></p></div>
+  </div>
+  <div class="grid2" style="margin-top:1.5rem">
+    <div class="card type"><span class="muted" style="font-size:.85rem">כותרות בעברית: Heebo · טקסט: IBM Plex Sans Hebrew</span><span class="t1">הזכות שלך לא הולכת לאיבוד</span></div>
+    <div class="card type"><span class="muted" style="font-size:.85rem">כותרות בערבית: Noto Kufi Arabic · טקסט: IBM Plex Sans Arabic</span><span class="t2">حقّك لا يضيع</span></div>
+  </div>
+  <h3 style="margin-top:1.75rem;font-size:1.15rem">טון הדיבור</h3>
+  <div class="dodont" style="margin-top:.6rem">
+    <div class="card"><h3>כן</h3><ul class="tick"><li>עובדות: 30 שנה, ברטעה, ביקורי בית</li><li>הסבר פשוט של זכות ושל מועד</li><li>שכר טרחה בכתב ומראש</li><li>ערבית קודם, עברית מלאה</li></ul></div>
+    <div class="card"><h3>לא</h3><ul class="tick"><li class="bad">"הכי טוב", "מומחה", "מנצחים"</li><li class="bad">סכומים שהושגו בתיקים</li><li class="bad">המלצות בלי אישור הלקוח</li><li class="bad">תשלום עמלה למפנים שאינם עורכי דין</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="ch"><i>3</i><h2>מה המחקר מראה</h2></div>
+  <div class="facts">
+    <div class="fact"><b>~17%</b><span>מהעסקים בישראל הם עסקים קטנים ובינוניים בבעלות ערבית, כ־105 אלף עסקים. 66% מהעובדים הערבים מועסקים בהם.</span></div>
+    <div class="fact"><b>יותר מחצי</b><span>מהעסקים הערביים מדווחים שמחסור באשראי מעכב אותם מאוד. יש מעט סניפי בנק בכפרים, והרבה הלוואות חוץ־בנקאיות.</span></div>
+    <div class="fact"><b>500 אלף ₪</b><span>תקרת ההלוואה בקרן בערבות מדינה (או 8% מהמחזור), עם ערבות של 60–85%. עסקים צריכים עזרה בתיק הבקשה.</span></div>
+  </div>
+  <div class="prose" style="margin-top:1.5rem">
+    <p><b>החלל בשוק:</b> בחיפוש בערבית על ביטוח לאומי מובילים משרדים מחיפה ומחוץ לאזור. בוואדי עארה לא מצאנו משרד עם תוכן חזק בערבית, שירות לעסקים ופנייה אונליין. כמה עשרות משרדים באום אל־פחם מופיעים רק במדריכים. זה מבוסס על תוצאות חיפוש, ולא על בדיקת SEO מלאה.</p>
+    <p><b>החלטת ממשלה 550 (תקדום):</b> מסתיימת ב־2026, וחלק מהתקציב שלה הועבר. לא נמצאה תוכנית המשך מאושרת. כלומר, אי אפשר לבנות על מענקי מדינה למגזר. הקרן בערבות מדינה רלוונטית יותר.</p>
+    <p><b>אלימות וחובות:</b> לפי המשטרה, כמחצית מאירועי הירי במגזר קשורים לסכסוכים עסקיים ולחובות. חוזה כתוב, גבייה מסודרת ואשראי בנקאי הם גם עניין של ביטחון אישי. זה מסר חזק לליווי עסקי, אבל צריך להשתמש בו בעדינות.</p>
+  </div>
+  <h3 style="margin-top:1.75rem;font-size:1.15rem">נישות עם פוטנציאל</h3>
+  <div class="grid2" style="margin-top:.75rem">
+    <div class="card"><h3>נשים יזמות במגזר</h3><p class="muted">התעסוקה של נשים ערביות עלתה מ־46.2% ל־49.4% בשנה אחת, והיעד לשנת 2030 הוא 53%. תוכנית SAWA נתנה 1,450 הלוואות קטנות ב־2024. אפשר להציע חבילה של הקמה, חוזים ובקשת הלוואה.</p></div>
+    <div class="card"><h3>עסקים משפחתיים</h3><p class="muted">פחות מ־10% מהעסקים המשפחתיים שורדים לדור השלישי. בלי צוואה, העסק מתפצל בין יורשים, לפעמים קטינים. זה מתאים לשילוב של ירושה, הסכם שותפים ודיני עבודה.</p></div>
+    <div class="card"><h3>קבלנים</h3><p class="muted">רק קבלן רשום רשאי לבצע עבודות בנייה. אפשר להציע רישום, חוזי ביצוע ותאונות עבודה באתר. זה מתחבר ישירות לתחום של אבא.</p></div>
+    <div class="card"><h3>עובדים פלסטינים</h3><p class="muted">השוק הזה קטן בהרבה מבעבר: מספר ההיתרים ירד מכ־390 אלף לפחות מ־15 אלף. עדיין יש תיקי תאונות בדרך לעבודה, סביב ההסעה מהמחסום. כדאי לבדוק עם אבא כמה תיקים כאלה יש לו היום.</p></div>
+  </div>
+  <p class="src" style="margin-top:1rem">מקורות: ACI Taskforce 2024; הלמ"ס 2025; אוניברסיטת תל אביב, מחקר עצמאים ערבים; גלובס ומרכז המחקר של הכנסת; איגוד לשכות המסחר (קרן בערבות מדינה); המכון הישראלי לדמוקרטיה (החלטה 550); דוח KIEDF 2024; כלכליסט; כל זכות. הנתונים נאספו מסיכומי תוצאות חיפוש ולא מקריאה ישירה של המקור, ולכן כדאי לאמת לפני שמשתמשים בהם בפרסום.</p>
+</section>
+
+<section>
+  <div class="ch"><i>4</i><h2>חבילות לעסקים ותמחור מוצע</h2></div>
+  <div class="grid3">
+    <div class="card"><h3>הקמה</h3><p class="muted">מבנה משפטי, רישום חברה, תקנון, הסכם מייסדים וחוזה בסיסי.</p><p class="price">3,500–5,000 ₪ + מע"מ</p></div>
+    <div class="card feat"><h3>360 לשנה הראשונה</h3><p class="muted">הקמה, ליווי חודשי ל־12 חודשים, הסכמי העסקה, תוכנית עסקית ותיק לבקשת מימון, ובדיקה רבעונית.</p><p class="price">1,800–2,500 ₪ לחודש</p></div>
+    <div class="card"><h3>ליווי חודשי</h3><p class="muted">ייעוץ זמין, חוזים, יחסי עבודה וגבייה, לעסק קיים.</p><p class="price">1,000–3,000 ₪ לחודש</p></div>
+  </div>
+  <div class="prose" style="margin-top:1.25rem">
+    <p class="muted">אלה הצעות שלי, לא מחירי שוק מאומתים. להשוואה, הקמת חברה אונליין מתחילה בכ־350–900 ₪, ושכר עורך דין להקמה מלאה הוא 1,500–3,500 ₪. היתרון של המשרד הוא ליווי, לא מחיר. באתר לא מופיעים מחירים, רק "מחיר קבוע מראש".</p>
+    <p class="note"><b>חשוב:</b> כללי האתיקה אוסרים חלוקת שכר טרחה עם מי שאינו עורך דין, כמו רואה חשבון, סוכן או יועץ, ואוסרים לקבל לקוחות דרך גוף מסחרי שמפרסם שירותים משפטיים. חבילת 360 עובדת רק כך: כל איש מקצוע מחייב את הלקוח בנפרד, ואין עמלות הפניה לשום כיוון.</p>
+  </div>
+</section>
+
+<section>
+  <div class="ch"><i>5</i><h2>איך מביאים לקוחות גדולים</h2></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>ערוץ</th><th>מה עושים</th><th>למה זה עובד</th></tr></thead>
+    <tbody>
+      <tr><td><b>עורכי דין מפנים</b></td><td>רשימה של 30–40 עורכי דין באזור שאינם עוסקים בנזיקין (נדל"ן, פלילי, משפחה). חלוקת שכר טרחה בין עורכי דין מותרת.</td><td>תיקי נזקי גוף גדולים מגיעים ממי שפוגש את הנפגע ראשון</td></tr>
+      <tr><td><b>מעסיקים בינוניים</b></td><td>פגישה עם 20 מעסיקים באזור התעשייה של ברטעה, באום אל־פחם ובמגידו: הצעה לליווי חודשי ולהסכמי העסקה</td><td>הכנסה קבועה. לפני כל לקוח בודקים שאין ניגוד עניינים עם עובדים שהמשרד מייצג</td></tr>
+      <tr><td><b>רואי חשבון</b></td><td>שיתוף פעולה מקצועי: הם מקימים את התיקים במע"מ ובמס הכנסה, המשרד מטפל בצד המשפטי. כל אחד גובה בנפרד</td><td>כל עסק חדש עובר אצל רואה חשבון בשבוע הראשון</td></tr>
+      <tr><td><b>Google ותוכן בערבית</b></td><td>פרופיל Google Business מלא, מאמרים קצרים בערבית ("ماذا أفعل بعد حادث عمل")، וסרטונים של דקה עם אבא</td><td>כמעט אין מתחרים מקומיים בערבית</td></tr>
+      <tr><td><b>המגזר היהודי</b></td><td>האתר בעברית מלאה. פנייה לעסקים בחריש, בקציר ובפרדס חנה, ולמעסיקים שמעסיקים עובדים ערבים</td><td>מעסיק יהודי עם עובדים ערבים צריך עורך דין דו־לשוני</td></tr>
+      <tr><td><b>לקוחות עבר</b></td><td>מעבר על הארכיון: קטינים שמגיעים לגיל 18, החמרת מצב ונכות כללית שלא נתבעה</td><td>30 שנה של תיקים. פנייה ללקוח קיים אינה שידול, אבל צריך לוודא את הנוסח מול כללי הלשכה</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="ch"><i>6</i><h2>איך המשרד עובד בלי שאבא עושה הכול</h2></div>
+  <div class="grid2">
+    <div class="card"><h3>נשאר אצל אבא</h3><ul class="tick"><li>פגישה ראשונה בתיקים גדולים</li><li>אסטרטגיה, משא ומתן ודיונים</li><li>קשר עם המפנים</li></ul></div>
+    <div class="card"><h3>עובר לצוות</h3><ul class="tick"><li>עורך דין צעיר: טפסים, ועדות, טיוטות, תיקי עסקים</li><li>מזכירה: מסמכים, מעקב מועדים, וואטסאפ</li><li>האתר: סינון פניות ראשוני ותיעוד</li><li>AI: טיוטות וסיכומים, ועורך דין בודק כל מסמך</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="ch"><i>7</i><h2>90 הימים הקרובים</h2></div>
+  <div class="timeline">
+    <div class="phase"><b>שבוע 1–2</b><div>מילוי הפרטים החסרים באתר: טלפון, וואטסאפ, שנת הקמה ומספר רישיון. אבא מאשר את הנוסחים. פרסום האתר ופתיחת פרופיל Google Business.</div></div>
+    <div class="phase"><b>חודש 1</b><div>תרגום תשעת השאלונים לערבית. ניתוח התיקים של שלוש השנים האחרונות: איזה סוג תיק מכניס, וכמה זמן הוא דורש.</div></div>
+    <div class="phase"><b>חודש 2</b><div>גיוס עורך דין צעיר. תבניות לשלושת סוגי התיקים הנפוצים. 10 פגישות עם מעסיקים ועם רואי חשבון.</div></div>
+    <div class="phase"><b>חודש 3</b><div>רשימת מפנים ופגישות. מאמר אחד וסרטון אחד בשבוע בערבית. מעקב במסך הניהול: מאיפה מגיעה כל פנייה וכמה נסגרות.</div></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">הוכן עבור משרד עורכי דין מוניר כבהא, ברטעה. המסמך אינו ייעוץ משפטי. את כללי האתיקה יש לאמת מול לשכת עורכי הדין לפני הפרסום.</div></footer>
+</div>
