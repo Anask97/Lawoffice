@@ -11,9 +11,12 @@
 
 ## Client portal (pilot)
 
-`assets/portal.js` is inlined into the Hebrew home page: nine service forms, an instant rule-based answer, an AI draft, a lawyer desk (edit, request details, set an amount, approve) and case tracking.
+`assets/portal.js` is inlined into the Hebrew home page: service forms, an instant rule-based answer, a partly blurred AI preview, demo payment, lawyer review and case tracking.
+The page shows only the opening of a draft; the blurred lines are filler. The pilot has no server, so the stored case still holds the full draft. A production server must withhold it until a lawyer approves.
+The lawyer desk edits drafts, sends a fee with itemised expenses, sets fixed prices (shown only inside a case, never on the public site), and records the recommendation for a medical committee.
+Fees in disability claims are capped by law, so the committee service accepts only an opening fee, up to `CAP.board`. Check the amount every January.
 In the Claude preview, cases live in the preview database and drafts come from Claude. On any other host, cases stay in the visitor's browser and no AI draft is made.
-Not for real clients yet: there is no login separating clients from the office, and payment is a demonstration button. Production needs a server with accounts, storage, an AI key and a clearing provider.
+Not for real clients or real medical documents yet: there is no login separating clients from the office, and payment is a demonstration button. Production needs a server with accounts, storage, an AI key and a clearing provider.
 
 ## Guides
 

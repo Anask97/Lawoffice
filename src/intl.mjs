@@ -71,7 +71,7 @@ export const UI_INTL = {
     ctaBandH: 'Write to us in your language', ctaBandP: 'One WhatsApp message is enough to start.',
     footAreas: 'Practice areas', footContact: 'Contact', footHours: 'Hours', legal: 'The information on this site is general and is not legal advice. Every case is examined on its own facts.',
     asideH: 'Ask about your case', asideP: 'A few questions, then a prepared WhatsApp message.', relatedH: 'Related services',
-    intake: { pickArea: 'What is it about?', last: 'How should we address you?', name: 'Name (optional)', town: 'Town or country (optional)', send: 'Continue to WhatsApp', back: 'Back', hello: 'Hello, I would like to ask about a legal matter.', areaLbl: 'Subject', nameLbl: 'Name', townLbl: 'Location', fine: 'Nothing is sent until you press send in WhatsApp.' },
+    intake: { pickArea: 'What is it about?', last: 'How should we address you?', name: 'Name (optional)', town: 'Town or country (optional)', send: 'Continue to WhatsApp', back: 'Back', hello: 'Hello, I would like to ask about a legal matter.', areaLbl: 'Subject', nameLbl: 'Name', townLbl: 'Location', fine: 'Nothing is sent until you press send in WhatsApp. You are not legally required to give these details, but without them our answer may be partial. The office uses them only to handle your request and contact you, and they pass through WhatsApp. To see or correct them, call 050-566-9505.' },
   },
   de: {
     self: 'Deutsch', langLabel: 'Sprache', menu: 'Menü', skip: 'Zum Inhalt', call: 'Anrufen',
@@ -95,7 +95,7 @@ export const UI_INTL = {
     ctaBandH: 'Schreiben Sie uns auf Deutsch', ctaBandP: 'Eine WhatsApp-Nachricht genügt für den Anfang.',
     footAreas: 'Leistungen', footContact: 'Kontakt', footHours: 'Zeiten', legal: 'Die Angaben auf dieser Website sind allgemein und keine Rechtsberatung. Jeder Fall wird einzeln geprüft.',
     asideH: 'Fragen Sie zu Ihrem Fall', asideP: 'Einige Fragen, dann eine vorbereitete WhatsApp-Nachricht.', relatedH: 'Weitere Leistungen',
-    intake: { pickArea: 'Worum geht es?', last: 'Wie dürfen wir Sie ansprechen?', name: 'Name (freiwillig)', town: 'Ort oder Land (freiwillig)', send: 'Weiter zu WhatsApp', back: 'Zurück', hello: 'Guten Tag, ich habe eine rechtliche Frage.', areaLbl: 'Thema', nameLbl: 'Name', townLbl: 'Ort', fine: 'Es wird nichts gesendet, bevor Sie in WhatsApp auf Senden tippen.' },
+    intake: { pickArea: 'Worum geht es?', last: 'Wie dürfen wir Sie ansprechen?', name: 'Name (freiwillig)', town: 'Ort oder Land (freiwillig)', send: 'Weiter zu WhatsApp', back: 'Zurück', hello: 'Guten Tag, ich habe eine rechtliche Frage.', areaLbl: 'Thema', nameLbl: 'Name', townLbl: 'Ort', fine: 'Es wird nichts gesendet, bevor Sie in WhatsApp auf Senden tippen. Sie sind gesetzlich nicht zu Angaben verpflichtet. Ohne sie kann unsere Antwort unvollständig sein. Die Kanzlei nutzt sie nur für Ihre Anfrage und den Kontakt mit Ihnen; sie laufen über WhatsApp. Auskunft oder Korrektur: 050-566-9505.' },
   },
   tr: {
     self: 'Türkçe', langLabel: 'Dil', menu: 'Menü', skip: 'İçeriğe geç', call: 'Ara',
@@ -119,7 +119,7 @@ export const UI_INTL = {
     ctaBandH: 'Bize Türkçe yazın', ctaBandP: 'Başlamak için bir WhatsApp mesajı yeterli.',
     footAreas: 'Çalışma alanları', footContact: 'İletişim', footHours: 'Çalışma saatleri', legal: 'Bu sitedeki bilgiler geneldir ve hukuki danışmanlık değildir. Her dosya kendi koşullarına göre incelenir.',
     asideH: 'Konunuzu sorun', asideP: 'Birkaç soru, ardından hazır bir WhatsApp mesajı.', relatedH: 'Diğer hizmetler',
-    intake: { pickArea: 'Konu nedir?', last: 'Size nasıl hitap edelim?', name: 'Ad (isteğe bağlı)', town: 'Şehir veya ülke (isteğe bağlı)', send: 'WhatsApp’a devam et', back: 'Geri', hello: 'Merhaba, hukuki bir konuda bilgi almak istiyorum.', areaLbl: 'Konu', nameLbl: 'Ad', townLbl: 'Yer', fine: 'WhatsApp’ta gönder tuşuna basana kadar hiçbir şey gönderilmez.' },
+    intake: { pickArea: 'Konu nedir?', last: 'Size nasıl hitap edelim?', name: 'Ad (isteğe bağlı)', town: 'Şehir veya ülke (isteğe bağlı)', send: 'WhatsApp’a devam et', back: 'Geri', hello: 'Merhaba, hukuki bir konuda bilgi almak istiyorum.', areaLbl: 'Konu', nameLbl: 'Ad', townLbl: 'Yer', fine: 'WhatsApp’ta gönder tuşuna basana kadar hiçbir şey gönderilmez. Bilgi vermek yasal olarak zorunlu değildir; vermezseniz yanıtımız eksik kalabilir. Bilgiler yalnızca talebinizi ele almak ve size ulaşmak için kullanılır ve WhatsApp üzerinden iletilir. Görmek veya düzeltmek için: 050-566-9505.' },
   },
 };
 

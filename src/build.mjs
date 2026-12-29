@@ -146,14 +146,19 @@ ${intakeData(lang)}
 }
 
 const BIG = [['rent', 'keys', 'חוזה שכירות', 'תשובה על הביטחונות והאופציה, ואז חוזה.'], ['trans', 'notary', 'תרגום ואישור נוטריוני', 'למשרד הפנים, לאוניברסיטה או לחו״ל.'], ['will', 'about', 'צוואה', 'טיוטה מסודרת לפני הפגישה.'], ['child', 'child', 'חיסכון לכל ילד בגיל 18', 'מתי מושכים, ומה עושים כשנתקעים.']];
-const SMALL = [['sale', 'חוזה מכר ומקרקעין'], ['heir', 'צו ירושה'], ['debt', 'חובות והסדרים'], ['biz', 'מנוי חוזים לעסקים'], ['ask', 'משהו אחר']];
-const portalTop = `<section class="start">${photo('he', 'about', '', true)}<div class="wrap"><div><h1>המסמך המשפטי שלכם, מוכן ונבדק</h1><p>ממלאים טופס קצר, מקבלים תשובה ראשונה מיד, ועורך דין בודק כל מסמך לפני שהוא יוצא.</p><div class="actions"><a class="btn light" href="#services">כל השירותים</a><a class="btn line" href="${wa('שלום, אשמח לדבר עם עורך דין.')}" target="_blank" rel="noopener">וואטסאפ למשרד</a></div></div>
-  <form id="ask-form" class="ask"><label for="ask-text">מה צריך לטפל?</label><textarea id="ask-text" rows="3" required placeholder="למשל: אני משכיר דירה באום אל־פחם ורוצה חוזה"></textarea><button class="btn red">מצאו לי את השירות</button><div id="ask-out" class="ask-out" aria-live="polite" hidden></div><p class="mute">אל תכתבו מספר זהות או פרטי חשבון.</p></form></div></section>
+const SMALL = [['sale', 'חוזה מכר ומקרקעין'], ['heir', 'צו ירושה'], ['debt', 'חובות והסדרים'], ['biz', 'מנוי חוזים לעסקים'], ['check', 'בדיקת חוזה לפני חתימה'], ['letter', 'מכתב דרישה'], ['work', 'שימוע, פיטורים ושכר'], ['ask', 'משהו אחר']];
+const fake = (n) => `<i style="width:${n}%"></i>`;
+const portalTop = `<section class="start">${photo('he', 'about', '', true)}<div class="wrap"><div><h1>רואים את המסמך, ואז מחליטים</h1><p>ממלאים טופס קצר ומקבלים תצוגה מקדימה. רוצים אותו מלא? עורך דין בודק, מתקן ומאשר.</p><div class="actions"><a class="btn light" href="#services">כל השירותים</a><a class="btn line" href="${wa('שלום, אשמח לדבר עם עורך דין.')}" target="_blank" rel="noopener">וואטסאפ למשרד</a></div></div>
+  <form id="ask-form" class="ask"><label for="ask-text">מה צריך לטפל?</label><textarea id="ask-text" rows="3" required placeholder="למשל: אני משכיר דירה באום אל־פחם ורוצה חוזה"></textarea><button class="btn red">מצאו לי את השירות</button><div id="ask-out" class="ask-out" aria-live="polite" hidden></div><p class="mute">הטקסט נשלח ל־AI של Claude כדי למצוא את השירות. אל תכתבו שמות, מספר זהות או מידע רפואי.</p></form></div></section>
+<section class="board"><div class="wrap"><div class="board-text"><h2>זימנו אתכם לוועדה רפואית? אל תגיעו בלי הכנה</h2><p>מעלים את המסמכים הרפואיים, וחותמים על ויתור סודיות. אנחנו מסדרים אותם לתיק אחד, ועורך דין אומר לכם אם להגיע לבד או איתו.</p>
+  <form id="board-form"><label for="board-date">מתי הוועדה?</label><div><input id="board-date" type="date" required><button class="btn red">להתחיל הכנה</button></div></form><p><a href="#new-board">עוד אין תאריך, או שכבר קיבלתם החלטה? התחילו כאן</a></p></div>
+  <div class="file"><small>תיק לדוגמה</small><h3>תיק הכנה לוועדה רפואית</h3><dl><dt>ממה אני סובל היום</dt><dd>כאבי גב תחתון שמקרינים לרגל, אחרי נפילה בעבודה</dd><dt>מה קשה לי</dt><dd>לשבת יותר מ־20 דקות, להרים קניות, לישון לילה רצוף</dd></dl><div class="lines" aria-hidden="true"><b>ציר זמן רפואי</b>${fake(92)}${fake(78)}${fake(85)}<b>שאלות להתכונן אליהן</b>${fake(88)}${fake(64)}</div>
+  <div class="verdict"><small>ההמלצה של עורך הדין</small><b>להגיע יחד עם עורך דין</b><span>חסר סיכום אשפוז. נשלים אותו לפני הוועדה.</span></div></div></div></section>
 <section class="ready"><div class="wrap"><div class="sec-head"><h2>מתחילים כאן, בלי להגיע למשרד</h2></div>
   <div class="big">${BIG.map(([id, ph, t, d]) => `<a href="#new-${id}">${photo('he', ph)}<span><b>${t}</b>${d}</span></a>`).join('')}</div>
   <div class="small">${SMALL.map(([id, t]) => `<a href="#new-${id}">${t}</a>`).join('')}</div></div></section>
 <section class="follow"><div class="wrap split"><div><h2>תמיד יודעים איפה התיק עומד</h2><p>כל טופס פותח תיק באזור האישי. שם רואים את התשובה, משלימים פרטים, כותבים לעורך הדין ומורידים את המסמך אחרי האישור.</p><div class="actions"><a class="btn light" href="#my">לאזור האישי</a></div></div>
-  <div class="sample"><small>תיק לדוגמה</small><h3>חוזה שכירות, דירה בערערה</h3><ol><li class="past">הטופס התקבל</li><li class="past">ה־AI הכין טיוטה</li><li class="now">עורך דין בודק את סעיף הביטחונות</li><li>תשלום</li><li>המסמך מוכן להורדה</li></ol></div></div></section>`;
+  <div class="sample"><small>תיק לדוגמה</small><h3>חוזה שכירות, דירה בערערה</h3><ol><li class="past">הטופס התקבל</li><li class="past">ראיתם תצוגה מקדימה</li><li class="past">התשלום התקבל</li><li class="now">עורך דין בודק את סעיף הביטחונות</li><li>המסמך מוכן להורדה</li></ol></div></div></section>`;
 
 const guideCards = (lang, gs) => `<div class="gcards">${gs.map((g) => `<a href="${href(lang, g.slug + '.html')}">${photo(lang, g.photo)}<b>${g[lang].title}</b><span>${g[lang].desc}</span></a>`).join('')}</div>`;
 function guidePage(lang, g) {
@@ -173,7 +178,7 @@ const guidesPage = (lang) => head(lang, { title: `${GUIDE_UI[lang].h1} | ${OFFIC
 const subHero = (lang, key, h1, lead, actions) => `
 <section class="hero sub"><div class="wrap"><div class="panel"><h1>${h1}</h1><p>${lead}</p>${actions ? `<div class="actions">${actions}</div>` : ''}</div>${photo(lang, key, '', true)}</div></section>`;
 
-const FORM = { notary: 'trans', 'rental-contracts': 'rent', 'inheritance-land': 'heir', business: 'biz', 'company-disputes': 'ask', 'import-trade': 'ask', 'work-accidents': 'ask', 'road-accidents': 'ask', 'national-insurance': 'ask', 'labor-law': 'ask', 'insurance-claims': 'ask' };
+const FORM = { notary: 'trans', 'rental-contracts': 'rent', 'inheritance-land': 'heir', business: 'biz', 'company-disputes': 'ask', 'import-trade': 'ask', 'work-accidents': 'ask', 'road-accidents': 'ask', 'national-insurance': 'board', 'labor-law': 'work', 'insurance-claims': 'ask' };
 function areaPage(lang, a) {
   const u = UI[lang], c = a[lang], file = a.slug + '.html';
   const body = c.body.map(([h, p]) => `<h2>${h}</h2>` + (Array.isArray(p) ? list(p) : `<p>${p}</p>`)).join('');
