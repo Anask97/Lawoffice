@@ -292,3 +292,4 @@ header.site { background: #ffffffe0; backdrop-filter: blur(16px) saturate(1.5) }
 .app .tools { background: var(--stone); border-radius: 14px; padding: 1.2rem 1.3rem } .tools h3 { font-size: 1.05rem; margin-top: 1.2rem } .tools .d { margin-top: .5rem; font-size: .98rem } .tools .d small { display: block; color: var(--soft) } .mini-f { display: grid; gap: .5rem; margin-top: .7rem }
 .enterbox { max-width: 30rem } .signin { border: 0; border-radius: 18px; padding: 1.8rem; width: min(440px, 92vw) } .signin::backdrop { background: #241419b3 } .signin p { margin-top: .5rem } .signin input { width: 100% }
 @media (max-width: 1020px) { .board { grid-template-columns: 1fr 1fr } .board section:first-child { grid-column: 1 / -1 } } @media (max-width: 640px) { .board, .filters { grid-template-columns: 1fr } .cr { flex-direction: column-reverse; align-items: end; gap: .3rem } }
+html[data-server=desk] #home, html[data-server=desk] .help { display: none }

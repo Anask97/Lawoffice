@@ -141,7 +141,6 @@ function vMy() {
 }
 // The page never receives more than the opening. The blurred lines are filler, not the draft.
 const FILL = 'הטקסט המלא ייפתח אחרי שעורך דין יבדוק ויאשר אותו. ';
-const opening = (t) => { t = t.replace(/\n{3,}/g, '\n\n').trim(); const n = Math.min(380, Math.floor(t.length * .35)); return t.slice(0, Math.max(t.lastIndexOf(' ', n), 0) || n); };
 const veil = (heads) => `<div class="veil" aria-hidden="true">${heads.map((h, i) => `<h3>${esc(h)}</h3><p>${FILL.repeat(2 + (i * 2) % 3)}</p>`).join('')}</div>`;
 const HEADER = '<header><img src="assets/img/logo-burgundy.svg" alt="MK Kabha Law Firm"><div><b>משרד עו״ד מוניר כבהא</b><small>עריכת דין ונוטריון, ברטעה</small><small>טלפון ופקס <bdi dir="ltr">04-6254104</bdi>, <bdi dir="ltr">Office@munirlegal.com</bdi></small></div></header>';
 function preview(c, s) {
