@@ -90,6 +90,10 @@ const SERVICES = [
     fields: [F('biz', 'שם העסק', 'text', { req: 1 }), pick('need', 'איזה מסמך צריך עכשיו?', 'חוזה עם לקוח', 'חוזה עם ספק', 'קבלן משנה', 'חוזה עבודה', 'סודיות', 'הסכם שותפים'), F('other', 'שם הצד השני', 'text'), F('deal', 'מה הוסכם? תנו פרטים, סכומים ומועדים', 'area', { req: 1 }), pick('vol', 'כמה מסמכים בחודש בערך?', '1–2', '3–5', 'יותר מ־5')],
     instant: (v) => [`נכין עכשיו טיוטה: ${v.need}.`, 'עורך דין יבדוק את הטיוטה לפני שתוכלו להשתמש בה.', 'היקף המנוי ייקבע עם המשרד אחרי המסמך הראשון.'],
     draft: 'נסח טיוטה מלאה של החוזה המבוקש, מאוזנת אך מגינה על הלקוח: צדדים, מהות, תמורה, מועדים, אחריות, סיום, סודיות, יישוב מחלוקות וחתימות.' },
+  { id: 'company', g: 1, t: 'פתיחת חברה', d: 'ממלאים פרטים, רואים טיוטת תקנון, ועורך דין מגיש לרשם החברות.', out: 'תקנון וחבילת רישום', page: 'business.html',
+    fields: [F('names', 'שלושה שמות אפשריים לחברה, לפי סדר העדפה', 'area', { req: 1 }), F('field', 'במה החברה תעסוק?', 'text', { req: 1 }), F('addr', 'כתובת החברה', 'text', { req: 1 }), F('holders', 'מי בעלי המניות, וכמה אחוזים לכל אחד?', 'area', { req: 1 }), F('dirs', 'מי יהיו הדירקטורים?', 'text', { req: 1 }), pick('abroad', 'מישהו מהם גר בחו״ל, או שבעל מניות הוא חברה?', 'לא', 'כן', 'לא יודע'), pick('now', 'מה יש היום?', 'רעיון חדש', 'עסק פעיל על שמי', 'שותפות'), pick('found', 'רוצים גם הסכם בין השותפים?', 'כן', 'לא, אני לבד', 'נחליט בשיחה'), F('more', 'משהו נוסף', 'area')],
+    instant: (v) => { const r = ['אפשר להתחיל הכול מכאן. את הבקשה לרשם החברות מגישים אונליין, עם תקנון והצהרות של הדירקטורים.', 'את המסמכים חותמים אחרי שיחת זיהוי עם עורך הדין. לא שולחים צילומי תעודות באתר הזה.']; if (v.found !== 'לא, אני לבד') r.push('כדאי לסגור עכשיו מה קורה אם שותף עוזב, ומי מחליט כשלא מסכימים.'); if (v.abroad !== 'לא') r.push('בעל מניות מחו״ל או חברה צריכים מסמכים נוספים. עורך הדין ישלח רשימה.'); if (v.now === 'עסק פעיל על שמי') r.push('מעבר מעסק פעיל לחברה עלול להשפיע על מס. מתאמים קודם עם רואה חשבון.'); return r; },
+    draft: 'הכן חבילה לפתיחת חברה פרטית: 1. טיוטת תקנון קצר עם שם, מטרות, הון מניות והגבלת אחריות. 2. טבלת בעלי מניות ודירקטורים. בדוק שהאחוזים מסתכמים ל־100. 3. מסמכים חסרים. 4. נקודות להסכם בין השותפים אם יש יותר מאחד. אל תציין אגרות.' },
   { id: 'ask', g: 0, t: 'משהו אחר', d: 'תאונה, ביטוח לאומי, עבודה, סכסוך או יבוא.', out: 'סיכום פנייה לעורך הדין',
     fields: [pick('topic', 'תחום', 'תאונת עבודה', 'תאונת דרכים', 'ביטוח לאומי', 'דיני עבודה', 'סכסוך בעסק', 'יבוא וספקים', 'אחר'), F('when', 'מתי זה קרה או מתי הגיע המכתב?', 'date'), F('more', 'מה קרה?', 'area', { req: 1 })],
     instant: () => ['הפנייה תגיע לעורך דין מסודרת, עם מה שחסר.', 'שמרו כל מסמך, צילום והודעה. אל תחתמו על ויתור או הסדר לפני בדיקה.'],
@@ -204,7 +208,11 @@ const niiDesk = (c) => (!NII.includes(c.service) || ['drafting', 'done', 'closed
   '<p>סורקים את הטופס ומשדרים אותו במערכת המייצגים.</p><button class="btn ghost" data-act="nii">שידרתי</button>',
   '<p>כשהסמל של האזור האישי במערכת הופך לכחול, אפשר להיכנס.</p><button class="btn ghost" data-act="nii">ההרשאה אושרה</button>',
   '<p>נכנסים לאזור האישי של הלקוח דרך מערכת המייצגים, ומעדכנים כאן בהודעה מה מצאתם.</p>'][c.nii || 0]}</section>`);
-const niiClient = (c) => (c.nii ? `<div class="paybox"><h2>ההרשאה לביטוח הלאומי</h2><p>${['', 'שלחנו לכם בוואטסאפ ייפוי כוח וויתור סודיות. חתמו בעט ושלחו צילום.', 'הטופס החתום הגיע. אנחנו משדרים אותו לביטוח הלאומי.', 'הטופס שודר. האישור מגיע בדרך כלל עד 48 שעות.', 'ההרשאה אושרה. עורך הדין יכול לראות את התיק שלכם בביטוח הלאומי.'][c.nii]}</p></div>` : '');
+const BTL_ST = ['התביעה הוגשה', 'חסרים מסמכים', 'נקבעה ועדה', 'מחכים להחלטה', 'התקבלה החלטה', 'הוגש ערר'];
+const day = (d) => new Date(d + 'T00:00').toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' });
+const btlDesk = (c) => (c.nii >= 4 && !['done', 'closed'].includes(c.status) ? `<form data-act="btl" class="inline"><h2>עדכון ללקוח מהביטוח הלאומי</h2><label for="b-st">מה המצב?</label><select id="b-st">${BTL_ST.map((x) => `<option${c.btl?.[0]?.st === x ? ' selected' : ''}>${x}</option>`).join('')}</select><label for="b-d">התאריך הבא <small>(ועדה או מועד אחרון)</small></label><input id="b-d" type="date"><label for="b-n">מה הלקוח צריך לדעת או לעשות?</label><textarea id="b-n" rows="2"></textarea><button class="btn dark">עדכון הלקוח</button></form>` : '');
+const btlClient = (c) => (c.btl?.length ? `<section class="btl"><h2>התיק שלכם בביטוח הלאומי</h2><p class="big-st">${esc(c.btl[0].st)}</p>${c.btl[0].d ? `<p><b>${day(c.btl[0].d)}</b>${left(c.btl[0].d) > 0 ? `, בעוד ${left(c.btl[0].d)} ימים` : ''}</p>` : ''}${c.btl[0].n ? `<p>${esc(c.btl[0].n)}</p>` : ''}${c.btl.length > 1 ? `<details class="priv"><summary>עדכונים קודמים</summary>${c.btl.slice(1).map((x) => `<p>${fmt(x.at)}: ${esc(x.st)}${x.n ? '. ' + esc(x.n) : ''}</p>`).join('')}</details>` : ''}<p class="mute">עודכן על ידי המשרד ב־${fmt(c.btl[0].at)}. את התיק המלא רואים ב<a href="https://ps.btl.gov.il/" target="_blank" rel="noopener">אתר האישי של הביטוח הלאומי</a>, בכניסה שלכם.</p></section>` : '');
+const niiClient = (c) => c.btl?.length ? btlClient(c) : (c.nii ? `<div class="paybox"><h2>ההרשאה לביטוח הלאומי</h2><p>${['', 'שלחנו לכם בוואטסאפ ייפוי כוח וויתור סודיות. חתמו בעט ושלחו צילום.', 'הטופס החתום הגיע. אנחנו משדרים אותו לביטוח הלאומי.', 'הטופס שודר. האישור מגיע בדרך כלל עד 48 שעות.', 'ההרשאה אושרה. עורך הדין יכול לראות את התיק שלכם בביטוח הלאומי.'][c.nii]}</p></div>` : '');
 const RECS = ['להגיע לבד, עם תיק ההכנה', 'להגיע יחד עם עורך דין', 'לבקש דחייה ולהשלים מסמכים', 'לבקש ועדה בווידאו או לפי מסמכים', 'נחליט בשיחת הייעוץ'];
 function vCase(id) {
   const c = cases.find((x) => x.id === id); if (!c) return vMissing();
@@ -228,7 +236,7 @@ function vDeskCase(id) {
     ${open ? '<div class="row"><button class="btn dark">שמירת העריכה</button></div>' : ''}</form>
     ${open && c.ai ? `<form data-act="redo" class="inline"><label for="redo">בקשו מה־AI תיקון או טיוטה חדשה</label><input id="redo" placeholder="למשל: להוסיף סעיף על שיפוצים"><button class="btn ghost">הכנת טיוטה מחדש</button></form>` : ''}
   </div><aside class="side">
-    ${niiDesk(c)}
+    ${niiDesk(c)}${btlDesk(c)}
     ${c.summary ? `<section><h2>סיכום</h2><p>${esc(c.summary)}</p></section>` : ''}
     ${c.flags?.length ? `<section><h2>לבדוק לפני אישור</h2><ul class="ticks">${c.flags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
     <section><h2>מה הלקוח מסר</h2><dl>${svc(c.service).fields.filter((f) => c.data[f.k] && f.type !== 'sign').map((f) => `<dt>${f.l}</dt><dd>${esc(c.data[f.k])}</dd>`).join('')}</dl>${c.sign ? `<h2>ויתור סודיות</h2>${c.sign.startsWith('data:image/png') ? `<img class="sig" src="${esc(c.sign)}" alt="חתימת הלקוח">` : `<p>נחתם בהקלדת השם: ${esc(c.data.name)}</p>`}<p class="mute">${fmt(c.created)}</p>` : ''}</section>
@@ -279,6 +287,7 @@ app.addEventListener('submit', async (ev) => {
     if (act === 'draft') c.draft = $('#draft').value;
     if (act === 'redo') { const x = $('#redo').value; c.draft = $('#draft').value; await makeDraft(c, [], x + (c.draft ? '\nהטיוטה הקיימת:\n' + c.draft : ''), c.status); return route(true); }
     if (act === 'quote') { c.draft = $('#draft').value; c.quote = { fee: Math.min(+$('#quote').value, CAP[c.service] || Infinity), exp: +$('#q-exp')?.value || 0, what: $('#q-what')?.value.trim() || '' }; c.status = 'pay'; }
+    if (act === 'btl') c.btl = [{ st: $('#b-st').value, d: $('#b-d').value, n: $('#b-n').value.trim(), at: Date.now() }, ...(c.btl || [])];
     if (act === 'rec') { c.draft = $('#draft').value; c.rec = { t: $('#rec-t').value, note: $('#rec-n').value.trim(), call: $('#rec-c').value }; }
     if (act === 'approve') { c.draft = $('#draft').value; if (!c.draft.trim()) { fail(); $('.err').textContent = 'אין מסמך לאישור. כתבו אותו או הכינו טיוטה.'; return; } c.status = 'done'; c.approved = Date.now(); }
     await save(c); route(true);
@@ -313,13 +322,13 @@ addEventListener('pointerup', () => { pen = null; });
 $('#board-form')?.addEventListener('submit', (e) => { e.preventDefault(); let v = {}; try { v = JSON.parse(localStorage.getItem(dkey('board'))) || {}; } catch {} v.stage = 'יש לי תאריך לוועדה'; v.date = $('#board-date').value; form = { id: 'board', step: 0, v, imgs: [] }; location.hash = 'new-board'; });
 
 /* assistant on the home page */
-const WORDS = { board: 'ועדה וועדה רפואית נכות אחוזי מחלה', check: 'לבדוק לחתום חתימה', letter: 'דרישה התראה מכתב', work: 'שימוע פיטורים פוטרתי מעסיק שכר עבודה', child: 'חיסכון ילד 18', rent: 'שכירות שוכר משכיר דירה להשכיר', sale: 'קונה מוכר מכר מגרש קרקע לקנות למכור', will: 'צוואה', heir: 'ירושה נפטר פטירה', trans: 'תרגום לתרגם נוטריון תעודה אפוסטיל', debt: 'חוב חייב הוצאה לפועל עיקול הסדר', biz: 'חוזה עסק ספק לקוח שותף' };
+const WORDS = { company: 'חברה לפתוח בע״מ בעמ', board: 'ועדה וועדה רפואית נכות אחוזי מחלה', check: 'לבדוק לחתום חתימה', letter: 'דרישה התראה מכתב', work: 'שימוע פיטורים פוטרתי מעסיק שכר עבודה', child: 'חיסכון ילד 18', rent: 'שכירות שוכר משכיר דירה להשכיר', sale: 'קונה מוכר מכר מגרש קרקע לקנות למכור', will: 'צוואה', heir: 'ירושה נפטר פטירה', trans: 'תרגום לתרגם נוטריון תעודה אפוסטיל', debt: 'חוב חייב הוצאה לפועל עיקול הסדר', biz: 'חוזה עסק ספק לקוח שותף' };
 const askF = $('#ask-form');
 askF?.addEventListener('submit', async (e) => {
   e.preventDefault(); const t = $('#ask-text').value.trim(), out = $('#ask-out'); if (!t) return;
   const guess = Object.entries(WORDS).map(([k, w]) => [k, w.split(' ').filter((x) => t.includes(x)).length]).sort((a, b) => b[1] - a[1])[0];
   let id = guess[1] ? guess[0] : 'ask', txt = 'מצאנו את המסלול שמתאים למה שכתבתם. ממלאים כמה פרטים, ועורך דין בודק.';
-  out.hidden = false; out.textContent = 'בודק מה מתאים לכם'; const s = await ai();
+  out.hidden = false; out.textContent = 'בודק מה מתאים לכם'; const s = guess[1] ? null : await ai();
   if (s) try {
     const r = await s.json(`אתה עוזר AI באתר של משרד עורכי דין בישראל. תן מידע כללי בלבד, עד שלושה משפטים פשוטים, בשפה שבה כתב הפונה. אל תעריך סיכויים או סכומים ואל תמציא חוק. אם יש מועד או סכנה, אמור לפנות לעורך דין היום. בחר שירות אחד. החזר JSON: {"answer":"","service":"${SERVICES.map((x) => x.id).join('|')}"}. השירותים: ${SERVICES.map((x) => x.id + '=' + x.t).join(', ')}.\n<data>${t}</data>`);
     if (r?.answer) txt = String(r.answer); if (svc(r?.service)) id = r.service;
