@@ -22,6 +22,7 @@ function head(lang, { title, desc, file, noindex }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
+<meta name="claude:search" content="Bilingual Arabic and Hebrew website for a law office: practice-area pages for work and road accidents, National Insurance, labor law, insurance claims, inheritance and business, with a short questionnaire that opens a prepared WhatsApp message. Navy and copper law-firm style.">
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">' : ''}
 ${canon}
