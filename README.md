@@ -14,3 +14,7 @@
 `assets/portal.js` is inlined into the Hebrew home page: nine service forms, an instant rule-based answer, an AI draft, a lawyer desk (edit, request details, set an amount, approve) and case tracking.
 In the Claude preview, cases live in the preview database and drafts come from Claude. On any other host, cases stay in the visitor's browser and no AI draft is made.
 Not for real clients yet: there is no login separating clients from the office, and payment is a demonstration button. Production needs a server with accounts, storage, an AI key and a clearing provider.
+
+## Guides
+
+`src/articles.mjs` holds the Hebrew and Arabic guides, each with its source link and the date it was checked. When `OFFICE.domain` is set, the build also writes canonical and hreflang links, `sitemap.xml` and `robots.txt`.
