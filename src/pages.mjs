@@ -1,7 +1,8 @@
 // Hebrew-only pages: opening a company, partner lawyers, office successes, and the pieces of the Hebrew home page.
 import { WINS } from './wins.mjs';
+import { GREET, sayChips, caseDemo, motionBtn } from './shell.mjs';
 
-const I = (d) => `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${d}"/></svg>`;
+const I = (d) => `<svg viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="${d}"/></svg>`;
 const ICON = {
   company: I('M5 28V10l9-5v23M14 13h13v15M3 28h26M9 13v0M9 18v0M9 23v0M19 18h3M19 23h3'), pay: I('M4 8h24v16H4zM16 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 16v0M24 16v0'), board: I('M11 5h10v4H11zM11 7H7v21h18V7h-4M16 13v9M11.500 17.500h9'),
   rent: I('M4 15 16 5l12 10M7 13v14h18V13M13 27v-8h6v8'), aff: I('M7 4h13l5 5v19H7zM20 4v5h5M11 15h10M11 19h6M12 25c2-3 3 1 5-1'), my: I('M16 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10M6 28c0-6 4-9 10-9s10 3 10 9'),
@@ -13,8 +14,8 @@ const PACK = [['רשם החברות', 'תקנון, הצהרות, בקשה והג
 
 export const footLinks = `<div><h3>שירותים</h3><ul>${[['index.html#services', 'כל השירותים אונליין'], ['open-company.html', 'פתיחת חברה'], ['child-savings.html', 'חיסכון לכל ילד'], ['guides.html', 'מדריכים'], ['careers.html', 'קריירה ושותפויות'], ...(WINS.length ? [['successes.html', 'הצלחות המשרד']] : []), ['index.html#my', 'האזור האישי']].map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>`;
 
-export const homeTop = ({ photo }) => `<section class="start">${photo('he', 'office-hall', '', true)}<div class="wrap"><div class="lead"><h1>עורכי דין ונוטריון, מהשאלה הראשונה ועד הסוף</h1><p>ממלאים טופס קצר, ועורך דין בודק וחוזר אליכם.</p>
-  <form id="ask-form" class="ask"><label for="ask-text">מה צריך לטפל?</label><div><input id="ask-text" required maxlength="200" placeholder="למשל: פיטרו אותי" autocomplete="off"><button class="btn red">חיפוש</button></div><div id="ask-out" class="ask-out" aria-live="polite" hidden></div><details><summary>פרטיות</summary><p>כשאין התאמה מיידית, מה שכתבתם נשלח ל־AI של Claude. אין צורך בשמות או בפרטים רפואיים.</p></details></form></div><small class="cap">הדמיה של המשרד המתחדש</small></div></section>
+export const homeTop = ({ photo }) => `<section class="start">${photo('he', 'office-hall', '', true)}<div class="wrap"><div class="lead"><h1>${GREET.he[0]}</h1><p>${GREET.he[1]}</p>
+  <form id="ask-form" class="ask"><label for="ask-text">מה צריך לטפל?</label><div><input id="ask-text" required maxlength="200" placeholder="למשל: פיטרו אותי" autocomplete="off"><button class="btn red">חיפוש</button></div><div id="ask-out" class="ask-out" aria-live="polite" hidden></div><details><summary>פרטיות</summary><p>כשאין התאמה מיידית, מה שכתבתם נשלח ל־AI של Claude. אין צורך בשמות או בפרטים רפואיים.</p></details></form>${sayChips('he', (x) => '#' + x[1])}</div>${caseDemo('he')}<p class="cap">הדמיה של המשרד המתחדש ${motionBtn('he')}</p></div></section>
 <div class="quick"><div class="wrap"><nav aria-label="פעולות מהירות">${QUICK.map(([h, i, t]) => `<a href="#${h}">${ICON[i]}<span>${t}</span></a>`).join('')}</nav></div></div>`;
 
 // Four quick checks share one place on the home page. The first panel is open before scripts run.

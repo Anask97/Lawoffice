@@ -108,3 +108,40 @@ document.querySelectorAll('[data-child]').forEach(function (f) {
   }
   render();
 })();
+
+// Motion. Pages are complete without it: classes are added here only when the visitor has not asked for less motion.
+(function () {
+  var root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.enter = function (el) { if (calm) return; el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); };
+  if (calm) return;
+  root.classList.add('moving');
+
+  // Below the first screen, pictures and people come in once as they are reached.
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (es) {
+      es.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) { e.target.style.transitionDelay = Math.min(i, 5) * 70 + 'ms'; e.target.classList.add('in'); seen.unobserve(e.target); });
+    }, { rootMargin: '0px 0px -40px' });
+    document.querySelectorAll('.mosaic a, .gallery figure, .team > div, .bgrid > div, .gcards > a, .steps > li').forEach(function (e) { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('rise'); seen.observe(e); } });
+    addEventListener('beforeprint', function () { document.querySelectorAll('.rise').forEach(function (e) { e.classList.add('in'); }); });
+  }
+
+  // The search field types what people usually say, once, and stops when it is used.
+  var btn = document.querySelector('.motion'), box = document.getElementById('ask-text'), first = box && box.placeholder, on = !!btn, timer;
+  function type() {
+    if (!box) return;
+    var L = [].map.call(document.querySelectorAll('.says a'), function (a) { return a.textContent; }), n = 0, c = 0, back = false;
+    (function tick() {
+      if (!on || document.activeElement === box || box.value || n === L.length) { box.placeholder = first; return; }
+      c += back ? -1 : 1; box.placeholder = L[n].slice(0, c);
+      var wait = back ? 28 : 75; if (c === L[n].length) { back = true; wait = 1300; } else if (!c) { back = false; n++; wait = 250; }
+      timer = setTimeout(tick, wait);
+    })();
+  }
+  if (!btn) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    on = !on; clearTimeout(timer); if (box) box.placeholder = first; btn.textContent = on ? btn.dataset.stop : btn.dataset.play;
+    root.classList.remove('moving'); if (on) { void root.offsetWidth; root.classList.add('moving'); type(); }
+  });
+  timer = setTimeout(type, 1200);
+})();

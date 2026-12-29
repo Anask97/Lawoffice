@@ -223,7 +223,7 @@ function route(keep) {
   const h = location.hash.slice(1), [v, ...r] = h.split('-'), id = r.join('-');
   const map = { services: vServices, new: () => vNew(id), my: vMy, case: () => vCase(id), desk: () => (id ? vDeskCase(id) : vDesk()), pro: vPro };
   const fn = map[v]; homeEl.hidden = !!fn; app.hidden = !fn;
-  if (fn) { app.innerHTML = `<div class="wrap">${fn()}</div>`; hydrate(); if (!keep && h !== last) scrollTo(0, 0); }
+  if (fn) { app.innerHTML = `<div class="wrap">${fn()}</div>`; hydrate(); if (!keep && h !== last) { window.enter?.(app); scrollTo(0, 0); } }
   else if (!keep && h) document.getElementById(h)?.scrollIntoView();
   last = h; window.closeMenus?.();
 }
@@ -236,7 +236,7 @@ function refresh() {
 }
 const cur = () => cases.find((c) => c.id === location.hash.split('-').slice(1).join('-'));
 const fail = (t) => { const e = [...app.querySelectorAll('.err')].find((x) => x.offsetParent) || app.querySelector('.err') || app.querySelector('.wrap').appendChild(Object.assign(document.createElement('p'), { className: 'err' })); e.textContent = typeof t === 'string' ? t : 'השמירה נכשלה. בדקו את החיבור ונסו שוב.'; };
-const step = (i) => { form.step = i; route(); scrollTo(0, 0); app.querySelector('.stephead h2')?.setAttribute('tabindex', '-1'); app.querySelector('.stephead h2')?.focus({ preventScroll: true }); };
+const step = (i) => { form.step = i; route(); window.enter?.(app); scrollTo(0, 0); app.querySelector('.stephead h2')?.setAttribute('tabindex', '-1'); app.querySelector('.stephead h2')?.focus({ preventScroll: true }); };
 
 app.addEventListener('submit', async (ev) => {
   ev.preventDefault(); const f = ev.target, act = f.dataset.act, c = cur(); document.activeElement?.blur();
