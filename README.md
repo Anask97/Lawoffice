@@ -24,3 +24,5 @@ Translations: the notary certifies Hebrew, Arabic, English and German. Turkish g
 ## Guides
 
 `src/articles.mjs` holds the Hebrew and Arabic guides, each with its source link and the date it was checked. When `OFFICE.domain` is set, the build also writes canonical and hreflang links, `sitemap.xml` and `robots.txt`.
+
+Money check (`RATE` and `money()` in `assets/portal.js`): estimates severance, notice, leave, convalescence, overtime, pension deposits and minimum wage. The figures are for 2026. Review `RATE` every January, and have the office confirm the figures marked there as coming from press sources. The site must not advise on withdrawing or keeping pension savings: that needs a pension adviser licence.

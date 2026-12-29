@@ -177,6 +177,12 @@ mark { background: var(--stone); color: var(--deep); font-weight: 700; font-size
 @media (max-width: 520px) { .board { padding-block: 3rem 4rem } .file, .sheet { padding: 1.5rem } .file { padding-bottom: 0; margin-inline-end: 10px } .verdict { margin-inline: -1.5rem; padding-inline: 1.5rem } .tiles { grid-template-columns: 1fr } .tile { min-height: 0 } .track li { font-size: .84rem } .portal-link { font-size: .95rem } }
 @media (max-width: 440px) { .find, footer .two { grid-template-columns: 1fr } .strip .tel { display: none } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+
+.money { border: 1.5px solid var(--red); border-radius: 14px; padding: 1.6rem !important; margin-top: 2rem } .total { font-size: clamp(2.2rem, 8vw, 3.2rem); line-height: 1.1; font-weight: 800; color: var(--red); margin-top: .5rem } .money dl { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; margin: 1rem 0 } .money dt, .money dd { border-top: 1px solid var(--line, #ddd); padding-top: .7rem; margin-top: .7rem } .money dd { color: var(--ink) } .money .why { grid-column: 1 / -1; border: 0; padding: 0; margin: 0; color: var(--soft); font-size: .95rem }
+.slip { background: var(--sky); border-radius: 14px; padding: 1.3rem } .slip .btn { margin-top: .8rem } #slipmsg { margin-top: .7rem; font-weight: 600 }
+.owed { background: var(--sky) } .owed .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center } .owed form { background: #fff; border-radius: 14px; padding: 1.5rem; display: grid; grid-template-columns: 1fr 8.5rem; gap: .8rem 1rem; align-items: center } .owed label { font-weight: 700 } .owed input { width: 100%; font: inherit; border: 1.5px solid #8B8EA3; border-radius: 10px; padding: .5rem .8rem; min-height: 50px } #pay-out:not([hidden]) { grid-column: 1 / -1; display: grid } #pay-out b { font-size: 2.2rem; line-height: 1.2; color: var(--red) } .owed .btn { grid-column: 1 / -1 }
+@media (max-width: 800px) { .owed .wrap { grid-template-columns: 1fr; gap: 1.5rem } }
+.lost p { margin-top: .5rem } .lost .row { margin-top: 1rem } .owed h2 + p { margin-top: .9rem } .slip .agree { margin-top: .8rem }
 </style>
 </head>
 <body>
