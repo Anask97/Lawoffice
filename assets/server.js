@@ -9,7 +9,7 @@ async function api(path, o = {}) {
 }
 const put = (c) => { const i = cases.findIndex((x) => x.id === c.id); if (i < 0) cases.unshift(c); else cases[i] = c; return c; };
 let since = 0, timer;
-async function who() { info = await api('me'); me = info.me; if (info.staff) STAFF = info.staff; if (info.prices) prices = info.prices; }
+async function who() { info = await api('me'); me = info.me; if (info.staff) STAFF = info.staff; if (info.prices) prices = info.prices; if (me && SRV === 'desk') info.stats = await api('stats').catch(() => null); }
 async function sync() { if (!me) return; const r = await api('cases?since=' + since); since = r.now; if (r.gone.length) cases = cases.filter((c) => !r.gone.includes(c.id)); r.cases.forEach(put); cases.sort((a, b) => b.created - a.created); return r.cases.length + r.gone.length; }
 // Often while a document is being prepared, otherwise twice a minute, and only when the page is visible.
 function watch() { clearTimeout(timer); timer = setTimeout(async () => { if (!document.hidden && me) try { if (await sync()) refresh(); } catch {} watch(); }, cases.some((c) => c.status === 'drafting') ? 2500 : 30000); }

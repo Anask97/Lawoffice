@@ -44,3 +44,11 @@ Money check (`RATE` and `money()` in `assets/portal.js`): estimates severance, n
 - "Tell us" box: `src/ask.mjs` holds the texts and matching words for Arabic, English, German and Turkish; `assets/app.js` matches them and opens the questionnaire. Hebrew uses `WORDS` in `assets/portal.js`.
 - Files: up to 20 per choice, in forms and in the case (`addFiles`, `sendFiles` in `assets/views.js`). The AI gets only the first five pictures of a form, with consent.
 - Guided scanner: `assets/scan.js`. Identity card (front, back only if the office asked, never the appendix) or document pages, with checks for light, glare, position and sharpness, and hiding of details. In the artifact it needs the `camera` capability. Pilot: sample cards only.
+
+## Client area, office and server
+
+- `assets/flow.js`: the only place where a case changes state. The page (pilot) and the server run the same rules.
+- `assets/desk.js`: the office dashboard. `assets/server.js`: the page's side of sign-in and storage when the real server runs.
+- `assets/arabic.js`, `assets/ar.json`: the client area in Arabic. Screens are written in Hebrew and shown through the dictionary; stored answers and documents stay in Hebrew. Add a line to `ar.json` for every new client text.
+- `src/legal.mjs`: privacy and accessibility pages. **A lawyer must approve them.** Change them together with the code they describe.
+- `server/`: see `server/README.md`. Without it the site is a pilot and must not receive real client details.

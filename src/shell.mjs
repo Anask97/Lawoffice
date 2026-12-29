@@ -23,7 +23,7 @@ export const T = {
   team: L('הצוות', 'الفريق', 'The team', 'Das Team', 'Ekip'),
   help: L('במה אפשר לעזור לכם?', 'كيف يمكننا مساعدتك؟', 'How can we help?', 'Wie können wir helfen?', 'Nasıl yardımcı olabiliriz?'),
   more: L('עוד על המשרד', 'المزيد عن المكتب', 'More about the office', 'Mehr über die Kanzlei', 'Ofis hakkında daha fazla'),
-  portal: L('האזור האישי', 'المنطقة الشخصية (بالعبرية)', 'Client portal (Hebrew)', 'Kundenportal (Hebräisch)', 'Müşteri portalı (İbranice)'),
+  portal: L('האזור האישי', 'المنطقة الشخصية', 'Client portal (Hebrew)', 'Kundenportal (Hebräisch)', 'Müşteri portalı (İbranice)'),
   render: L('הדמיה', 'تصوّر', 'Rendering', 'Visualisierung', 'Görsel'),
   renderNote: L('תמונות המשרד הן הדמיות של העיצוב החדש.', 'صور المكتب هي تصوّرات للتصميم الجديد.', 'The office pictures are renderings of the new design.', 'Die Bilder der neuen Kanzlei sind Visualisierungen.', 'Ofis görselleri yeni tasarımın çizimleridir.'),
 };
@@ -34,6 +34,7 @@ export const GALLERY = [
 ];
 // Hebrew only: the services people start with most often.
 export const ONLINE = [['new-nii', 'קצבה מהביטוח הלאומי'], ['new-board', 'הכנה לוועדה רפואית'], ['new-injury', 'תאונה או רשלנות רפואית'], ['new-pay', 'כמה כסף מגיע לי מהעבודה'], ['new-company', 'פתיחת חברה'], ['new-rent', 'חוזה שכירות'], ['new-trans', 'תרגום ונוטריון'], ['new-insol', 'חובות ושיקום כלכלי'], ['services', 'כל השירותים']];
+export const ONLINE_AR = [['new-nii', 'مخصّصات التأمين الوطني'], ['new-board', 'تحضير للجنة طبية'], ['new-injury', 'حادث أو إهمال طبي'], ['new-pay', 'كم أستحق من العمل'], ['new-company', 'فتح شركة'], ['new-rent', 'عقد إيجار'], ['new-trans', 'ترجمة وكاتب عدل'], ['new-insol', 'ديون وإعسار'], ['services', 'كل الخدمات']];
 
 // What visitors say, in their own words. Each line opens the right form (Hebrew) or page. [text, form, area]
 const S = [['new-pay', 'labor-law'], ['new-injury', 'torts'], ['new-nii', 'national-insurance'], ['new-trans', 'notary'], ['new-insol', 'insolvency']];

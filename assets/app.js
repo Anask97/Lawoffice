@@ -181,3 +181,12 @@ document.querySelectorAll('[data-child]').forEach(function (f) {
   });
   timer = setTimeout(type, 1200);
 })();
+
+(function () {
+  // Counts visits and contact clicks on the office's own server. No name, no identifier, nothing in the pilot.
+  if (document.documentElement.dataset.server === 'client') {
+    var hit = function (what) { fetch('/api/hit', { method: 'POST', keepalive: true, headers: { 'X-Kabaha': 'client' }, body: JSON.stringify({ page: location.pathname, what: what }) }).catch(function () {}); };
+    hit('view');
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'), h = a ? a.getAttribute('href') : ''; if (/^tel:/.test(h)) hit('tel'); else if (/wa\.me/.test(h)) hit('wa'); else if (/#new-/.test(h)) hit('form'); });
+  }
+})();

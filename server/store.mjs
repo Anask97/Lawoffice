@@ -26,6 +26,7 @@ export function open(dir, keyHex) {
     CREATE TABLE IF NOT EXISTS users(login TEXT PRIMARY KEY, name TEXT, role TEXT, pass TEXT, totp BLOB, step INTEGER DEFAULT 0, fails INTEGER DEFAULT 0, lock INTEGER DEFAULT 0, off INTEGER DEFAULT 0);
     CREATE TABLE IF NOT EXISTS audit(at INTEGER, who TEXT, act TEXT, kase TEXT);
     CREATE TABLE IF NOT EXISTS refs(ref TEXT PRIMARY KEY, at INTEGER);
+    CREATE TABLE IF NOT EXISTS hits(day TEXT, page TEXT, what TEXT, n INTEGER, PRIMARY KEY(day, page, what));
     CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT);`);
   const q = new Map(), sql = (s) => q.get(s) || q.set(s, db.prepare(s)).get(s);
   const get = (s, ...a) => sql(s).get(...a), all = (s, ...a) => sql(s).all(...a), run = (s, ...a) => sql(s).run(...a);

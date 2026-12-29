@@ -305,9 +305,10 @@ header.site { background: #ffffffe0; backdrop-filter: blur(16px) saturate(1.5) }
 .states { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem } .states button { background: var(--stone); border: 0; border-radius: 30px; padding: .5rem 1.1rem; font-weight: 700; min-height: 44px } .states [aria-pressed=true] { background: var(--red); color: #fff } .states i { font-style: normal; opacity: .85; margin-inline-start: .3rem }
 .filters { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 1rem; margin-top: 1rem } .app .filters label { margin: 0 } .filters input, .filters select { margin-top: .3rem; width: 100% } .cr { display: flex; align-items: center; gap: .9rem; flex: none } #desklist { margin-top: 1rem }
 .app .tools { background: var(--stone); border-radius: 14px; padding: 1.2rem 1.3rem } .tools h3 { font-size: 1.05rem; margin-top: 1.2rem } .tools .d { margin-top: .5rem; font-size: .98rem } .tools .d small { display: block; color: var(--soft) } .mini-f { display: grid; gap: .5rem; margin-top: .7rem }
-.enterbox { max-width: 30rem } .signin { border: 0; border-radius: 18px; padding: 1.8rem; width: min(440px, 92vw) } .signin::backdrop { background: #241419b3 } .signin p { margin-top: .5rem } .signin input { width: 100% }
+.enterbox { max-width: 30rem } .signin { border: 0; border-radius: 18px; padding: 1.8rem; width: min(440px, 92vw) } .signin::backdrop { background: #241419b3 } .signin p { margin-top: .5rem } .signin input { width: 100%; font: inherit; border: 1.5px solid #8B8EA3; border-radius: 10px; padding: .7rem .9rem; min-height: 50px; margin: .4rem 0 .8rem }
 @media (max-width: 1020px) { .board { grid-template-columns: 1fr 1fr } .board section:first-child { grid-column: 1 / -1 } } @media (max-width: 640px) { .board, .filters { grid-template-columns: 1fr } .cr { flex-direction: column-reverse; align-items: end; gap: .3rem } }
 html[data-server=desk] #home, html[data-server=desk] .help { display: none }
+.page-head { background: linear-gradient(#f3eff0, #fafafa); padding: 2.6rem 0 1.4rem } .page-head p { margin-top: .5rem; max-width: 60ch } .legal.links { border: 0; margin: 0; padding-top: .3rem } .legal.links a { color: inherit; margin-inline-end: 1.2rem } .hits { margin: 1rem 0 }
 </style>
 </head>
 <body>
@@ -332,7 +333,7 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
     <div><h3>תחומי עיסוק</h3><ul class="two"><li><a href="national-insurance.html">ביטוח לאומי</a></li><li><a href="torts.html">תאונות ונזיקין</a></li><li><a href="medical-malpractice.html">רשלנות רפואית</a></li><li><a href="work-accidents.html">תאונות עבודה ובנייה</a></li><li><a href="road-accidents.html">תאונות דרכים</a></li><li><a href="insurance-claims.html">ביטוחים פרטיים ואובדן כושר עבודה</a></li><li><a href="labor-law.html">דיני עבודה וזכויות עובדים</a></li><li><a href="insolvency.html">חובות ושיקום כלכלי</a></li><li><a href="notary.html">שירותי נוטריון</a></li><li><a href="rental-contracts.html">חוזי שכירות</a></li><li><a href="inheritance-land.html">ירושות, צוואות ומקרקעין</a></li><li><a href="child-savings.html">חיסכון לכל ילד</a></li><li><a href="business.html">ליווי עסקים וקבלנים</a></li><li><a href="company-disputes.html">סכסוכי חברות ושותפים</a></li><li><a href="import-trade.html">יבוא וסחר בינלאומי</a></li><li><a href="aviation.html">טיסות ותעופה</a></li></ul></div>
     <div><h3>שירותים</h3><ul><li><a href="index.html#services">כל השירותים אונליין</a></li><li><a href="open-company.html">פתיחת חברה</a></li><li><a href="child-savings.html">חיסכון לכל ילד</a></li><li><a href="guides.html">מדריכים</a></li><li><a href="careers.html">קריירה ושותפויות</a></li><li><a href="index.html#my">האזור האישי</a></li></ul></div><div><h3>יצירת קשר</h3><ul><li>ברטעה</li><li>טלפון ופקס: <a href="tel:+97246254104"><bdi dir="ltr">04-6254104</bdi></a></li><li>WhatsApp: <a href="https://wa.me/972505669505" target="_blank" rel="noopener"><bdi dir="ltr">050-566-9505</bdi></a></li><li>דוא״ל: <a href="mailto:Office@munirlegal.com"><bdi dir="ltr">Office@munirlegal.com</bdi></a></li><li>שעות פעילות: א׳–ה׳ 08:30–17:00</li></ul></div>
   </div>
-  <img class="lockup" src="assets/img/logo-white.svg" alt="MK Kabha Law Firm" loading="lazy"><p class="legal">© 2026 מוניר כבהא, משרד עורכי דין ונוטריון. המידע באתר הוא כללי ואינו מהווה ייעוץ משפטי. כל מקרה נבחן לפי נסיבותיו.</p>
+  <img class="lockup" src="assets/img/logo-white.svg" alt="MK Kabha Law Firm" loading="lazy"><p class="legal">© 2026 מוניר כבהא, משרד עורכי דין ונוטריון. המידע באתר הוא כללי ואינו מהווה ייעוץ משפטי. כל מקרה נבחן לפי נסיבותיו.</p><p class="legal links"><a href="privacy.html">פרטיות</a> <a href="accessibility.html">נגישות</a></p>
 </div></footer>
 <details class="help"><summary><svg viewBox="0 0 48 44" aria-hidden="true"><path class="bub" d="M8 4h32a5 5 0 0 1 5 5v19a5 5 0 0 1-5 5H23l-10 8v-8H8a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z"/><circle cx="14" cy="18.500" r="3"/><circle cx="24" cy="18.500" r="3"/><circle cx="34" cy="18.500" r="3"/></svg><span>איך אפשר לעזור?</span></summary><div><a href="index.html#services">למלא טופס קצר</a><a href="https://wa.me/972505669505?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%D7%99." target="_blank" rel="noopener">לכתוב בוואטסאפ</a><a href="tel:+97246254104">להתקשר</a></div></details>
 <div class="mobile-bar"><a class="call" href="tel:+97246254104">התקשרו</a><a class="wa" href="https://wa.me/972505669505?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%D7%99." target="_blank" rel="noopener">WhatsApp</a></div>
@@ -518,6 +519,15 @@ document.querySelectorAll('[data-child]').forEach(function (f) {
     root.classList.remove('moving'); if (on) { void root.offsetWidth; root.classList.add('moving'); type(); }
   });
   timer = setTimeout(type, 1200);
+})();
+
+(function () {
+  // Counts visits and contact clicks on the office's own server. No name, no identifier, nothing in the pilot.
+  if (document.documentElement.dataset.server === 'client') {
+    var hit = function (what) { fetch('/api/hit', { method: 'POST', keepalive: true, headers: { 'X-Kabaha': 'client' }, body: JSON.stringify({ page: location.pathname, what: what }) }).catch(function () {}); };
+    hit('view');
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'), h = a ? a.getAttribute('href') : ''; if (/^tel:/.test(h)) hit('tel'); else if (/wa\.me/.test(h)) hit('wa'); else if (/#new-/.test(h)) hit('form'); });
+  }
 })();
 </script>
 </body></html>

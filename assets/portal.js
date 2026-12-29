@@ -236,6 +236,7 @@ async function readSlip(b) {
 
 /*VIEWS*/
 /*SERVER*/
+/*ARABIC*/
 /* signature pad */
 let pen = null;
 const spot = (k, e) => { const b = k.getBoundingClientRect(); return [(e.clientX - b.left) * k.width / b.width, (e.clientY - b.top) * k.height / b.height]; };
