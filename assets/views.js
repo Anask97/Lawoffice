@@ -10,11 +10,13 @@ async function shrink(file) {
 }
 async function putFile(id, file, need, by) {
   const no = okFile(file); if (no) throw { say: no };
-  const blob = await shrink(file), x = { k: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n: file.name.slice(0, 80), need, by, at: Date.now(), type: blob.type, st: 'new' }, a = await assets();
+  const blob = await shrink(file);
+  if (SRV) return void put((await api(`cases/${id}/files?need=${encodeURIComponent(need)}&name=${encodeURIComponent(file.name.slice(0, 80))}`, { raw: blob })).case);
+  const x = { k: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n: file.name.slice(0, 80), need, by, at: Date.now(), type: blob.type, st: 'new' }, a = await assets();
   if (a) x.id = (await a.upload(blob)).id; else await idb('readwrite', (s) => s.put(blob, x.k));
   const c = cases.find((q) => q.id === id); if (!c) return; (c.files ||= []).push(x); await save(c);
 }
-const fileUrl = async (x) => (urls[x.k] ||= x.id ? '/_blob/' + encodeURIComponent(x.id) : URL.createObjectURL(await idb('readonly', (s) => s.get(x.k))));
+const fileUrl = async (x) => (urls[x.k] ||= SRV ? '/api/files/' + encodeURIComponent(x.k) : x.id ? '/_blob/' + encodeURIComponent(x.id) : URL.createObjectURL(await idb('readonly', (s) => s.get(x.k))));
 async function hydrate() { const c = cur(); if (!c?.files) return; for (const el of app.querySelectorAll('[data-file]')) { const x = c.files.find((f) => f.k === el.dataset.file); if (!x) continue; try { const u = await fileUrl(x); if (el.tagName === 'IMG') el.src = u; else el.href = u; } catch { el.closest('.fcard')?.classList.add('lostfile'); } } }
 const needs = (c) => [...(NEED[c.service] || []), ...(c.need || []).map((n) => [n, 1])];
 const lack = (c) => (['done', 'closed'].includes(c.status) ? [] : needs(c).filter(([n, req]) => req && !(c.files || []).some((f) => f.need === n && f.st !== 'again')));
@@ -27,7 +29,7 @@ function docs(c, by) {
   const card = (f) => `<div class="fcard">${f.type === 'application/pdf' ? '<span class="pdf">PDF</span>' : `<img data-file="${f.k}" alt="">`}<div><b>${esc(f.n)}</b><small>${fmt(f.at)}</small><span class="fst f-${f.st}">${f.by === 'office' ? 'מהמשרד' : { new: 'התקבל, מחכה לבדיקה', ok: 'נבדק ומתאים', again: 'צריך צילום חדש' }[f.st]}</span></div><div class="fbtn"><a data-file="${f.k}" target="_blank" rel="noopener">פתיחה</a>${desk && f.by !== 'office' ? `<button data-act="fok" data-k="${f.k}">מתאים</button><button data-act="fno" data-k="${f.k}">לבקש שוב</button>` : f.by === by && f.st !== 'ok' ? `<button data-act="fdel" data-k="${f.k}">מחיקה</button>` : ''}</div></div>`;
   const line = ([n, req]) => { const fs = all.filter((f) => f.need === n && f.by !== 'office'), good = fs.some((f) => f.st !== 'again'); return `<li class="${good ? 'has' : req ? 'miss' : ''}"><div class="nh"><div><b>${esc(n)}</b><small>${good ? 'יש בתיק' : fs.length ? 'צריך צילום חדש' : req ? 'חסר' : 'רק אם יש'}</small></div>${desk ? '' : `<div class="two">${scanBtn(n, isId(n) && !good)}${up(n, fs.length ? 'הוספת קבצים' : 'העלאת קבצים', good || !req || isId(n) ? 'ghost' : 'red')}</div>`}</div>${fs.map(card).join('')}</li>`; };
   const rest = all.filter((f) => f.by !== 'office' && !names.some(([n]) => n === f.need)), mine = all.filter((f) => f.by === 'office');
-  return `<section class="docs"><h2>${desk ? 'מסמכי הלקוח' : 'המסמכים שלכם'}</h2><p class="mute">אפשר לבחור כמה קבצים יחד או לגרור אותם לכאן. תמונה או PDF, עד 15 מגה לקובץ. בפיילוט העלו רק מסמכים לדוגמה.</p><ul class="needs">${names.map(line).join('')}<li class="${rest.length ? 'has' : ''}"><div class="nh"><div><b>${OTHER}</b><small>כל דבר שיכול לעזור</small></div>${desk ? '' : `<div class="two">${scanBtn(OTHER)}${up(OTHER, 'העלאת קבצים')}</div>`}</div>${rest.map(card).join('')}</li></ul>
+  return `<section class="docs"><h2>${desk ? 'מסמכי הלקוח' : 'המסמכים שלכם'}</h2><p class="mute">אפשר לבחור כמה קבצים יחד או לגרור אותם לכאן. תמונה או PDF, עד 15 מגה לקובץ.${SRV ? '' : ' בפיילוט העלו רק מסמכים לדוגמה.'}</p><ul class="needs">${names.map(line).join('')}<li class="${rest.length ? 'has' : ''}"><div class="nh"><div><b>${OTHER}</b><small>כל דבר שיכול לעזור</small></div>${desk ? '' : `<div class="two">${scanBtn(OTHER)}${up(OTHER, 'העלאת קבצים')}</div>`}</div>${rest.map(card).join('')}</li></ul>
   ${mine.length || desk ? `<h3>מסמכים מהמשרד</h3>${mine.map(card).join('')}${desk ? `<div class="row">${up('מהמשרד', 'העלאת מסמך ללקוח', 'dark')}</div><form data-act="need" class="inline"><label for="need">לבקש מהלקוח מסמך נוסף</label><input id="need" required placeholder="למשל: אישור ניהול חשבון"><button class="btn ghost">שליחת הבקשה</button></form>` : ''}` : ''}<p class="err" role="alert"></p></section>`;
 }
 
@@ -52,8 +54,8 @@ function now(c) {
   return { drafting: ['מכינים את המסמך', 'זה לוקח רגע. אפשר להשאיר את הדף פתוח.'], sent: s.call ? ['המשרד יתקשר אליכם', 'נעבור יחד על הפרטים ונסגור את התשלום.'] : s.pro ? ['המשרד בודק', 'התשובה תופיע כאן.'] : ['המשרד מכין הצעת מחיר', 'אין חיוב לפני שתאשרו.'], closed: ['התיק נסגר', 'אפשר לכתוב למשרד בכל שאלה.'] }[c.status] || ['עורך הדין עובד על התיק', 'אין מה לעשות עכשיו. נעדכן כאן.'];
 }
 const caseCard = (c) => { const x = now(c), done = isPro(c) ? 0 : ST[c.status][0]; return `<a class="ccard" href="#case-${c.id}"><img src="assets/img/${SHOT[c.service]}.jpg" alt=""><div><b>${esc(svc(c.service).t)}</b><small>נפתח ב־${fmt(c.created)}</small>${isPro(c) ? '' : `<div class="mini" aria-hidden="true">${STEPS.map((_, i) => `<i class="${i <= done ? 'on' : ''}"></i>`).join('')}</div>`}<p>${x[0]}</p></div><mark class="${x[2] ? 'you' : 'us'}">${x[2] ? 'התור שלכם' : 'אצל המשרד'}</mark></a>`; };
-const row = (c) => `<a class="case" href="#desk-${c.id}"><span><b>${esc(c.data.name)}: ${esc(svc(c.service).t)}</b><small>${fmt(c.created)}${(c.files || []).some((f) => f.st === 'new' && f.by !== 'office') ? ', יש מסמכים חדשים לבדיקה' : ''}</small></span><mark class="s-${c.status}">${stText(c)}</mark></a>`;
-const bar = (on) => `<div class="tabs">${[['my', 'אזור הלקוח'], ['desk', 'עמדת המשרד'], ['pro', 'עורכי דין שותפים']].map(([k, t]) => `<a href="#${k}"${on === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<small>פיילוט: אל תזינו פרטים של אנשים אמיתיים. ${mode}.</small></div>`;
+const bar = (on) => (SRV ? (me ? `<div class="tabs">${SRV === 'desk' ? '<a href="#desk" aria-current="page">עמדת המשרד</a>' : `<a href="#my"${on === 'my' ? ' aria-current="page"' : ''}>האזור האישי</a>${on === 'pro' || cases.some(isPro) ? `<a href="#pro"${on === 'pro' ? ' aria-current="page"' : ''}>עורכי דין שותפים</a>` : ''}`}<small>${me.name ? esc(me.name) + '. ' : ''}<button type="button" class="link" data-act="logout">יציאה</button></small></div>` : '')
+  : `<div class="tabs">${[['my', 'אזור הלקוח'], ['desk', 'עמדת המשרד'], ['pro', 'עורכי דין שותפים']].map(([k, t]) => `<a href="#${k}"${on === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<small>פיילוט: אל תזינו פרטים של אנשים אמיתיים. ${mode}.</small></div>`);
 const msgs = (c, by) => `<section class="msgs"><h2>הודעות</h2>${c.msgs.length ? c.msgs.map((m) => `<p class="m ${m.by}"><b>${m.by === 'client' ? 'לקוח' : 'המשרד'}</b>${esc(m.t)}<small>${fmt(m.at)}</small></p>`).join('') : '<p class="mute">אין עדיין הודעות.</p>'}<form data-act="msg" data-by="${by}"><label for="msg">הודעה חדשה</label><textarea id="msg" required rows="2"></textarea><button class="btn dark">שליחת הודעה</button></form></section>`;
 
 /* forms */
@@ -88,13 +90,13 @@ function addFiles(list, need) { const bad = []; for (const file of list) { const
 async function sendFiles(id, list, need, by, tell) {
   const bad = [], L = [...list]; let n = 0; if (L.length > MANY) bad.push(`אפשר ${MANY} קבצים בכל פעם. העלו את השאר עכשיו`);
   for (const x of L.slice(0, MANY)) { tell?.(`מעלה ${++n} מתוך ${Math.min(L.length, MANY)}`); try { await putFile(id, x, need, by); } catch (e) { bad.push(`${x.name}: ${e?.say || 'ההעלאה נכשלה, נסו שוב'}`); } }
-  const now = cases.find((c) => c.id === id); if (now?.fileErr && !bad.length) { delete now.fileErr; await save(now).catch(fail); }
+  const now = cases.find((c) => c.id === id); if (now?.fileErr && !bad.length) { delete now.fileErr; if (!SRV) await save(now).catch(fail); }
   if (cur()?.id === id) { route(true); if (bad.length) fail(bad.join('. ')); }
 }
 let form = null;
 const dkey = (id) => 'kabaha-form-' + id;
 const keep = () => { if (form && !form.edit) try { localStorage.setItem(dkey(form.id), JSON.stringify(form.v)); } catch {} };
-const PRIVACY = '<details class="priv"><summary>מה קורה עם הפרטים שלי?</summary><p>אין חובה בחוק למסור את הפרטים. בלי שם וטלפון לא נוכל לחזור אליכם, ובלי שאר הפרטים המסמך עלול להיות חלקי. הפרטים והקבצים מיועדים להכנת המסמך, לייעוץ ולקשר איתכם. אחראי עליהם: משרד עו״ד מוניר כבהא, 04-6254104. הם עוברים לשירות האחסון של האתר, ורק אם סימנתם אישור גם לשירות ה־AI של Claude מחברת Anthropic. כשהסליקה תחובר, גם לחברת הסליקה. אפשר לבקש מהמשרד לראות את המידע ולתקן אותו.</p></details>';
+const PRIVACY = '<details class="priv"><summary>מה קורה עם הפרטים שלי?</summary><p>אין חובה בחוק למסור את הפרטים. בלי שם וטלפון לא נוכל לחזור אליכם, ובלי שאר הפרטים המסמך עלול להיות חלקי. הפרטים והקבצים מיועדים להכנת המסמך, לייעוץ ולקשר איתכם. אחראי עליהם: משרד עו״ד מוניר כבהא, 04-6254104. הם עוברים לשירות האחסון של האתר, ורק אם סימנתם אישור גם לשירות ה־AI של Claude מחברת Anthropic. אם תשלמו באתר, גם לחברת הסליקה. אפשר לבקש מהמשרד לראות את המידע ולתקן אותו. הפירוט המלא ב<a href="privacy.html">דף הפרטיות</a>.</p></details>';
 const verified = () => cases.some((c) => c.service === 'lawyer' && c.status === 'done');
 function vNew(id) {
   const s = svc(id); if (!s) return vMissing();
@@ -108,7 +110,7 @@ function vNew(id) {
   <ol>${names.map((t, i) => `<li class="${i < form.step ? 'past' : i === form.step ? 'now' : ''}">${i !== form.step && i <= form.top ? `<button type="button" data-act="goto" data-i="${i}">${t}</button>` : `<span${i === form.step ? ' aria-current="step"' : ''}>${t}</span>`}</li>`).join('')}</ol>
   ${need.length ? `<details class="prep"${innerWidth > 1020 ? ' open' : ''}><summary>מה כדאי להכין</summary><ul>${need.map(([t, r]) => `<li>${t}${r ? '' : ', אם יש'}</li>`).join('')}</ul><p>אפשר להעלות גם אחר כך, בתיק.</p></details>` : ''}</aside>
   <form class="form card" data-act="step"><div class="stephead"><small>שלב ${form.step + 1} מתוך ${n + 1}</small><h2>${last ? 'בדיקה ושליחה' : p.t}</h2><p>${last ? 'עברו על הפרטים. אפשר לתקן כל חלק.' : p.hint}</p></div>
-  ${last ? `<div class="review">${details({ service: id, data: form.v }, 1)}</div>${form.files.length ? `<p>יצורפו לתיק ${form.files.length} קבצים.</p>` : ''}${id === 'lawyer' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני עורך דין עם רישיון בתוקף, ומאשר למשרד לבדוק זאת מול לשכת עורכי הדין.</span></label>' : id === 'job' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני מאשר למשרד לשמור את הפרטים כדי לטפל במועמדות שלי.</span></label>' : `<label class="agree"><input type="checkbox" id="agree" required><span>ברור לי שאין למסמך תוקף לפני בדיקה ואישור של עורך דין.</span></label><label class="agree"><input type="checkbox" id="useai"><span>אני מסכים שהפרטים שמסרתי, כולל צילומים ומידע רפואי, יישלחו ל־AI כדי להכין טיוטה. בלי סימון, עורך דין יכין אותה בעצמו.</span></label>`}${PRIVACY}` : p.fields.map((f) => fieldHtml(f, form.v)).join('')}
+  ${last ? `<div class="review">${details({ service: id, data: form.v }, 1)}</div>${form.files.length ? `<p>יצורפו לתיק ${form.files.length} קבצים.</p>` : ''}${id === 'lawyer' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני עורך דין עם רישיון בתוקף, ומאשר למשרד לבדוק זאת מול לשכת עורכי הדין.</span></label>' : id === 'job' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני מאשר למשרד לשמור את הפרטים כדי לטפל במועמדות שלי.</span></label>' : `<label class="agree"><input type="checkbox" id="agree" required><span>ברור לי שאין למסמך תוקף לפני בדיקה ואישור של עורך דין.</span></label>${SRV && !info.ai ? '' : '<label class="agree"><input type="checkbox" id="useai"><span>אני מסכים שהפרטים שמסרתי, כולל צילומים ומידע רפואי, יישלחו ל־AI כדי להכין טיוטה. בלי סימון, עורך דין יכין אותה בעצמו.</span></label>'}`}${PRIVACY}` : p.fields.map((f) => fieldHtml(f, form.v)).join('')}
   <p class="err" role="alert"></p><div class="row"><button class="btn red">${last ? (s.pro ? 'שליחה למשרד' : form.edit ? 'שמירה ועדכון התיק' : 'פתיחת התיק ותצוגה מקדימה') : 'המשך'}</button>${form.step ? '<button type="button" class="btn ghost" data-act="prev">חזרה</button>' : ''}<small class="saved">${form.edit ? '' : 'נשמר בדפדפן הזה. אפשר לעצור ולחזור.'}</small></div></form></div>`;
 }
 function collect(f, final) {
@@ -121,6 +123,7 @@ function collect(f, final) {
   keep();
 }
 async function start(c, files) {
+  if (SRV) { let bad = 0; for (const x of files) try { await putFile(c.id, x.file, x.need, 'client'); } catch { bad = 1; } const n = put((await api(`cases/${c.id}/start`, { body: {} })).case); if (bad) n.fileErr = 1; watch(); return refresh(); }
   for (const x of files) try { await putFile(c.id, x.file, x.need, 'client'); } catch { const q = cases.find((y) => y.id === c.id); if (q) q.fileErr = 1; }
   c = cases.find((y) => y.id === c.id) || c;
   return c.ai ? makeDraft(c, files.map((x) => x.file).filter((x) => x.type.startsWith('image/')), '', isPro(c) ? 'sent' : 'preview') : manual(c);
@@ -130,10 +133,11 @@ async function start(c, files) {
 const vMissing = () => `<div class="narrow"><h1>${ready ? 'לא מצאנו את הדף הזה' : 'טוען'}</h1>${ready ? '<p class="sub">ייתכן שהתיק נמחק או שהקישור לא שלם.</p><p><a class="btn red" href="#my">לאזור האישי</a></p>' : ''}</div>`;
 const HOWTO = '<ol class="howto"><li><b>ממלאים טופס</b><span>כל טופס פותח תיק משלו.</span></li><li><b>רואים תצוגה מקדימה</b><span>עם הפרטים שלכם.</span></li><li><b>שולחים ומשלמים</b><span>המחיר מופיע לפני התשלום.</span></li><li><b>מורידים</b><span>אחרי שעורך דין בדק ואישר.</span></li></ol>';
 function vMy() {
+  if (SRV && ready && !me) return vEnter();
   const mine = cases.filter((c) => !isPro(c)), todo = mine.filter((c) => now(c)[2] && c.status !== 'closed');
   return `${bar('my')}<div class="mytop"><div><h1>האזור האישי</h1><p class="sub">${mine.length ? 'כל התיקים, המסמכים וההודעות שלכם במקום אחד.' : 'כאן יופיעו התיקים שלכם. עוד לא פתחתם תיק.'}</p></div><a class="btn red" href="#services">פתיחת תיק חדש</a></div>
   ${!ready ? '<p>טוען</p>' : ''}${todo.length ? `<section class="todo"><h2>מה צריך מכם עכשיו</h2>${todo.map((c) => { const x = now(c); return `<div><p><b>${x[0]}</b><span>${esc(svc(c.service).t)}. ${x[1]}</span></p><a class="btn red" href="#case-${c.id}" data-tab="${x[4]}">${x[3]}</a></div>`; }).join('')}</section>` : ''}
-  ${mine.length ? `<section><h2>התיקים שלי</h2><div class="ccards">${mine.map(caseCard).join('')}</div></section><details class="priv"><summary>איך זה עובד?</summary>${HOWTO}</details>` : ready ? `<section><h2>איך זה עובד</h2>${HOWTO}<div class="row"><button class="btn ghost" data-act="demo">להראות לי תיק לדוגמה</button></div></section>` : ''}`;
+  ${mine.length ? `<section><h2>התיקים שלי</h2><div class="ccards">${mine.map(caseCard).join('')}</div></section><details class="priv"><summary>איך זה עובד?</summary>${HOWTO}</details>` : ready ? `<section><h2>איך זה עובד</h2>${HOWTO}<div class="row">${SRV ? '' : '<button class="btn ghost" data-act="demo">להראות לי תיק לדוגמה</button>'}</div></section>` : ''}`;
 }
 // The page never receives more than the opening. The blurred lines are filler, not the draft.
 const FILL = 'הטקסט המלא ייפתח אחרי שעורך דין יבדוק ויאשר אותו. ';
@@ -146,11 +150,10 @@ function preview(c, s) {
   const send = `<div class="unlock"><h2>${h}</h2><p>${p}</p><button class="btn red" data-act="send">${s.call ? 'שליחה למשרד' : f ? 'שליחה לעורך דין והמשך לתשלום' : 'שליחה לעורך דין וקבלת הצעת מחיר'}</button><p class="mute">${f && !s.call ? 'הסכום יופיע לפני התשלום.' : 'השליחה לא מחייבת בתשלום.'}</p></div>`;
   if (t) return `<div class="sheet">${HEADER}<p class="stampline">תצוגה מקדימה. עורך דין עוד לא בדק אותה, ואין לה תוקף.</p><h2>${esc(t[0])}</h2><pre>${esc(t[1]).replaceAll(gap, '<i class="gap">להשלמה</i>')}</pre>${veil(t[2])}${send}</div>`;
   if (!c.draft) return `<div class="sheet plain"><p>${c.ai ? esc(c.aiError) : 'לא ביקשתם שימוש ב־AI, ולכן אין תצוגה מקדימה. עורך דין יכין את המסמך בעצמו.'}</p>${send}</div>`;
-  return `<div class="sheet">${HEADER}<p class="stampline">טיוטת AI שלא נבדקה. אין לה תוקף.</p><h2>${s.out}</h2><pre>${esc(opening(c.draft))}</pre>${veil(c.outline?.length ? c.outline : ['המשך המסמך', 'פרטים ותנאים', 'חתימות'])}${send}</div>`;
+  return `<div class="sheet">${HEADER}<p class="stampline">טיוטת AI שלא נבדקה. אין לה תוקף.</p><h2>${s.out}</h2><pre>${esc(SRV ? c.draft : opening(c.draft))}</pre>${veil(c.outline?.length ? c.outline : ['המשך המסמך', 'פרטים ותנאים', 'חתימות'])}${send}</div>`;
 }
 const recView = (c) => (c.rec ? `<div class="rec"><small>ההמלצה של עורך הדין</small><h2>${esc(c.rec.t)}</h2>${c.rec.note ? `<p>${esc(c.rec.note)}</p>` : ''}${c.rec.call ? `<p><b>שיחת ייעוץ: ${fmt(new Date(c.rec.call))}</b></p>` : ''}</div>` : '');
 // Representation at National Insurance: https://www.btl.gov.il/Pages/MeyatzegGimlaot.aspx (lawyer's smart card, client's consent)
-const NII = ['board', 'child', 'nii'], NII_ST = ['עוד לא התחיל', 'נשלח ללקוח לחתימה', 'נחתם אצל הלקוח', 'שודר לביטוח הלאומי, אישור עד 48 שעות', 'אושר, אפשר לראות את התיק'];
 const intl = (t) => String(t || '').replace(/\D/g, '').replace(/^0/, '972');
 const niiText = (c) => `שלום ${c.data.name}, כאן משרד עו״ד מוניר כבהא. כדי שנוכל לבדוק את התיק שלכם בביטוח הלאומי צריך ייפוי כוח וויתור סודיות. הטופס מצורף כאן. קראו אותו, חתמו בעט ליד כל סימון, ושלחו צילום ברור. אפשר גם לחתום במשרד. אל תשלחו לנו סיסמה או קוד כניסה, אנחנו לא צריכים אותם.`;
 const niiDesk = (c) => (!NII.includes(c.service) || ['drafting', 'done', 'closed'].includes(c.status) ? '' : `<section class="nii"><h2>הרשאה לביטוח הלאומי</h2><p><b>${NII_ST[c.nii || 0]}</b></p>${[
@@ -159,12 +162,10 @@ const niiDesk = (c) => (!NII.includes(c.service) || ['drafting', 'done', 'closed
   '<p>סורקים את הטופס ומשדרים אותו במערכת המייצגים.</p><button class="btn ghost" data-act="nii">שידרתי</button>',
   '<p>כשהסמל של האזור האישי במערכת הופך לכחול, אפשר להיכנס.</p><button class="btn ghost" data-act="nii">ההרשאה אושרה</button>',
   '<p>נכנסים לאזור האישי של הלקוח דרך מערכת המייצגים, ומעדכנים כאן בהודעה מה מצאתם.</p>'][c.nii || 0]}</section>`);
-const BTL_ST = ['התביעה הוגשה', 'חסרים מסמכים', 'נקבעה ועדה', 'מחכים להחלטה', 'התקבלה החלטה', 'הוגש ערר'];
 const day = (d) => new Date(d + 'T00:00').toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' });
 const btlDesk = (c) => (c.nii >= 4 && !['done', 'closed'].includes(c.status) ? `<form data-act="btl" class="inline"><h2>עדכון ללקוח מהביטוח הלאומי</h2><label for="b-st">מה המצב?</label><select id="b-st">${BTL_ST.map((x) => `<option${c.btl?.[0]?.st === x ? ' selected' : ''}>${x}</option>`).join('')}</select><label for="b-d">התאריך הבא <small>(ועדה או מועד אחרון)</small></label><input id="b-d" type="date"><label for="b-n">מה הלקוח צריך לדעת או לעשות?</label><textarea id="b-n" rows="2"></textarea><button class="btn dark">עדכון הלקוח</button></form>` : '');
 const btlClient = (c) => (c.btl?.length ? `<section class="btl"><h2>התיק שלכם בביטוח הלאומי</h2><p class="big-st">${esc(c.btl[0].st)}</p>${c.btl[0].d ? `<p><b>${day(c.btl[0].d)}</b>${left(c.btl[0].d) > 0 ? `, בעוד ${left(c.btl[0].d)} ימים` : ''}</p>` : ''}${c.btl[0].n ? `<p>${esc(c.btl[0].n)}</p>` : ''}${c.btl.length > 1 ? `<details class="priv"><summary>עדכונים קודמים</summary>${c.btl.slice(1).map((x) => `<p>${fmt(x.at)}: ${esc(x.st)}${x.n ? '. ' + esc(x.n) : ''}</p>`).join('')}</details>` : ''}<p class="mute">עודכן על ידי המשרד ב־${fmt(c.btl[0].at)}. את התיק המלא רואים ב<a href="https://ps.btl.gov.il/" target="_blank" rel="noopener">אתר האישי של הביטוח הלאומי</a>, בכניסה שלכם.</p></section>` : '');
 const niiClient = (c) => c.btl?.length ? btlClient(c) : (c.nii ? `<div class="paybox"><h2>ההרשאה לביטוח הלאומי</h2><p>${['', 'שלחנו לכם בוואטסאפ ייפוי כוח וויתור סודיות. חתמו בעט ושלחו צילום.', 'הטופס החתום הגיע. אנחנו משדרים אותו לביטוח הלאומי.', 'הטופס שודר. האישור מגיע בדרך כלל עד 48 שעות.', 'ההרשאה אושרה. עורך הדין יכול לראות את התיק שלכם בביטוח הלאומי.'][c.nii]}</p></div>` : '');
-const RECS = ['להגיע לבד, עם תיק ההכנה', 'להגיע יחד עם עורך דין', 'לבקש דחייה ולהשלים מסמכים', 'להשיג חוות דעת של רופא מומחה לפני הוועדה', 'לבקש ועדה בווידאו או לפי מסמכים', 'נחליט בשיחת הייעוץ'];
 function payRows(c) {
   const q = price(c.quote), cap = CAP[c.service], vat = cap ? 0 : Math.round(q.fee * VAT * 100) / 100;
   return `<dl class="sum"><dt>${cap ? 'דמי פתיחת תיק' : 'שכר טרחה'}</dt><dd>${nis(q.fee)}</dd>${cap ? '' : `<dt>מע״מ ${VAT * 100}%</dt><dd>${nis(vat)}</dd>`}${+q.exp ? `<dt>הוצאות${q.what ? ' (' + esc(q.what) + ')' : ''}</dt><dd>${nis(q.exp)}</dd>` : ''}<dt>סך הכול</dt><dd>${nis(+q.fee + vat + +(q.exp || 0))}</dd></dl>`;
@@ -180,8 +181,8 @@ function vCase(id) {
     : c.status === 'sent' && !s.pro ? `<div class="paybox"><h2>${s.call ? 'הבקשה אצל המשרד' : 'הבקשה אצל עורך הדין'}</h2><p>${s.call ? 'נתקשר לטלפון שמסרתם, נעבור על הפרטים, ונשלם יחד את האגרה בזמן ההגשה.' : 'המשרד קורא את הפרטים ושולח לכאן הצעת מחיר. אין חיוב לפני שתאשרו.'}</p>${c.quote ? payRows(c) + '<p class="mute">זה הסכום הצפוי. הוא סופי רק אחרי השיחה.</p>' : ''}</div>`
     : c.status === 'done' && s.id === 'lawyer' ? '<div class="row"><a class="btn red" href="#pro">לאזור השותפים</a></div>'
     : c.status === 'done' && s.id === 'job' ? ''
-    : c.status === 'done' ? `${DONE[c.service] ? `<p class="warn">${DONE[c.service]}</p>` : ''}<div class="doc">${HEADER}<p class="ok">עורך הדין בדק ואישר ב־${fmt(c.approved)}</p><pre>${esc(c.draft)}</pre></div><div class="row"><button class="btn red" data-act="dl">הורדת המסמך</button></div>`
-    : c.status === 'pay' ? `<div class="paybox"><h2>אחרי התשלום עורך דין מתחיל לעבוד</h2>${payRows(c)}${CAP[c.service] ? '<p>בתביעות נכות החוק מגביל את שכר הטרחה. עכשיו משלמים רק פתיחת תיק, והיתרה תלויה בקצבה שתאושר. ההכנה והליווי לוועדה כלולים. אפשר גם לקבל הכנה בחינם במרכזי ״יד מכוונת״ של הביטוח הלאומי, 2496*.</p>' : ''}<button class="btn red" data-act="paid">תשלום בהדגמה</button><p class="mute">הסליקה עוד לא מחוברת. הכפתור לא מחייב כסף.</p></div>` : '';
+    : c.status === 'done' ? `${DONE[c.service] ? `<p class="warn">${DONE[c.service]}</p>` : ''}<div class="doc">${HEADER}<p class="ok">${c.approver ? esc(c.approver) + ' בדק ואישר' : 'עורך הדין בדק ואישר'} ב־${fmt(c.approved)}</p><pre>${esc(c.draft)}</pre></div><div class="row"><button class="btn red" data-act="dl">הורדת המסמך</button></div>`
+    : c.status === 'pay' ? `<div class="paybox"><h2>אחרי התשלום עורך דין מתחיל לעבוד</h2>${payRows(c)}${CAP[c.service] ? '<p>בתביעות נכות החוק מגביל את שכר הטרחה. עכשיו משלמים רק פתיחת תיק, והיתרה תלויה בקצבה שתאושר. ההכנה והליווי לוועדה כלולים. אפשר גם לקבל הכנה בחינם במרכזי ״יד מכוונת״ של הביטוח הלאומי, 2496*.</p>' : ''}${!SRV ? '<button class="btn red" data-act="paid">תשלום בהדגמה</button><p class="mute">הסליקה עוד לא מחוברת. הכפתור לא מחייב כסף.</p>' : c.link ? `<a class="btn red" href="${esc(c.link)}" target="_blank" rel="noopener">לתשלום המאובטח</a><p class="mute">התשלום נעשה באתר של חברת הסליקה. כשהוא יאושר, המצב כאן יתעדכן.</p>` : '<p>המשרד ישלח לכאן קישור לתשלום מאובטח. אפשר גם לשלם במשרד.</p>'}</div>` : '';
   const T = [['now', 'מצב התיק', ''], ['docs', 'מסמכים', n ? (n === 1 ? 'חסר אחד' : `${n} חסרים`) : (c.files || []).length || ''], ['msgs', 'הודעות', c.status === 'info' ? 'חדש' : c.msgs.length || ''], ['info', 'הפרטים שמסרתי', '']];
   const can = ['preview', 'sent'].includes(c.status);
   return `${bar(s.pro ? 'pro' : 'my')}<a class="backlink" href="#${s.pro ? 'pro' : 'my'}">${s.id === 'job' ? 'הפניות שלי' : s.pro ? 'אזור השותפים' : 'כל התיקים'}</a><h1>${s.t}</h1><p class="sub">${stText(c)}</p>${track(c)}
@@ -203,15 +204,12 @@ function vPro() {
 }
 
 /* office */
-const TURN = ['sent', 'review', 'paid'];
-const vDesk = () => { const n = (f) => cases.filter((c) => f.includes(c.status)).length; return `${bar('desk')}<h1>התיקים במשרד</h1><p class="sub">${n(TURN)} מחכים לכם, ${n(['preview', 'info', 'pay'])} מחכים ללקוח, ${n(['done', 'closed'])} הסתיימו.</p>${cases.length ? `<div class="cases">${[...cases].sort((a, b) => (TURN.includes(b.status) - TURN.includes(a.status)) || b.created - a.created).map(row).join('')}</div>` : '<p>אין פניות. שלחו טופס אחד מצד הלקוח, והוא יופיע כאן.</p><p class="row"><a class="btn red" href="#services">שליחת טופס לניסיון</a></p>'}
-  <details class="priv"><summary>מחירים קבועים לשירותים</summary><p>המחירים לפני מע״מ, ומוצגים רק ללקוח בתוך התיק. בלי מחיר, הלקוח מחכה להצעה שלכם. בפתיחת חברה מתווספת אגרת הרישום: ${nis(DEFAULTS.company.exp)} ב־2026. בדקו אותה בינואר.</p><form data-act="prices" class="plist">${SERVICES.filter((s) => !s.pro).map((s) => `<label for="p-${s.id}">${s.t}</label><input id="p-${s.id}" name="${s.id}" type="number" min="0"${CAP[s.id] ? ` max="${CAP[s.id]}"` : ''} value="${esc(priceOf(s.id)?.fee || '')}" placeholder="לפי הצעה">`).join('')}<button class="btn dark">שמירת המחירים</button></form></details><p class="row"><a class="btn ghost" href="successes.html">עמוד ההצלחות, לפני פרסום</a></p>`; };
 function vDeskCase(id) {
   const c = cases.find((x) => x.id === id); if (!c) return vMissing();
   const s = svc(c.service), busy = c.status === 'drafting', open = !['done', 'closed'].includes(c.status), q = c.quote || priceOf(s.id) || {};
   const head = `${bar('desk')}<a class="backlink" href="#desk">כל התיקים</a><h1>${esc(c.data.name)}: ${s.t}</h1>${track(c)}`;
-  if (s.id === 'job') return `${head}<div class="desk"><div>${details(c)}${docs(c, 'office')}</div><aside class="side">${open ? '<button class="btn red" data-act="verify">מתאים, להזמין לשיחה</button><button class="btn ghost" data-act="close">לא מתאים</button>' : ''}</aside></div>${msgs(c, 'office')}`;
-  if (s.id === 'lawyer') return `${head}<div class="desk"><div>${details(c)}${docs(c, 'office')}</div><aside class="side"><section><h2>אימות הרישיון</h2><p>חפשו את השם ומספר הרישיון באתר לשכת עורכי הדין, והתקשרו למספר שמופיע שם ולא למספר שבטופס.</p><a class="btn ghost" href="https://www.israelbar.org.il/" target="_blank" rel="noopener">אתר לשכת עורכי הדין</a></section>${open ? '<button class="btn red" data-act="verify">הרישיון נבדק, לאשר הצטרפות</button><button class="btn ghost" data-act="close">דחייה</button>' : ''}</aside></div>${msgs(c, 'office')}`;
+  if (s.id === 'job') return `${head}<div class="desk"><div>${details(c)}${docs(c, 'office')}</div><aside class="side">${deskTools(c)}${open ? '<button class="btn red" data-act="verify">מתאים, להזמין לשיחה</button><button class="btn ghost" data-act="close">לא מתאים</button>' : ''}</aside></div>${msgs(c, 'office')}`;
+  if (s.id === 'lawyer') return `${head}<div class="desk"><div>${details(c)}${docs(c, 'office')}</div><aside class="side">${deskTools(c)}<section><h2>אימות הרישיון</h2><p>חפשו את השם ומספר הרישיון באתר לשכת עורכי הדין, והתקשרו למספר שמופיע שם ולא למספר שבטופס.</p><a class="btn ghost" href="https://www.israelbar.org.il/" target="_blank" rel="noopener">אתר לשכת עורכי הדין</a></section>${open ? '<button class="btn red" data-act="verify">הרישיון נבדק, לאשר הצטרפות</button><button class="btn ghost" data-act="close">דחייה</button>' : ''}</aside></div>${msgs(c, 'office')}`;
   return `${head}<div class="desk"><div>
     ${c.aiError ? `<p class="warn">${esc(c.aiError)}</p>` : ''}
     <form data-act="draft"><label for="draft">${s.id === 'review' ? 'ההערות לעורך הדין' : 'המסמך'} <small>${busy ? '(ה־AI עובד עליו עכשיו)' : '(אפשר לערוך)'}</small></label><textarea id="draft" rows="20"${open && !busy ? '' : ' readonly'}>${esc(c.draft || '')}</textarea>
@@ -219,7 +217,9 @@ function vDeskCase(id) {
     ${open && c.ai ? `<form data-act="redo" class="inline"><label for="redo">בקשו מה־AI תיקון או טיוטה חדשה</label><input id="redo" placeholder="למשל: להוסיף סעיף על שיפוצים"><button class="btn ghost">הכנת טיוטה מחדש</button></form>` : ''}
     ${taskView(c, 1)}${docs(c, 'office')}
     <section><h2>${s.id === 'company' ? 'הפרטים, לפי הסדר בטופס של רשם החברות' : 'מה הלקוח מסר'}</h2>${details(c)}${c.sign ? `<h3>ויתור סודיות</h3>${c.sign.startsWith('data:image/png') ? `<img class="sig" src="${esc(c.sign)}" alt="חתימת הלקוח">` : `<p>נחתם בהקלדת השם: ${esc(c.data.name)}</p>`}<p class="mute">${fmt(c.created)}</p>` : ''}</section>
-  </div><aside class="side">
+  </div><aside class="side">${deskTools(c)}
+    ${SRV ? `<section><h2>כניסה ללקוח</h2><p class="mute">קישור חד־פעמי לאזור האישי, בתוקף 48 שעות. שלחו אותו רק לטלפון שבדקתם.</p><button class="btn ghost" data-act="invite">יצירת קישור</button><p id="invite"></p></section>` : ''}
+    ${c.status === 'pay' ? `<section class="nii"><h2>תשלום</h2>${payRows(c)}${SRV ? `<form data-act="link" class="mini-f"><label for="link">קישור לתשלום מחברת הסליקה</label><input id="link" type="url" required value="${esc(c.link || '')}" placeholder="https://"><button class="btn ghost">שליחה ללקוח</button></form>` : ''}<form data-act="got" class="mini-f"><label for="got">איך התקבל התשלום?</label><select id="got"><option>אשראי</option><option>העברה בנקאית</option><option>מזומן</option><option>המחאה</option></select><button class="btn dark">התשלום התקבל</button></form></section>` : c.paid ? `<section><h2>תשלום</h2><p>${nis(c.paid.sum)}, ${esc(c.paid.how)}, ${fmt(c.paid.at)}</p></section>` : ''}
     ${s.call && c.status === 'sent' ? `<section class="nii"><h2>להתקשר ללקוח</h2><p>עוברים על הפרטים, ואז שולחים לתשלום או משלמים יחד בטלפון.</p><a class="btn dark" href="tel:${esc(c.data.phone)}"><bdi dir="ltr">${esc(c.data.phone)}</bdi></a></section>` : ''}${niiDesk(c)}${btlDesk(c)}${moneyView(c, 1)}
     ${c.summary ? `<section><h2>סיכום</h2><p>${esc(c.summary)}</p></section>` : ''}
     ${c.flags?.length ? `<section><h2>לבדוק לפני אישור</h2><ul class="ticks">${c.flags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
@@ -234,7 +234,8 @@ const vServices = () => `<h1>במה נתחיל?</h1><p class="sub">ממלאים,
 let last = '';
 function route(keep) {
   const h = location.hash.slice(1), [v, ...r] = h.split('-'), id = r.join('-');
-  const map = { services: vServices, new: () => vNew(id), my: vMy, case: () => vCase(id), desk: () => (id ? vDeskCase(id) : vDesk()), pro: vPro };
+  if (SRV === 'desk' && !h) return void location.replace('#desk');
+  const map = SRV === 'desk' ? { desk: () => (!me ? (ready ? vOffice() : vMissing()) : id ? vDeskCase(id) : vDesk()) } : { services: vServices, new: () => vNew(id), my: vMy, case: () => (SRV && ready && !me ? vEnter() : vCase(id)), pro: vPro, ...(SRV ? { in: () => vInvite(id) } : { desk: () => (id ? vDeskCase(id) : vDesk()) }) };
   const fn = map[v]; homeEl.hidden = !!fn; app.hidden = !fn;
   if (fn) { app.innerHTML = `<div class="wrap">${fn()}</div>`; hydrate(); if (!keep && h !== last) { window.enter?.(app); scrollTo(0, 0); } }
   else if (!keep && h) document.getElementById(h)?.scrollIntoView();
@@ -243,18 +244,19 @@ function route(keep) {
 // Another update must not wipe what someone is typing.
 function refresh() {
   if (/^#new-/.test(location.hash)) return;
-  const typed = [...app.querySelectorAll('textarea:not([readonly]),input:not([type=checkbox]):not([type=file])')].some((e) => e.value !== e.defaultValue);
+  const typed = [...app.querySelectorAll('textarea:not([readonly]),input:not([type=checkbox]):not([type=file]):not([type=search])')].some((e) => e.value !== e.defaultValue);
   if (typed || app.contains(document.activeElement) && /TEXTAREA|INPUT/.test(document.activeElement.tagName) && document.activeElement.type !== 'file') return;
   route(true);
 }
 const cur = () => cases.find((c) => c.id === location.hash.split('-').slice(1).join('-'));
-const fail = (t) => { const e = [...app.querySelectorAll('.err')].find((x) => x.offsetParent) || app.querySelector('.err') || app.querySelector('.wrap').appendChild(Object.assign(document.createElement('p'), { className: 'err' })); e.textContent = typeof t === 'string' ? t : 'השמירה נכשלה. בדקו את החיבור ונסו שוב.'; };
+const fail = (t) => { const e = [...app.querySelectorAll('.err')].find((x) => x.offsetParent) || app.querySelector('.err') || app.querySelector('.wrap').appendChild(Object.assign(document.createElement('p'), { className: 'err' })); e.textContent = typeof t === 'string' ? t : t?.say ? t.say : 'השמירה נכשלה. בדקו את החיבור ונסו שוב.'; };
+const done = (n) => { if (!form.edit) try { localStorage.removeItem(dkey(form.id)); } catch {} form = null; tabFor = ''; location.hash = 'case-' + n.id; };
 const step = (i) => { form.step = i; route(); window.enter?.(app); scrollTo(0, 0); app.querySelector('.stephead h2')?.setAttribute('tabindex', '-1'); app.querySelector('.stephead h2')?.focus({ preventScroll: true }); };
 
 app.addEventListener('submit', async (ev) => {
-  ev.preventDefault(); const f = ev.target, act = f.dataset.act, c = cur(); document.activeElement?.blur();
+  ev.preventDefault(); const f = ev.target, op = f.dataset.act, c = cur(); document.activeElement?.blur();
   try {
-    if (act === 'step') {
+    if (op === 'step') {
       const s = svc(form.id), P = stepsOf(s), p = P[form.step]; collect(f, 1);
       if (p) {
         const un = p.fields.find((x) => x.type === 'multi' && x.req && !form.v[x.k]?.length); if (un) return fail(`סמנו לפחות תשובה אחת: ${un.l}`);
@@ -264,22 +266,32 @@ app.addEventListener('submit', async (ev) => {
       const hole = P.findIndex((q) => q.fields.some((x) => x.req && !text(x, form.v[x.k]) || x.type === 'sign' && !form.sign && !form.edit)); if (hole >= 0) { step(hole); return fail('חסר כאן פרט אחד. מלאו אותו והמשיכו.'); }
       const old = form.edit && cases.find((x) => x.id === form.edit), bad = s.check?.({ ...form.v, _img: form.files.length || old?.files?.length }); if (bad) return fail(bad);
       const data = form.v, files = form.files, calc = { data, instant: s.instant(data), ...(s.money ? { money: s.money(data) } : {}), ai: !!f.querySelector('#useai')?.checked, status: 'drafting', draft: '', missing: [], flags: [], outline: [], summary: '', aiError: '' };
+      if (SRV) {
+        if (!me && info.sms && !(await signIn(data.phone))) return;
+        const body = { service: s.id, data, ai: calc.ai, sign: form.sign, files: files.length }; f.querySelector('.btn').disabled = true;
+        const n = put((await api(old ? `cases/${old.id}/data` : 'cases', { body })).case); if (!me) await who(); done(n); start(n, files).catch(fail); return;
+      }
       const n = old ? Object.assign(old, calc) : { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), service: s.id, created: Date.now(), msgs: [], files: [], ...calc };
       if (form.sign) n.sign = form.sign;
-      f.querySelector('.btn').disabled = true; await save(n); if (!old) try { localStorage.removeItem(dkey(s.id)); } catch {} form = null; tabFor = ''; location.hash = 'case-' + n.id; start(n, files).catch(fail); return;
+      f.querySelector('.btn').disabled = true; await save(n); done(n); start(n, files).catch(fail); return;
     }
-    if (act === 'prices') { const p = {}; for (const el of f.elements) if (el.name) p[el.name] = { ...(DEFAULTS[el.name] || { exp: 0 }), fee: Math.min(+el.value || 0, CAP[el.name] || Infinity) }; await savePrices(p); route(true); return; }
+    if (op === 'prices') { const p = {}; for (const el of f.elements) if (el.name) p[el.name] = { ...(DEFAULTS[el.name] || { exp: 0 }), fee: Math.min(+el.value || 0, CAP[el.name] || Infinity) }; await savePrices(p); route(true); return; }
+    if (await gate(op, f)) return;
     if (!c) return;
-    if (act === 'msg') { c.msgs.push({ by: f.dataset.by, t: f.querySelector('textarea').value.trim(), at: Date.now() }); if (f.dataset.by === 'office' && ['review', 'paid'].includes(c.status)) c.status = 'info'; else if (f.dataset.by === 'client' && c.status === 'info') c.status = 'review'; }
-    if (act === 'need') (c.need ||= []).push($('#need').value.trim());
-    if (act === 'draft') c.draft = $('#draft').value;
-    if (act === 'redo') { const x = $('#redo').value; c.draft = $('#draft').value; await makeDraft(c, [], x + (c.draft ? '\nהטיוטה הקיימת:\n' + c.draft : ''), c.status); return route(true); }
-    if (act === 'quote') { c.draft = $('#draft').value; c.quote = { fee: Math.min(+$('#quote').value, CAP[c.service] || Infinity), exp: +$('#q-exp')?.value || 0, what: $('#q-what')?.value.trim() || '' }; c.status = 'pay'; }
-    if (act === 'btl') c.btl = [{ st: $('#b-st').value, d: $('#b-d').value, n: $('#b-n').value.trim(), at: Date.now() }, ...(c.btl || [])];
-    if (act === 'rec') { c.draft = $('#draft').value; c.rec = { t: $('#rec-t').value, note: $('#rec-n').value.trim(), call: $('#rec-c').value }; }
-    if (act === 'approve') { c.draft = $('#draft').value; if (!c.draft.trim()) return fail('אין מסמך לאישור. כתבו אותו או הכינו טיוטה.'); if (c.draft.includes('[להשלמה')) return fail('נשארו במסמך מקומות שכתוב בהם [להשלמה]. השלימו או מחקו אותם.'); c.status = 'done'; c.approved = Date.now(); }
-    await save(c); route(true);
-  } catch { fail(); }
+    const val = (q) => $(q)?.value, go = async (a, p) => { await act(c, a, p); route(true); };
+    if (op === 'msg') return await go('msg', { t: f.querySelector('textarea').value });
+    if (op === 'need') return await go('need', { n: val('#need') });
+    if (op === 'draft') return await go('draft', { draft: val('#draft') });
+    if (op === 'redo') { const x = val('#redo'), d = val('#draft'); if (SRV) { put((await api(`cases/${c.id}/redo`, { body: { x, draft: d } })).case); watch(); return route(true); } c.draft = d; await makeDraft(c, [], x + (d ? '\nהטיוטה הקיימת:\n' + d : ''), c.status); return route(true); }
+    if (op === 'quote') return await go('quote', { draft: val('#draft'), fee: val('#quote'), exp: val('#q-exp'), what: val('#q-what') });
+    if (op === 'btl') return await go('btl', { st: val('#b-st'), d: val('#b-d'), n: val('#b-n') });
+    if (op === 'rec') return await go('rec', { draft: val('#draft'), r: val('#rec-t'), note: val('#rec-n'), call: val('#rec-c') });
+    if (op === 'approve') return await go('approve', { draft: val('#draft') });
+    if (op === 'due') return await go('due', { d: val('#due-d'), t: val('#due-t') });
+    if (op === 'note') return await go('note', { t: val('#note') });
+    if (op === 'link') return await go('link', { url: val('#link') });
+    if (op === 'got') return await go('paid', { how: val('#got') });
+  } catch (e) { f.querySelector('.btn')?.removeAttribute('disabled'); fail(e); }
 });
 app.addEventListener('input', (ev) => { const f = ev.target.closest('form[data-act=step]'); if (f && form && ev.target.type !== 'file') { collect(f); } });
 app.addEventListener('change', async (ev) => {
@@ -307,21 +319,22 @@ app.addEventListener('click', async (ev) => {
   if (a === 'wipe') { const q = app.querySelector('canvas'); q.getContext('2d').clearRect(0, 0, q.width, q.height); delete q.dataset.ink; return; }
   if (a === 'tab') { tab = b.dataset.t; app.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== tab; }); app.querySelectorAll('.casetabs button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.t === tab)); return; }
   if (a === 'demo') { const data = { side: 'בעל הנכס', kind: 'דירה או בית', addr: 'רחוב לדוגמה 1', other: 'שוכר לדוגמה', rent: '3200', start: today(), months: '12', option: 'שנה נוספת', sec: 'ערבים', reg: 'כן', name: 'לקוח לדוגמה', phone: '0500000000' }, n = { id: 'demo' + Date.now().toString(36), service: 'rent', data, instant: svc('rent').instant(data), created: Date.now(), msgs: [], files: [], status: 'preview', ai: false, draft: '' }; n.draft = skeleton(n); await save(n).catch(fail); route(true); return; }
+  if (a === 'logout') return logout();
   if (!c) return;
   if (a === 'edit') { form = { id: c.service, step: 0, top: 99, v: JSON.parse(JSON.stringify(c.data)), files: [], edit: c.id }; location.hash = 'new-' + c.service; return; }
   try {
-    if (a === 'send') { const s = svc(c.service); if (fixed(c.service)) c.quote = priceOf(c.service); c.status = fixed(c.service) && !s.call ? 'pay' : 'sent'; await save(c); route(true); scrollTo(0, 0); }
-    if (a === 'paid' || a === 'free') { if (a === 'free' && $('#draft')) c.draft = $('#draft').value; c.status = 'review'; await save(c); route(true); }
-    if (a === 'nii') { c.nii = Math.min((c.nii || 0) + 1, 4); await save(c); route(true); }
-    if (a === 'task') { (c.tasks ||= {}); if (c.tasks[i]) delete c.tasks[i]; else c.tasks[i] = Date.now(); if ($('#draft') && !$('#draft').readOnly) c.draft = $('#draft').value; await save(c); route(true); }
-    if (a === 'fok' || a === 'fno') { c.files.find((x) => x.k === k).st = a === 'fok' ? 'ok' : 'again'; await save(c); route(true); }
-    if (a === 'fdel') { const x = c.files.find((y) => y.k === k); if (x.id) await (await assets())?.delete(x.id); else await idb('readwrite', (s) => s.delete(k)); c.files = c.files.filter((y) => y !== x); await save(c); route(true); }
-    if (a === 'verify') { c.status = 'done'; c.approved = Date.now(); await save(c); route(true); }
-    if (a === 'close') { c.status = 'closed'; await save(c); route(true); }
+    const go = async (n, p) => { await act(c, n, p); route(true); };
+    if (a === 'send') { await go('send'); scrollTo(0, 0); }
+    if (a === 'paid') await go('paid', { how: 'הדגמה' });
+    if (a === 'free') await go('free', { draft: $('#draft')?.value, phone: svc(c.service).call });
+    if (a === 'task') await go('task', { i, draft: $('#draft') && !$('#draft').readOnly ? $('#draft').value : undefined });
+    if (['nii', 'verify', 'close'].includes(a)) await go(a); if (['fok', 'fno', 'duedel'].includes(a)) await go(a, { k });
+    if (a === 'fdel') { const x = c.files.find((y) => y.k === k); if (!SRV) { if (x.id) await (await assets())?.delete(x.id); else await idb('readwrite', (s) => s.delete(k)); } await go('fdel', { k }); }
+    if (a === 'invite') { const u = (await api(`cases/${c.id}/invite`, { body: {} })).url; $('#invite').innerHTML = `<a class="btn dark" href="https://wa.me/${intl(c.data.phone)}?text=${encodeURIComponent(`שלום ${c.data.name}, זה הקישור לאזור האישי שלכם במשרד עו״ד מוניר כבהא. הוא בתוקף 48 שעות: ${u}`)}" target="_blank" rel="noopener">שליחה בוואטסאפ</a><input readonly aria-label="קישור הכניסה" value="${esc(u)}">`; }
     if (a === 'dl') {
-      const html = `<html dir="rtl"><meta charset="utf-8"><body style="font:12pt David,Arial;white-space:pre-wrap"><p>מסמך מפיילוט, לא לשימוש.</p>${esc(c.draft)}</body></html>`, name = svc(c.service).id + '-' + c.id + '.doc';
+      const html = `<html dir="rtl"><meta charset="utf-8"><body style="font:12pt David,Arial;white-space:pre-wrap">${SRV ? '' : '<p>מסמך מפיילוט, לא לשימוש.</p>'}${esc(c.draft)}</body></html>`, name = svc(c.service).id + '-' + c.id + '.doc';
       const blob = new Blob(['\ufeff', html], { type: 'application/msword' }), d = window.claude?.use ? await claude.use('downloads') : null;
       if (d) await d.save({ filename: name, data: blob }); else { const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = name; l.click(); }
     }
-  } catch { if (a !== 'dl') fail(); }
+  } catch (e) { if (a !== 'dl') fail(e); }
 });

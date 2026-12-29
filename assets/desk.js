@@ -1,0 +1,53 @@
+/* The office desk: what to do now, dates, income, search. build.mjs places this inside portal.js. */
+const WAIT = ['preview', 'info', 'pay'], view = { q: '', st: 'open', who: '', cat: '' };
+const nameOf = (c) => `${c.data.name}: ${svc(c.service).t}`, areaOf = (c) => CATS.find(([, ids]) => ids.includes(c.service))?.[0] || 'שותפים ומועמדים';
+const when = (d) => { const n = left(d); return n < 0 ? 'עבר' : n === 0 ? 'היום' : n === 1 ? 'מחר' : `בעוד ${n} ימים`; };
+const deskSt = (c) => ({ drafting: 'מכינים טיוטה', preview: 'הלקוח עוד לא שלח', sent: svc(c.service).call ? 'לשיחה' : isPro(c) ? 'לבדיקה' : 'להצעת מחיר', pay: 'ממתין לתשלום', paid: 'בבדיקה', review: 'בבדיקה', info: 'הלקוח צריך להשלים', done: 'הסתיים', closed: 'נסגר' }[c.status]);
+const nextDate = (c) => agenda(c).find((x) => left(x.d) >= 0) || agenda(c)[0];
+function found() {
+  const q = view.q.trim().toLowerCase(), dig = q.replace(/\D/g, '');
+  return cases.filter((c) => (view.st === 'open' ? OPEN(c) : view.st === 'us' ? jobs(c).length : view.st === 'them' ? WAIT.includes(c.status) : !OPEN(c)) && (!view.who || (view.who === '-' ? !c.who : c.who === view.who)) && (!view.cat || areaOf(c) === view.cat)
+    && (!q || `${nameOf(c)} ${deskSt(c)} ${c.id}`.toLowerCase().includes(q) || dig.length > 2 && String(c.data.phone || '').replace(/\D/g, '').includes(dig)))
+    .sort((a, b) => !!jobs(b).length - !!jobs(a).length || (nextDate(a)?.d || '9').localeCompare(nextDate(b)?.d || '9') || b.updated - a.updated);
+}
+const deskRow = (c) => { const d = nextDate(c), j = jobs(c); return `<a class="case" href="#desk-${c.id}"><span><b>${esc(nameOf(c))}</b><small>${esc([j[0] || (OPEN(c) ? 'מחכים ללקוח' : ''), c.who || 'אין מטפל'].filter(Boolean).join('. '))}</small></span><span class="cr">${d ? `<small class="${left(d.d) < 8 ? 'hot' : ''}">${day(d.d)}</small>` : ''}<mark class="s-${c.status}">${deskSt(c)}</mark></span></a>`; };
+const deskList = () => { const L = found(); return L.length ? L.slice(0, 200).map(deskRow).join('') + (L.length > 200 ? '<p class="mute">מוצגים 200 התיקים הראשונים. חפשו כדי לצמצם.</p>' : '') : '<p class="mute">אין תיקים שמתאימים לחיפוש.</p>'; };
+function vDesk() {
+  const todo = cases.map((c) => [c, jobs(c), nextDate(c)]).filter(([, j]) => j.length).sort((a, b) => (a[2]?.d || '9').localeCompare(b[2]?.d || '9') || a[0].updated - b[0].updated);
+  const dates = cases.flatMap((c) => agenda(c).map((x) => [c, x])).filter(([, x]) => left(x.d) <= 45 && left(x.d) >= -30).sort((a, b) => a[1].d.localeCompare(b[1].d));
+  const m = new Date(), paid = cases.filter((c) => c.paid), sum = (L) => L.reduce((n, c) => n + (c.paid ? c.paid.sum : sumOf(c)), 0), month = paid.filter((c) => { const d = new Date(c.paid.at); return d.getMonth() === m.getMonth() && d.getFullYear() === m.getFullYear(); }), year = paid.filter((c) => new Date(c.paid.at).getFullYear() === m.getFullYear()), due = cases.filter((c) => c.status === 'pay');
+  const count = { open: cases.filter(OPEN).length, us: todo.length, them: cases.filter((c) => WAIT.includes(c.status)).length, done: cases.filter((c) => !OPEN(c)).length };
+  const opt = (v, t, on) => `<option value="${esc(v)}"${on === v ? ' selected' : ''}>${esc(t)}</option>`;
+  const more = (L, n, fn) => L.slice(0, n).map(fn).join('') + (L.length > n ? `<details><summary>עוד ${L.length - n}</summary>${L.slice(n).map(fn).join('')}</details>` : '');
+  return `${bar('desk')}<div class="mytop"><div><h1>שולחן העבודה</h1><p class="sub">${new Date().toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' })}</p></div>${SRV ? '' : cases.some((c) => c.demo) ? '<button class="btn ghost" data-act="unsample">מחיקת הדוגמאות</button>' : '<button class="btn ghost" data-act="sample">הוספת תיקים לדוגמה</button>'}</div>
+  ${!ready ? '<p>טוען</p>' : cases.length ? `<div class="board"><section><h2>לטפל עכשיו</h2>${todo.length ? more(todo, 7, ([c, j, d]) => `<a class="job" href="#desk-${c.id}"><b>${esc(j[0])}</b><span>${esc(nameOf(c))}${d ? `. ${esc(d.t)} ${when(d.d)}` : ''}</span></a>`) : '<p class="mute">אין משימות פתוחות.</p>'}</section>
+  <section><h2>מועדים קרובים</h2>${dates.length ? more(dates, 6, ([c, x]) => `<a class="date ${left(x.d) < 8 ? 'hot' : ''}" href="#desk-${c.id}"><time datetime="${x.d}"><b>${+x.d.slice(8)}</b>${new Date(x.d + 'T00:00').toLocaleDateString('he-IL', { month: 'short' })}</time><span><b>${esc(x.t)}</b>${esc(c.data.name)}, ${when(x.d)}</span></a>`) : '<p class="mute">אין מועדים ב־45 הימים הקרובים.</p>'}</section>
+  <section><h2>הכנסות</h2><dl class="cash"><dt>התקבל החודש</dt><dd>${nis(sum(month))}</dd><dt>מחכה לתשלום, ${due.length} תיקים</dt><dd>${nis(sum(due))}</dd><dt>התקבל השנה</dt><dd>${nis(sum(year))}</dd></dl><p class="mute">כולל מע״מ ואגרות, לפי מה שנרשם כאן. זה לא תחליף להנהלת חשבונות.</p></section></div>
+  <section class="all"><h2>כל התיקים</h2><div class="states">${[['open', 'פתוחים'], ['us', 'מחכים לכם'], ['them', 'מחכים ללקוח'], ['done', 'הסתיימו']].map(([k, t]) => `<button data-act="state" data-t="${k}" aria-pressed="${view.st === k}">${t} <i>${count[k]}</i></button>`).join('')}</div>
+  <div class="filters"><label>חיפוש<input type="search" data-view="q" value="${esc(view.q)}" placeholder="שם, טלפון או שירות"></label><label>תחום<select data-view="cat">${opt('', 'כל התחומים', view.cat)}${[...CATS.map(([t]) => t), 'שותפים ומועמדים'].map((t) => opt(t, t, view.cat)).join('')}</select></label><label>מטפל<select data-view="who">${opt('', 'כולם', view.who)}${opt('-', 'בלי מטפל', view.who)}${STAFF.map((t) => opt(t, t, view.who)).join('')}</select></label></div><div class="cases" id="desklist">${deskList()}</div></section>` : `<p>אין עדיין תיקים.${SRV ? ' כשלקוח ישלח טופס, הוא יופיע כאן.' : ' הוסיפו תיקים לדוגמה כדי לראות איך השולחן נראה ביום עבודה.'}</p>`}
+  <details class="priv"><summary>מחירים קבועים לשירותים</summary><p>המחירים לפני מע״מ, ומוצגים רק ללקוח בתוך התיק. בלי מחיר, הלקוח מחכה להצעה שלכם. בפתיחת חברה מתווספת אגרת הרישום: ${nis(DEFAULTS.company.exp)} ב־2026. בדקו אותה בינואר.</p><form data-act="prices" class="plist">${SERVICES.filter((s) => !s.pro).map((s) => `<label for="p-${s.id}">${s.t}</label><input id="p-${s.id}" name="${s.id}" type="number" min="0"${CAP[s.id] ? ` max="${CAP[s.id]}"` : ''} value="${esc(priceOf(s.id)?.fee || '')}" placeholder="לפי הצעה">`).join('')}<button class="btn dark">שמירת המחירים</button></form></details><p class="row"><a class="btn ghost" href="successes.html">עמוד ההצלחות, לפני פרסום</a></p>`;
+}
+/* handler, dates and internal notes inside one case; the client never sees these */
+const deskTools = (c) => `<section class="tools"><h2>ניהול התיק</h2><label for="t-who">מי מטפל</label><select id="t-who" data-who><option value="">עוד לא נקבע</option>${[...new Set([...STAFF, c.who].filter(Boolean))].map((t) => `<option${c.who === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>
+  <h3>מועדים</h3>${agenda(c).map((x) => `<p class="d ${left(x.d) < 8 ? 'hot' : ''}"><b>${day(x.d)}</b> ${esc(x.t)}, ${when(x.d)}${x.k ? ` <button type="button" class="link" data-act="duedel" data-k="${esc(x.k)}">הסרה</button>` : ''}</p>`).join('') || '<p class="mute">אין מועדים.</p>'}${agenda(c).some((x) => !x.k) ? '<p class="mute">מועדים שחושבו מהטופס הם תזכורת. בדקו אותם מול המסמך.</p>' : ''}
+  ${OPEN(c) ? '<form data-act="due" class="mini-f"><label for="due-d">מועד חדש</label><input id="due-d" type="date" required><input id="due-t" required placeholder="למשל: דיון, הגשת ערר" aria-label="מה קורה במועד"><button class="btn ghost">הוספה</button></form>' : ''}
+  <h3>הערות פנימיות</h3><form data-act="note" class="mini-f"><textarea id="note" rows="2" required aria-label="הערה פנימית" placeholder="הלקוח לא רואה את זה"></textarea><button class="btn ghost">שמירת הערה</button></form>${(c.notes || []).map((n) => `<p class="d">${esc(n.t)}<small>${n.by ? esc(n.by) + ', ' : ''}${fmt(n.at)}</small></p>`).join('')}</section>`;
+app.addEventListener('input', (e) => { const k = e.target.dataset?.view; if (k !== 'q') return; view.q = e.target.value; $('#desklist').innerHTML = deskList(); });
+app.addEventListener('change', (e) => { const el = e.target; if (el.dataset?.view && el.dataset.view !== 'q') { view[el.dataset.view] = el.value; $('#desklist').innerHTML = deskList(); } if (el.dataset && 'who' in el.dataset) act(cur(), 'who', { who: el.value }).then(() => route(true), fail); });
+app.addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-act]'), a = b?.dataset.act;
+  if (a === 'state') { view.st = b.dataset.t; b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); $('#desklist').innerHTML = deskList(); }
+  if (SRV) return;
+  if (a === 'unsample') { b.disabled = true; for (const c of cases.filter((x) => x.demo)) await save({ ...c, gone: 1 }).catch(fail); route(true); }
+  if (a === 'sample') { b.disabled = true; for (const c of samples()) await save(c).catch(fail); route(true); }
+});
+function samples() {
+  const T = today(), D = 864e5, n = Date.now(), c0 = { msgs: [], files: [], missing: [], flags: [], outline: [], ai: false, draft: '', demo: 1 };
+  return [
+    ['board', { kind: 'נכות כללית', stage: 'יש לי תאריך לוועדה', date: isoPlus(T, 6), ill: 'כאבי גב לדוגמה', daily: 'קושי בעמידה', help: 'תיק הכנה ובדיקה של עורך דין', interp: 'כן, ערבית', expert: 'לא' }, 'review', { quote: { fee: CAP.board, exp: 0 }, paid: { at: n - D, sum: CAP.board, how: 'דוגמה' }, who: STAFF[0], msgs: [{ by: 'client', t: 'האם להביא את הצילומים מהשנה שעברה?', at: n - D }] }],
+    ['rent', { side: 'בעל הנכס', kind: 'דירה או בית', addr: 'רחוב לדוגמה 1', other: 'שוכר לדוגמה', rent: '3200', start: isoPlus(T, 20), months: '12', option: 'שנה נוספת', sec: 'ערבים', reg: 'כן' }, 'pay', { quote: { fee: 150, exp: 0 }, updated: n - 3 * D }],
+    ['company', { pack: 'רישום בלבד', name1: 'חברה לדוגמה בע״מ', holders: [], dirs: [] }, 'sent', { quote: { ...DEFAULTS.company }, who: STAFF[1] }],
+    ['debt', { side: 'אני חייב כסף', sum: '24000', who: 'בנק או כרטיס אשראי', stage: 'קיבלתי אזהרה מהוצאה לפועל', file: 'פסק דין', date: isoPlus(T, -9), month: '900', more: 'תיק לדוגמה' }, 'sent', {}],
+    ['letter', { about: 'חוב על עבודה', to: 'לקוח לדוגמה', sum: '5000', more: 'תיק לדוגמה', want: 'תשלום' }, 'done', { quote: { fee: 150, exp: 0 }, paid: { at: n - 2 * D, sum: 177, how: 'דוגמה' }, draft: 'מכתב לדוגמה.', approved: n - D, who: STAFF[0] }],
+  ].map(([service, data, status, x], i) => ({ id: 'demo' + n.toString(36) + i, service, status, created: n - (i + 1) * D, ...c0, data: { ...data, name: ['דוגמה א׳', 'דוגמה ב׳', 'דוגמה ג׳', 'דוגמה ד׳', 'דוגמה ה׳'][i], phone: '050000000' + i }, instant: ['תיק לדוגמה.'], ...x }));
+}

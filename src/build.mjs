@@ -14,7 +14,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CSS = readFileSync(join(ROOT, 'assets/style.css'), 'utf8');
 const JS = readFileSync(join(ROOT, 'assets/app.js'), 'utf8');
 const part = (f) => readFileSync(join(ROOT, 'assets', f), 'utf8');
-const PORTAL = part('portal.js').replace('/*PLANS*/', () => part('plans.js')).replace('/*VIEWS*/', () => part('scan.js') + part('views.js'));
+const PORTAL = part('portal.js').replace('/*PLANS*/', () => part('plans.js')).replace('/*FLOW*/', () => part('flow.js')).replace('/*VIEWS*/', () => part('scan.js') + part('views.js') + part('desk.js')).replace('/*SERVER*/', () => part('server.js'));
 const HE_ONLY = ['open-company.html', 'careers.html', 'successes.html'];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
