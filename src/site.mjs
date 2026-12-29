@@ -33,5 +33,7 @@ export const PHOTOS = {
   lawyer: { file: 'lawyer.jpg', alt: alt('אדם בחליפה', 'شخص ببدلة', 'A person in a suit', 'Eine Person im Anzug', 'Takım elbiseli biri') },
   grow: { file: 'grow.jpg', alt: alt('נבט על מטבעות', 'نبتة على نقود', 'A seedling on coins', 'Ein Keimling auf Münzen', 'Paraların üzerinde fidan') },
   family: { file: 'family.jpg', alt: alt('משפחה בחוף בשקיעה', 'عائلة على الشاطئ عند الغروب', 'A family on a beach at sunset', 'Familie am Strand bei Sonnenuntergang', 'Gün batımında sahilde aile') },
+  // A design rendering of the planned office, so it is always shown with its note.
+  office: { file: 'office.jpg', note: alt('הדמיה של המשרד המתחדש', 'تصوّر تصميمي للمكتب المتجدد', 'Design rendering of the renewed office', 'Entwurfsvisualisierung der neuen Kanzlei', 'Yenilenen ofisin tasarım görseli'), alt: alt('עמדת הקבלה במשרד, הדמיה', 'استقبال المكتب، تصوّر', 'Office reception, rendering', 'Empfang der Kanzlei, Visualisierung', 'Ofis resepsiyonu, görsel') },
   about: { file: 'about.jpg', alt: alt('ארון ספרים', 'خزانة كتب', 'Bookshelves', 'Bücherregale', 'Kitaplık') },
 };

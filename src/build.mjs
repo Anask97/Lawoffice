@@ -34,9 +34,9 @@ function photo(lang, key, cls = '', eager = false) {
   return `<img class="photo ${cls}" src="${up(lang)}assets/img/${p.file}" alt="${esc(p.alt[lang] || p.alt.en)}"${eager ? '' : ' loading="lazy"'}${p.pos ? ` style="object-position:${p.pos}"` : ''}>`;
 }
 
-const LOGO = { he: ['מוניר כבהא', 'עורכי דין ונוטריון'], ar: ['منير كبها', 'محامون وكاتب عدل'], en: ['Munir Kabaha', 'Law office and notary'], de: ['Munir Kabaha', 'Anwälte und Notar'], tr: ['Munir Kabaha', 'Avukatlık ve noter'] };
-// The mark: a pen nib inside an arched doorway.
-const mark = `<svg class="mark" viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A32642"/><stop offset="1" stop-color="#4E0B1B"/></linearGradient></defs><path fill="url(#lg)" d="M2 56V24a22 22 0 0 1 44 0v32z"/><path fill="#fff" d="M17.5 11h13c.4 6.500 5.500 11 5.500 18 0 8-8.500 13-12 22-3.500-9-12-14-12-22 0-7 5.100-11.500 5.500-18z"/><path fill="none" stroke="#7A1128" stroke-width="1.800" d="M24 32v17"/><circle cx="24" cy="29" r="3.200" fill="#7A1128"/></svg>`;
+const LOGO = { he: ['מוניר כבהא', 'עורכי דין ונוטריון'], ar: ['منير كبها', 'محامون وكاتب عدل'], en: ['Munir Kabha', 'Law office and notary'], de: ['Munir Kabha', 'Anwälte und Notar'], tr: ['Munir Kabha', 'Avukatlık ve noter'] };
+// The office's MK mark, redrawn as vectors from its logo image, on the site's burgundy.
+const mark = `<svg class="mark" viewBox="1032 166 320 320" aria-hidden="true"><rect x="1032" y="166" width="320" height="320" rx="72" fill="#6B1025"/><path fill="#fff" d="M1076.500 249h42.500l24.500 42.500 24.500-42.500h40.500l-58 101.500q-6.500 9-13 0l-26.500-45.500v99.500h-34.500zM1180 332l34.500-59.500v36q1 9 8.500 9 5.500 0 8.500-5l36.500-63.500h39.500l-46.500 80.500q-14.500 23-39.500 23l-7-.6v52.600h-34.500zM1245.500 364.500q16-5.500 27.500-21l34.500 61h-39.500z"/></svg>`;
 
 function head(lang, { title, desc, file }) {
   const alts = LANGS.filter((l) => hasPage(l, file));
@@ -54,6 +54,7 @@ ${seo}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta name="theme-color" content="#6B1025">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%271032 166 320 320%27%3E%3Crect x=%271032%27 y=%27166%27 width=%27320%27 height=%27320%27 rx=%2772%27 fill=%27%236B1025%27/%3E%3Cpath fill=%27%23fff%27 d=%27M1076.500 249h42.500l24.500 42.500 24.500-42.500h40.500l-58 101.500q-6.500 9-13 0l-26.500-45.500v99.500h-34.500zM1180 332l34.500-59.500v36q1 9 8.500 9 5.500 0 8.500-5l36.500-63.500h39.500l-46.500 80.500q-14.500 23-39.500 23l-7-.6v52.600h-34.500zM1245.500 364.500q16-5.500 27.500-21l34.500 61h-39.500z%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Assistant:wght@400;600;700;800&display=swap">
 <style>${CSS}</style>
@@ -83,6 +84,7 @@ function intakeData(lang) {
   return `<script type="application/json" id="intake-data">${json({ wa: OFFICE.wa, t: UI[lang].intake, areas })}</script>`;
 }
 
+const CONTACT = { he: ['טלפון ופקס', 'דוא״ל'], ar: ['هاتف وفاكس', 'البريد الإلكتروني'], en: ['Phone and fax', 'Email'], de: ['Telefon und Fax', 'E-Mail'], tr: ['Telefon ve faks', 'E-posta'] };
 function footer(lang) {
   const u = UI[lang];
   const areas = AREAS.map((a) => `<li>${a[lang].body ? `<a href="${href(lang, a.slug + '.html')}">${a[lang].label}</a>` : a[lang].label}</li>`).join('');
@@ -92,9 +94,9 @@ function footer(lang) {
     <div><h2>${u.ctaBandH}</h2><p>${u.ctaBandP}</p>
       <div class="actions"><a class="btn light" href="${wa(u.intake.hello)}" target="_blank" rel="noopener">${u.ctaWa}</a><a class="btn line" href="tel:${OFFICE.phoneIntl}"><bdi dir="ltr">${OFFICE.phone}</bdi></a></div></div>
     <div><h3>${u.footAreas}</h3><ul class="two">${areas}</ul></div>
-    ${lang === 'he' ? footLinks : ''}<div><h3>${u.footContact}</h3><ul><li>${OFFICE.address[lang]}</li><li>${u.footHours}: ${OFFICE.hours[lang]}</li></ul></div>
+    ${lang === 'he' ? footLinks : ''}<div><h3>${u.footContact}</h3><ul><li>${OFFICE.address[lang]}</li><li>${CONTACT[lang][0]}: <a href="tel:${OFFICE.phoneIntl}"><bdi dir="ltr">${OFFICE.phone}</bdi></a></li><li>WhatsApp: <a href="${wa()}" target="_blank" rel="noopener"><bdi dir="ltr">${OFFICE.mobile}</bdi></a></li><li>${CONTACT[lang][1]}: <a href="mailto:${OFFICE.email}"><bdi dir="ltr">${OFFICE.email}</bdi></a></li><li>${u.footHours}: ${OFFICE.hours[lang]}</li></ul></div>
   </div>
-  <p class="legal">© ${new Date().getFullYear()} ${OFFICE.name[lang]}. ${u.legal}</p>
+  <img class="lockup" src="${up(lang)}assets/img/logo-white.svg" alt="MK Kabha Law Firm" loading="lazy"><p class="legal">© ${new Date().getFullYear()} ${OFFICE.name[lang]}. ${u.legal}</p>
 </div></footer>
 <div class="mobile-bar"><a class="call" href="tel:${OFFICE.phoneIntl}">${u.call}</a><a class="wa" href="${wa(u.intake.hello)}" target="_blank" rel="noopener">WhatsApp</a></div>
 <script>${JS}</script>
@@ -111,7 +113,7 @@ function home(lang) {
   const groups = u.groups.map((g, i) => `
   <div class="group${i % 2 ? ' flip' : ''}">${photo(lang, g.photo)}<div><h3>${g.h}</h3><ul class="rows">${g.slugs.map(row).join('')}</ul></div></div>`).join('');
   const finder = u.finder.map(([t, slug]) => `<a href="${hasPage(lang, slug + '.html') ? href(lang, slug + '.html') : '#check'}">${t}</a>`).join('');
-  const ld = { '@context': 'https://schema.org', '@type': 'LegalService', name: OFFICE.name[lang], telephone: OFFICE.phoneIntl,
+  const ld = { '@context': 'https://schema.org', '@type': 'LegalService', name: OFFICE.name[lang], telephone: OFFICE.phoneIntl, faxNumber: OFFICE.phoneIntl, email: OFFICE.email,
     address: { '@type': 'PostalAddress', addressLocality: OFFICE.address[lang], addressCountry: 'IL' }, areaServed: 'IL',
     knowsLanguage: LANGS, ...(OFFICE.domain ? { url: OFFICE.domain } : {}) };
   return head(lang, { title: ({ he: 'עורך דין ונוטריון בברטעה ובוואדי ערה | ', ar: 'محامٍ وكاتب عدل في برطعة ووادي عارة | ' }[lang] || '') + OFFICE.name[lang], desc: u.lead, file: 'index.html' }) + header(lang, 'index.html') + `
@@ -134,7 +136,7 @@ ${lang === 'he' ? '' : `<section id="remote"><div class="wrap"><div class="sec-h
 
 <section id="about" class="stone"><div class="wrap split">
   <div><h2>${u.aboutH}</h2><p>${u.aboutP}</p><p class="quote">${u.approach}</p>${list(u.aboutTicks)}</div>
-  ${photo(lang, 'about')}
+  <figure>${photo(lang, 'office')}<figcaption>${PHOTOS.office.note[lang]}</figcaption></figure>
 </div>
 <div class="wrap team">${OFFICE.team.map((m) => `<div><h3>${m.name[lang]}</h3><p class="role">${m.role[lang]}</p><p>${m.bio[lang]}</p></div>`).join('')}</div></section>
 

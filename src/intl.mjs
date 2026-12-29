@@ -1,11 +1,11 @@
 // Interface text for the five-language site, and the pages added on top of content.mjs.
 export const OFFICE_INTL = {
-  name: { he: 'מוניר כבהא, משרד עורכי דין ונוטריון', ar: 'منير كبها، مكتب محاماة وكاتب عدل', en: 'Muneer Kabaha Law & Notary Office', de: 'Anwalts- und Notarkanzlei Muneer Kabaha', tr: 'Muneer Kabaha Hukuk ve Noterlik Ofisi' },
+  name: { he: 'מוניר כבהא, משרד עורכי דין ונוטריון', ar: 'منير كبها، مكتب محاماة وكاتب عدل', en: 'Munir Kabha Law & Notary Office', de: 'Anwalts- und Notarkanzlei Munir Kabha', tr: 'Munir Kabha Hukuk ve Noterlik Ofisi' },
   town: { en: 'Barta’a, Wadi Ara, Israel', de: 'Barta’a, Wadi Ara, Israel', tr: 'Barta’a, Vadi Ara, İsrail' },
   address: { en: 'Barta’a, Israel', de: 'Barta’a, Israel', tr: 'Barta’a, İsrail' },
   hours: { en: 'Sunday to Thursday 08:30–17:00', de: 'Sonntag bis Donnerstag 08:30–17:00', tr: 'Pazar–Perşembe 08:30–17:00' },
   team: [
-    { name: { en: 'Adv. Muneer Kabaha', de: 'RA Muneer Kabaha', tr: 'Av. Muneer Kabaha' },
+    { name: { en: 'Adv. Munir Kabha', de: 'RA Munir Kabha', tr: 'Av. Munir Kabha' },
       role: { he: 'עורך דין ונוטריון, מייסד המשרד', ar: 'محامٍ وكاتب عدل، مؤسس المكتب', en: 'Lawyer and notary, founder', de: 'Rechtsanwalt und Notar, Gründer', tr: 'Avukat ve noter, kurucu' },
       bio: { en: 'More than 30 years of National Insurance, injury and labor cases before medical boards, labor courts and civil courts.', de: 'Über 30 Jahre Erfahrung mit Sozialversicherung, Unfällen und Arbeitsrecht vor medizinischen Ausschüssen, Arbeits- und Zivilgerichten.', tr: 'Tıbbi kurullar, iş mahkemeleri ve hukuk mahkemelerinde sosyal sigorta, kaza ve iş hukuku alanında 30 yılı aşkın deneyim.' } },
     { name: { en: 'Associate lawyer', de: 'Rechtsanwalt/Rechtsanwältin der Kanzlei', tr: 'Ofis avukatı' }, role: { en: 'Case work', de: 'Fallbearbeitung', tr: 'Dosya takibi' },
@@ -61,7 +61,7 @@ export const UI_INTL = {
     areasH: 'What the office handles', areasP: 'One accident can lead to more than one claim, and one good contract can prevent all of them. We look at the full picture.',
     remoteH: 'Most matters start on your phone', remoteP: 'We tell you in advance when you do need to come in, for example to sign before the notary.',
     steps: [['Send the details', 'Answer a few questions here or write on WhatsApp.'], ['A lawyer replies', 'You hear what can be done and what the next step is.'], ['Send documents', 'Photograph them and send them to the office.'], ['We act and update you', 'We file, represent you and report at each stage.']],
-    aboutH: 'A name people here have known for over 30 years', aboutP: 'Adv. Muneer Kabaha founded the office in Barta’a and has since represented families, workers and business owners from Wadi Ara, the Triangle and beyond.',
+    aboutH: 'A name people here have known for over 30 years', aboutP: 'Adv. Munir Kabha founded the office in Barta’a and has since represented families, workers and business owners from Wadi Ara, the Triangle and beyond.',
     approach: 'We tell clients the truth from the start and do not stop at the first claim if more is due.',
     aboutTicks: ['Representation before National Insurance medical boards', 'Representation in labor and civil courts', 'Notary services in the office', 'English, German, Turkish, Arabic and Hebrew'],
     checkH: 'A few questions, then an answer from a lawyer', checkP: 'At the end a WhatsApp message to the office opens, ready to send.',
@@ -71,7 +71,7 @@ export const UI_INTL = {
     ctaBandH: 'Write to us in your language', ctaBandP: 'One WhatsApp message is enough to start.',
     footAreas: 'Practice areas', footContact: 'Contact', footHours: 'Hours', legal: 'The information on this site is general and is not legal advice. Every case is examined on its own facts.',
     asideH: 'Ask about your case', asideP: 'A few questions, then a prepared WhatsApp message.', relatedH: 'Related services',
-    intake: { pickArea: 'What is it about?', last: 'How should we address you?', name: 'Name (optional)', town: 'Town or country (optional)', send: 'Continue to WhatsApp', back: 'Back', hello: 'Hello, I would like to ask about a legal matter.', areaLbl: 'Subject', nameLbl: 'Name', townLbl: 'Location', fine: 'Nothing is sent until you press send in WhatsApp. You are not legally required to give these details, but without them our answer may be partial. The office uses them only to handle your request and contact you, and they pass through WhatsApp. To see or correct them, call 050-566-9505.' },
+    intake: { pickArea: 'What is it about?', last: 'How should we address you?', name: 'Name (optional)', town: 'Town or country (optional)', send: 'Continue to WhatsApp', back: 'Back', hello: 'Hello, I would like to ask about a legal matter.', areaLbl: 'Subject', nameLbl: 'Name', townLbl: 'Location', fine: 'Nothing is sent until you press send in WhatsApp. You are not legally required to give these details, but without them our answer may be partial. The office uses them only to handle your request and contact you, and they pass through WhatsApp. To see or correct them, call 04-6254104.' },
   },
   de: {
     self: 'Deutsch', langLabel: 'Sprache', menu: 'Menü', skip: 'Zum Inhalt', call: 'Anrufen',
@@ -85,7 +85,7 @@ export const UI_INTL = {
     areasH: 'Das übernimmt die Kanzlei', areasP: 'Aus einem Unfall können mehrere Ansprüche entstehen, und ein guter Vertrag kann viele Streitfälle verhindern. Wir prüfen das ganze Bild.',
     remoteH: 'Das meiste beginnt am Telefon', remoteP: 'Wir sagen Ihnen vorab, wann Sie persönlich kommen müssen, etwa zur Unterschrift beim Notar.',
     steps: [['Angaben senden', 'Beantworten Sie einige Fragen oder schreiben Sie per WhatsApp.'], ['Ein Anwalt antwortet', 'Sie erfahren, was möglich ist und was als Nächstes kommt.'], ['Unterlagen senden', 'Fotografieren Sie die Unterlagen und schicken Sie sie uns.'], ['Wir handeln und berichten', 'Wir reichen ein, vertreten Sie und informieren Sie laufend.']],
-    aboutH: 'Seit über 30 Jahren in der Region bekannt', aboutP: 'Rechtsanwalt Muneer Kabaha gründete die Kanzlei in Barta’a und vertritt seitdem Familien, Beschäftigte und Unternehmen aus Wadi Ara, dem Dreieck und darüber hinaus.',
+    aboutH: 'Seit über 30 Jahren in der Region bekannt', aboutP: 'Rechtsanwalt Munir Kabha gründete die Kanzlei in Barta’a und vertritt seitdem Familien, Beschäftigte und Unternehmen aus Wadi Ara, dem Dreieck und darüber hinaus.',
     approach: 'Wir sagen von Anfang an die Wahrheit und hören nicht beim ersten Anspruch auf, wenn Ihnen mehr zusteht.',
     aboutTicks: ['Vertretung vor medizinischen Ausschüssen der Sozialversicherung', 'Vertretung vor Arbeits- und Zivilgerichten', 'Notar im Haus', 'Deutsch, Englisch, Türkisch, Arabisch und Hebräisch'],
     checkH: 'Einige Fragen, dann antwortet ein Anwalt', checkP: 'Am Ende öffnet sich eine vorbereitete WhatsApp-Nachricht an die Kanzlei.',
@@ -95,7 +95,7 @@ export const UI_INTL = {
     ctaBandH: 'Schreiben Sie uns auf Deutsch', ctaBandP: 'Eine WhatsApp-Nachricht genügt für den Anfang.',
     footAreas: 'Leistungen', footContact: 'Kontakt', footHours: 'Zeiten', legal: 'Die Angaben auf dieser Website sind allgemein und keine Rechtsberatung. Jeder Fall wird einzeln geprüft.',
     asideH: 'Fragen Sie zu Ihrem Fall', asideP: 'Einige Fragen, dann eine vorbereitete WhatsApp-Nachricht.', relatedH: 'Weitere Leistungen',
-    intake: { pickArea: 'Worum geht es?', last: 'Wie dürfen wir Sie ansprechen?', name: 'Name (freiwillig)', town: 'Ort oder Land (freiwillig)', send: 'Weiter zu WhatsApp', back: 'Zurück', hello: 'Guten Tag, ich habe eine rechtliche Frage.', areaLbl: 'Thema', nameLbl: 'Name', townLbl: 'Ort', fine: 'Es wird nichts gesendet, bevor Sie in WhatsApp auf Senden tippen. Sie sind gesetzlich nicht zu Angaben verpflichtet. Ohne sie kann unsere Antwort unvollständig sein. Die Kanzlei nutzt sie nur für Ihre Anfrage und den Kontakt mit Ihnen; sie laufen über WhatsApp. Auskunft oder Korrektur: 050-566-9505.' },
+    intake: { pickArea: 'Worum geht es?', last: 'Wie dürfen wir Sie ansprechen?', name: 'Name (freiwillig)', town: 'Ort oder Land (freiwillig)', send: 'Weiter zu WhatsApp', back: 'Zurück', hello: 'Guten Tag, ich habe eine rechtliche Frage.', areaLbl: 'Thema', nameLbl: 'Name', townLbl: 'Ort', fine: 'Es wird nichts gesendet, bevor Sie in WhatsApp auf Senden tippen. Sie sind gesetzlich nicht zu Angaben verpflichtet. Ohne sie kann unsere Antwort unvollständig sein. Die Kanzlei nutzt sie nur für Ihre Anfrage und den Kontakt mit Ihnen; sie laufen über WhatsApp. Auskunft oder Korrektur: 04-6254104.' },
   },
   tr: {
     self: 'Türkçe', langLabel: 'Dil', menu: 'Menü', skip: 'İçeriğe geç', call: 'Ara',
@@ -109,7 +109,7 @@ export const UI_INTL = {
     areasH: 'Ofisin çalışma alanları', areasP: 'Tek bir kaza birden fazla talep doğurabilir, iyi bir sözleşme ise birçok davayı önleyebilir. Konunun tamamını inceliyoruz.',
     remoteH: 'Çoğu iş telefonunuzdan başlar', remoteP: 'Noter önünde imza gibi gelmeniz gereken durumları size önceden söyleriz.',
     steps: [['Bilgileri gönderin', 'Birkaç soruyu yanıtlayın veya WhatsApp’tan yazın.'], ['Avukat size döner', 'Neler yapılabileceğini ve sonraki adımı öğrenirsiniz.'], ['Belgeleri gönderin', 'Fotoğrafını çekip ofise iletin.'], ['İşlemi yürütürüz', 'Başvuruyu yapar, sizi temsil eder ve bilgi veririz.']],
-    aboutH: 'Bölgede 30 yılı aşkın süredir bilinen bir isim', aboutP: 'Av. Muneer Kabaha ofisi Barta’a’da kurdu. O günden beri Vadi Ara, Üçgen bölgesi ve ötesinden aileleri, çalışanları ve işletmeleri temsil ediyor.',
+    aboutH: 'Bölgede 30 yılı aşkın süredir bilinen bir isim', aboutP: 'Av. Munir Kabha ofisi Barta’a’da kurdu. O günden beri Vadi Ara, Üçgen bölgesi ve ötesinden aileleri, çalışanları ve işletmeleri temsil ediyor.',
     approach: 'Müvekkile baştan doğruyu söyler, daha fazlasına hakkı varsa ilk talepte durmayız.',
     aboutTicks: ['Sosyal sigorta tıbbi kurullarında temsil', 'İş ve hukuk mahkemelerinde temsil', 'Ofiste noter hizmeti', 'Türkçe, İngilizce, Almanca, Arapça ve İbranice'],
     checkH: 'Birkaç soru, ardından avukattan yanıt', checkP: 'Sonunda ofise gönderilmeye hazır bir WhatsApp mesajı açılır.',
@@ -119,7 +119,7 @@ export const UI_INTL = {
     ctaBandH: 'Bize Türkçe yazın', ctaBandP: 'Başlamak için bir WhatsApp mesajı yeterli.',
     footAreas: 'Çalışma alanları', footContact: 'İletişim', footHours: 'Çalışma saatleri', legal: 'Bu sitedeki bilgiler geneldir ve hukuki danışmanlık değildir. Her dosya kendi koşullarına göre incelenir.',
     asideH: 'Konunuzu sorun', asideP: 'Birkaç soru, ardından hazır bir WhatsApp mesajı.', relatedH: 'Diğer hizmetler',
-    intake: { pickArea: 'Konu nedir?', last: 'Size nasıl hitap edelim?', name: 'Ad (isteğe bağlı)', town: 'Şehir veya ülke (isteğe bağlı)', send: 'WhatsApp’a devam et', back: 'Geri', hello: 'Merhaba, hukuki bir konuda bilgi almak istiyorum.', areaLbl: 'Konu', nameLbl: 'Ad', townLbl: 'Yer', fine: 'WhatsApp’ta gönder tuşuna basana kadar hiçbir şey gönderilmez. Bilgi vermek yasal olarak zorunlu değildir; vermezseniz yanıtımız eksik kalabilir. Bilgiler yalnızca talebinizi ele almak ve size ulaşmak için kullanılır ve WhatsApp üzerinden iletilir. Görmek veya düzeltmek için: 050-566-9505.' },
+    intake: { pickArea: 'Konu nedir?', last: 'Size nasıl hitap edelim?', name: 'Ad (isteğe bağlı)', town: 'Şehir veya ülke (isteğe bağlı)', send: 'WhatsApp’a devam et', back: 'Geri', hello: 'Merhaba, hukuki bir konuda bilgi almak istiyorum.', areaLbl: 'Konu', nameLbl: 'Ad', townLbl: 'Yer', fine: 'WhatsApp’ta gönder tuşuna basana kadar hiçbir şey gönderilmez. Bilgi vermek yasal olarak zorunlu değildir; vermezseniz yanıtımız eksik kalabilir. Bilgiler yalnızca talebinizi ele almak ve size ulaşmak için kullanılır ve WhatsApp üzerinden iletilir. Görmek veya düzeltmek için: 04-6254104.' },
   },
 };
 

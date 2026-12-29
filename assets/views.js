@@ -80,7 +80,7 @@ function fieldHtml(f, v) {
 let form = null;
 const dkey = (id) => 'kabaha-form-' + id;
 const keep = () => { if (form && !form.edit) try { localStorage.setItem(dkey(form.id), JSON.stringify(form.v)); } catch {} };
-const PRIVACY = '<details class="priv"><summary>מה קורה עם הפרטים שלי?</summary><p>אין חובה בחוק למסור את הפרטים. בלי שם וטלפון לא נוכל לחזור אליכם, ובלי שאר הפרטים המסמך עלול להיות חלקי. הפרטים והקבצים מיועדים להכנת המסמך, לייעוץ ולקשר איתכם. אחראי עליהם: משרד עו״ד מוניר כבהא, 050-566-9505. הם עוברים לשירות האחסון של האתר, ורק אם סימנתם אישור גם לשירות ה־AI של Claude מחברת Anthropic. כשהסליקה תחובר, גם לחברת הסליקה. אפשר לבקש מהמשרד לראות את המידע ולתקן אותו.</p></details>';
+const PRIVACY = '<details class="priv"><summary>מה קורה עם הפרטים שלי?</summary><p>אין חובה בחוק למסור את הפרטים. בלי שם וטלפון לא נוכל לחזור אליכם, ובלי שאר הפרטים המסמך עלול להיות חלקי. הפרטים והקבצים מיועדים להכנת המסמך, לייעוץ ולקשר איתכם. אחראי עליהם: משרד עו״ד מוניר כבהא, 04-6254104. הם עוברים לשירות האחסון של האתר, ורק אם סימנתם אישור גם לשירות ה־AI של Claude מחברת Anthropic. כשהסליקה תחובר, גם לחברת הסליקה. אפשר לבקש מהמשרד לראות את המידע ולתקן אותו.</p></details>';
 const verified = () => cases.some((c) => c.service === 'lawyer' && c.status === 'done');
 function vNew(id) {
   const s = svc(id); if (!s) return vMissing();
@@ -125,7 +125,7 @@ function vMy() {
 const FILL = 'הטקסט המלא ייפתח אחרי שעורך דין יבדוק ויאשר אותו. ';
 const opening = (t) => { t = t.replace(/\n{3,}/g, '\n\n').trim(); const n = Math.min(380, Math.floor(t.length * .35)); return t.slice(0, Math.max(t.lastIndexOf(' ', n), 0) || n); };
 const veil = (heads) => `<div class="veil" aria-hidden="true">${heads.map((h, i) => `<h3>${esc(h)}</h3><p>${FILL.repeat(2 + (i * 2) % 3)}</p>`).join('')}</div>`;
-const HEADER = '<header><b>משרד עו״ד מוניר כבהא</b><small>עריכת דין ונוטריון, ברטעה</small></header>';
+const HEADER = '<header><img src="assets/img/logo-burgundy.svg" alt="MK Kabha Law Firm"><div><b>משרד עו״ד מוניר כבהא</b><small>עריכת דין ונוטריון, ברטעה</small><small>טלפון ופקס <bdi dir="ltr">04-6254104</bdi>, <bdi dir="ltr">Office@munirlegal.com</bdi></small></div></header>';
 function preview(c, s) {
   const [h, p] = s.call ? ['שנגיש בשבילכם?', 'המשרד יתקשר, יעבור איתכם על הפרטים, ותשלמו הכול יחד עם התיק. אחרי הרישום נכין גם את הטפסים לבנק ולרואה החשבון.'] : s.id === 'board' ? ['רוצים להגיע לוועדה מוכנים?', 'עורך דין יעבור על התיק, ישלים אותו ויגיד לכם אם להגיע לבד או איתו.'] : s.id === 'pay' ? ['רוצים שנדרוש את הכסף?', 'עורך דין יבדוק את החישוב ואת המכתב, יתקן ויאשר.'] : ['רוצים את המסמך המלא?', 'עורך דין בודק, מתקן ומאשר. אחרי האישור אפשר להוריד.'];
   const f = fixed(s.id), t = TPL[s.id]?.(c.data);
