@@ -1,321 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
 <meta charset="utf-8">
-<meta name="claude:viewport-fit-sides" content="cover">
-<title>مكتب محاماة برطعة</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Heebo:wght@500;700;800&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap">
-<style>
-/* Layout: a deep olive band carries the promise and the rights-check tool side by side;
-   everything below is a quiet single column of stone-coloured sections. */
-:root {
-  --bg: #F4F5F7; --surface: #FFFFFF; --ink: #141B2B; --muted: #5A6478;
-  --band: #17284A; --band-ink: #EEF1F7; --band-muted: #B7C0D3;
-  --accent: #D27850; --accent-ink: #1B1405; --line: #D7DBE3; --ok: #2E6FB0;
-  --display: "Noto Kufi Arabic", "Heebo", "Segoe UI", Tahoma, sans-serif;
-  --body: "IBM Plex Sans Arabic", "IBM Plex Sans Hebrew", "Segoe UI", Tahoma, sans-serif;
-  --r: 14px;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0B1020; --surface: #131A2B; --ink: #E6E9F0; --muted: #9AA3B5;
-  --band: #111C33; --band-ink: #EEF1F7; --band-muted: #AFB9CE;
-  --accent: #E08A62; --accent-ink: #1B1405; --line: #252D40; --ok: #55C29C; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #0B1020; --surface: #131A2B; --ink: #E6E9F0; --muted: #9AA3B5;
-  --band: #111C33; --band-ink: #EEF1F7; --band-muted: #AFB9CE;
-  --accent: #E08A62; --accent-ink: #1B1405; --line: #252D40; --ok: #55C29C; color-scheme: dark }
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتب المحامي منير كبها | إصابات العمل وحوادث البناء · حوادث الطرق · التأمين الوطني · قانون العمل وحقوق العمّال</title>
+<meta name="description" content="إصابات العمل وحوادث الطرق، التأمين الوطني وحقوق العمّال، وتعويضات شركات التأمين. ملفك يُدار من هاتفك: ترسل التفاصيل والمستندات، ونحن نتابع حتى تحصل على حقك.">
 
-* { box-sizing: border-box }
-body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.7 }
-[lang="he"] { --display: "Heebo", "Noto Kufi Arabic", "Segoe UI", sans-serif;
-  --body: "IBM Plex Sans Hebrew", "IBM Plex Sans Arabic", "Segoe UI", sans-serif }
-h1, h2, h3 { font-family: var(--display); line-height: 1.3; margin: 0; text-wrap: balance }
-p { margin: 0 }
-button { font: inherit; color: inherit; cursor: pointer }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
-.wrap { max-width: 1080px; margin-inline: auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
 
-/* band */
-.band { background: var(--band); color: var(--band-ink);
-  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1rem); padding-bottom: 3.5rem }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: .5rem 2.5rem }
-.brand { font-family: var(--display); font-weight: 700; font-size: 1.05rem }
-.brand small { display: block; font-family: var(--body); font-weight: 400; color: var(--band-muted); font-size: .85rem }
-.lang { display: flex; border: 1px solid var(--band-muted); border-radius: 999px; overflow: hidden }
-.lang button { background: none; border: 0; padding: .3rem .9rem; color: var(--band-ink); font-size: .9rem }
-.lang button[aria-pressed="true"] { background: var(--band-ink); color: var(--band) ; font-weight: 600 }
-.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start }
-.hero > * { min-width: 0 }
-.years { font-family: var(--display); font-weight: 800; font-size: clamp(4.5rem, 13vw, 8rem); line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums }
-.years span { font-size: .22em; font-weight: 700; color: var(--band-ink); margin-inline-start: .4em }
-h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 800; margin-top: 1rem }
-.lead { color: var(--band-muted); margin-top: 1rem; max-width: 34em }
-.fields { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; padding: 0; list-style: none }
-.fields li { border: 1px solid color-mix(in srgb, var(--band-muted) 50%, transparent); border-radius: 999px; padding: .15rem .8rem; font-size: .9rem }
+<link rel="alternate" hreflang="he" href="he/index.html">
+<meta property="og:title" content="مكتب المحامي منير كبها | إصابات العمل وحوادث البناء · حوادث الطرق · التأمين الوطني · قانون العمل وحقوق العمّال">
+<meta property="og:description" content="إصابات العمل وحوادث الطرق، التأمين الوطني وحقوق العمّال، وتعويضات شركات التأمين. ملفك يُدار من هاتفك: ترسل التفاصيل والمستندات، ونحن نتابع حتى تحصل على حقك.">
+<meta name="theme-color" content="#14223F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Frank+Ruhl+Libre:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<div class="strip"><div class="wrap"><span class="hide-sm">استشارة أولية بالعربية والعبرية · برطعة، وادي عارة</span><span>اتصل: <a href="tel:+972505669505" dir="ltr">050-566-9505</a></span></div></div>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html"><span class="seal">م ك</span><span><b>مكتب المحامي منير كبها</b><small>برطعة، وادي عارة</small></span></a>
+  <nav class="main" aria-label="main"><a href="#areas">مجالات العمل</a><a href="#remote">خدمة عن بُعد</a><a href="#about">عن المكتب</a><a href="#check">افحص حقوقك</a><a href="#faq">أسئلة شائعة</a></nav>
+  <a class="lang" href="he/index.html" hreflang="he" lang="he">עברית</a>
+  <button class="menu-btn" type="button" aria-expanded="false">القائمة</button>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">أكثر من 30 عامًا من التمثيل القانوني في وادي عارة والمثلث</p>
+  <h1>حين تتضرّر صحتك أو عملك، تحتاج مكتبًا يعرف الطريق حتى آخره</h1>
+  <p class="lead">إصابات العمل وحوادث الطرق، التأمين الوطني وحقوق العمّال، وتعويضات شركات التأمين. ملفك يُدار من هاتفك: ترسل التفاصيل والمستندات، ونحن نتابع حتى تحصل على حقك.</p>
+  <div class="actions"><a class="btn primary" href="#check">افحص حقوقك الآن</a><a class="btn outline" href="https://wa.me/972505669505?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%81%D8%AD%D8%B5%20%D8%AD%D9%82%D9%88%D9%82%D9%8A." target="_blank" rel="noopener">راسلنا في واتساب</a></div>
+  <div class="facts"><div><b>+30</b><span>عامًا من الخبرة</span></div><div><b>عربي · عبري</b><span>خدمة بلغتك</span></div><div><b>من الهاتف</b><span>دون الحاجة للحضور</span></div><div><b>محاكم ولجان</b><span>تمثيل في كل المراحل</span></div></div>
+</div></section>
 
-/* checker */
-.check { background: var(--surface); color: var(--ink); border-radius: var(--r); padding: 1.5rem; box-shadow: 0 18px 40px -20px rgba(0,0,0,.5) }
-.check h2 { font-size: 1.25rem }
-.check .sub { color: var(--muted); font-size: .92rem; margin-top: .25rem }
-.prog { display: flex; gap: 6px; margin-block: 1.1rem }
-.prog i { flex: 1; height: 4px; border-radius: 2px; background: var(--line) }
-.prog i.on { background: var(--accent) }
-.q { font-weight: 600; margin-bottom: .75rem }
-.opts { display: grid; gap: .5rem }
-.opts button { text-align: start; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem }
-.opts button:hover { border-color: var(--accent) }
-.back { background: none; border: 0; color: var(--muted); padding: .5rem 0; margin-top: .6rem; font-size: .9rem; text-decoration: underline }
-.res h3 { font-size: 1.05rem; color: var(--ok) }
-.res ul { margin: .6rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: .4rem; font-size: .95rem }
-.res .urgent { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); border-radius: 10px; padding: .6rem .8rem; margin-top: .8rem; font-weight: 500; font-size: .95rem }
-.name { width: 100%; margin-top: 1rem; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit }
-.cta { display: block; text-align: center; text-decoration: none; background: var(--accent); color: var(--accent-ink); font-weight: 700; border: 0; border-radius: 10px; padding: .8rem 1rem; margin-top: .7rem; width: 100% }
-.ghost { background: none; border: 1px solid var(--line); color: var(--ink); font-weight: 500 }
-.fine { color: var(--muted); font-size: .8rem; margin-top: .8rem }
+<section id="areas"><div class="wrap">
+  <div class="sec-head"><span class="kicker">مجالات العمل</span><h2>نركّز على الملفات التي تغيّر حياة الموكل</h2><p>خبرة طويلة في التأمين الوطني والإصابات تعني أننا نرى الصورة كاملة: كل حادث قد يفتح أكثر من مطالبة واحدة، ونحن نفحصها كلها.</p></div>
+  <div class="areas">
+    <a class="card feature" href="work-accidents.html"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"/><path d="M4 18v-2a8 8 0 0 1 16 0v2"/><path d="M10 8V5h4v3"/></svg></span><h3>إصابات العمل وحوادث البناء</h3><p>سقوط في ورشة بناء، إصابة من آلة أو حادث في الطريق إلى العمل. نفحص التأمين الوطني، دعوى ضد المشغّل والمقاول، والتأمينات الخاصة.</p><span class="more">اقرأ المزيد ←</span></a>
+    <a class="card" href="road-accidents.html"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14"/><path d="M3 13l2-5a2 2 0 0 1 2-1.3h10A2 2 0 0 1 19 8l2 5v4h-2"/><path d="M5 17H3v-4"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg></span><h3>حوادث الطرق</h3><p>سائق، راكب أو مشاة. تعويض عن الألم، فقدان الدخل، العلاج والمساعدة، من شركة التأمين، حتى دون إثبات من المذنب.</p><span class="more">اقرأ المزيد ←</span></a>
+    <a class="card" href="national-insurance.html"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>التأمين الوطني</h3><p>عجز عام، إصابة عمل، تمريض، مخصّصات وتنقّل. نرافق الطلب، نحضّر للّجنة الطبية ونعترض على الرفض.</p><span class="more">اقرأ المزيد ←</span></a>
+    <a class="card" href="labor-law.html"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><h3>قانون العمل وحقوق العمّال</h3><p>تعويضات فصل، ساعات إضافية، رواتب لم تُدفع، تقاعد وفصل غير قانوني. للعمّال وللمشغّلين على حدّ سواء.</p><span class="more">اقرأ المزيد ←</span></a>
+    <a class="card" href="insurance-claims.html"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14h8M8 17h5"/></svg></span><h3>التأمينات الخاصة وفقدان القدرة على العمل</h3><p>شركة التأمين أو صندوق التقاعد رفضوا الدفع؟ نفحص البوليصة، نجمع الأدلة الطبية ونطالب بالمبلغ الكامل.</p><span class="more">اقرأ المزيد ←</span></a>
+    <a class="card" href="inheritance-land.html"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><h3>الميراث، الوصايا والأراضي</h3><p>أوامر الميراث، الوصايا، تسجيل الأراضي، إزالة الشيوع وصفقات العقارات. ترتيب الأمور قبل أن تتحوّل إلى خلاف.</p><span class="more">اقرأ المزيد ←</span></a>
+    <a class="card" href="business.html"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/><path d="M10 21v-3h4v3"/></svg></span><h3>مرافقة الشركات والمقاولين</h3><p>تأسيس شركات، عقود، علاقات عمل، جباية ديون ومرافقة شهرية ثابتة. محامٍ يعرف عملك قبل أن تحدث المشكلة.</p><span class="more">اقرأ المزيد ←</span></a></div>
+</div></section>
 
-/* sections */
-section { padding-block: 3.5rem }
-section + section { border-top: 1px solid var(--line) }
-.sec-h { font-size: 1.6rem; font-weight: 700; margin-bottom: 1.75rem }
-.areas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 3rem }
-.areas h3 { font-size: 1.1rem; margin-bottom: .35rem }
-.areas p, .steps p { color: var(--muted) }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; counter-reset: s; padding: 0; margin: 0; list-style: none }
-.steps li { counter-increment: s; min-width: 0 }
-.steps li::before { content: counter(s); font-family: var(--display); font-weight: 800; font-size: 2rem; color: var(--accent); display: block; line-height: 1.2 }
-.steps h3 { font-size: 1.05rem; margin-block: .3rem }
-.faq { max-width: 44em; display: grid; gap: .6rem }
-details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem }
-summary { font-weight: 600; cursor: pointer }
-details p { color: var(--muted); margin-top: .5rem }
-footer { background: var(--band); color: var(--band-muted); padding-block: 2rem; font-size: .9rem }
-footer strong { color: var(--band-ink); font-family: var(--display) }
-@media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; gap: 2rem }
-  .areas, .steps { grid-template-columns: 1fr }
-  section { padding-block: 2.5rem }
-}
-</style>
+<section id="remote" class="alt"><div class="wrap">
+  <div class="sec-head"><span class="kicker">خدمة عن بُعد</span><h2>لا حاجة للحضور إلى المكتب</h2><p>معظم الملفات تُدار بالكامل عبر الهاتف. نلتقي وجهًا لوجه فقط عندما يكون ذلك مفيدًا لك.</p></div>
+  <ol class="steps"><li><h3>ترسل التفاصيل</h3><p>أسئلة قصيرة في الموقع أو رسالة في الواتساب، خلال دقيقتين.</p></li><li><h3>نفحص ونتصل بك</h3><p>محامٍ من المكتب يراجع الحالة ويشرح لك ما هي حقوقك وما الخطوة التالية.</p></li><li><h3>مستندات وتوقيع من الهاتف</h3><p>تصوّر المستندات وترسلها، وتوقّع على التوكيل إلكترونيًا.</p></li><li><h3>نتابع ونطلعك</h3><p>نقدّم الدعاوى ونمثّلك، وتصلك تحديثات في الواتساب عند كل مرحلة.</p></li></ol>
+</div></section>
 
-<div id="page" lang="ar" dir="rtl">
-<div class="band"><div class="wrap">
-  <div class="top">
-    <div class="brand"><span data-t="brand"></span><small data-t="brandSub"></small></div>
-    <div class="lang" role="group" aria-label="اللغة / שפה">
-      <button id="lang-ar" type="button" data-lang="ar">العربية</button>
-      <button id="lang-he" type="button" data-lang="he">עברית</button>
-    </div>
-  </div>
-  <div class="hero">
-    <div>
-      <div class="years">30<span data-t="years"></span></div>
-      <h1 data-t="h1"></h1>
-      <p class="lead" data-t="lead"></p>
-      <ul class="fields">
-        <li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li><li data-t="f4"></li>
-      </ul>
-    </div>
-    <div class="check" id="check" aria-live="polite"></div>
-  </div>
-</div></div>
+<section id="about"><div class="wrap split">
+  <div class="portrait" role="img" aria-label="المحامي منير كبها">م ك<small>المحامي منير كبها</small></div>
+  <div><span class="kicker">عن المكتب</span><h2 style="font-size:clamp(1.7rem,3.2vw,2.3rem)">اسم يعرفه الناس منذ أكثر من 30 عامًا</h2>
+    <p style="color:var(--muted);margin-top:1rem">أسّس المحامي منير كبها المكتب في برطعة، ومنذ ذلك الحين يرافق عائلات من وادي عارة والمثلث وخارجهما في أصعب لحظاتها: بعد إصابة، بعد حادث، أو أمام رفض من التأمين الوطني.</p>
+    <p class="quote">نهجنا بسيط: نقول للموكل الحقيقة منذ البداية، نعمل على الملف كأنه ملفنا، ولا نتوقف عند المطالبة الأولى إذا كان له حق في أكثر.</p>
+    <ul class="ticks"><li>تمثيل أمام اللجان الطبية في التأمين الوطني</li><li>تمثيل في محكمة العمل والمحاكم المدنية</li><li>شبكة أطباء وخبراء لآراء طبية ومهنية</li><li>خدمة بالعربية والعبرية لكل المجتمعات</li></ul></div>
+</div></section>
 
-<main class="wrap">
-  <section>
-    <h2 class="sec-h" data-t="areasH"></h2>
-    <div class="areas">
-      <div><h3 data-t="a1h"></h3><p data-t="a1p"></p></div>
-      <div><h3 data-t="a2h"></h3><p data-t="a2p"></p></div>
-      <div><h3 data-t="a3h"></h3><p data-t="a3p"></p></div>
-      <div><h3 data-t="a4h"></h3><p data-t="a4p"></p></div>
-    </div>
-  </section>
-  <section>
-    <h2 class="sec-h" data-t="stepsH"></h2>
-    <ol class="steps">
-      <li><h3 data-t="s1h"></h3><p data-t="s1p"></p></li>
-      <li><h3 data-t="s2h"></h3><p data-t="s2p"></p></li>
-      <li><h3 data-t="s3h"></h3><p data-t="s3p"></p></li>
-    </ol>
-  </section>
-  <section>
-    <h2 class="sec-h" data-t="faqH"></h2>
-    <div class="faq">
-      <details><summary data-t="q1"></summary><p data-t="r1"></p></details>
-      <details><summary data-t="q2"></summary><p data-t="r2"></p></details>
-      <details><summary data-t="q3"></summary><p data-t="r3"></p></details>
-      <details><summary data-t="q4"></summary><p data-t="r4"></p></details>
-    </div>
-  </section>
+<section class="alt"><div class="wrap">
+  <div class="sec-head"><span class="kicker">الفريق</span><h2>من سيعالج ملفك</h2></div>
+  <div class="team"><div class="member"><div class="av">م</div><h3>المحامي منير كبها</h3><p style="color:var(--copper);font-weight:600">مؤسس المكتب</p><p>أكثر من 30 عامًا في قضايا التأمين الوطني، إصابات العمل وحوادث الطرق وقانون العمل. يمثّل الموكلين أمام اللجان الطبية ومحكمة العمل والمحاكم.</p></div><div class="member"><div class="av">م</div><h3>محامٍ/محامية في المكتب</h3><p style="color:var(--copper);font-weight:600">محامٍ</p><p>يرافق الملفات من فتحها حتى الحكم، ويتابع المستندات والمواعيد مع الموكلين.</p></div><div class="member"><div class="av">إ</div><h3>إدارة المكتب</h3><p style="color:var(--copper);font-weight:600">الاستقبال ومتابعة الملفات</p><p>نقطة الاتصال الأولى: تستقبل الطلبات، تجمع المستندات وتطلعكم على كل مرحلة في الواتساب.</p></div></div>
+</div></section>
+
+<section id="check"><div class="wrap intake">
+  <div><span class="kicker">افحص حقوقك</span><h2 style="font-size:clamp(1.7rem,3.2vw,2.3rem)">أسئلة قصيرة، وجواب من محامٍ</h2><p style="color:var(--muted);margin-top:.8rem">أجب عن بضعة أسئلة. في النهاية تُفتح رسالة واتساب جاهزة إلى المكتب، ومحامٍ يعود إليك. الفحص الأولي دون التزام.</p>
+    <ul class="ticks"><li>لا نحفظ تفاصيلك في الموقع، كل شيء يذهب مباشرة إلى واتساب المكتب</li><li>في ملفات الإصابات هناك مواعيد قانونية، يُفضَّل الفحص مبكرًا</li><li>إذا كان الأسهل لك الاتصال: <a href="tel:+972505669505" dir="ltr">050-566-9505</a></li></ul></div>
+  <div class="box" id="intake" aria-live="polite"></div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap">
+  <div class="sec-head"><span class="kicker">أسئلة شائعة</span><h2>ما يسألنا عنه الناس قبل أن يبدأوا</h2></div>
+  <div class="faq"><details><summary>هل يجب أن آتي إلى المكتب؟</summary><p>لا في معظم الحالات. التفاصيل والمستندات والتوقيع على التوكيل يمكن أن تتم من الهاتف. نلتقي في المكتب عندما يكون ذلك مفيدًا، مثلًا قبل لجنة طبية أو جلسة في المحكمة.</p></details><details><summary>كم يكلّف الفحص الأولي؟</summary><p>الفحص الأولي للحالة دون التزام. إذا كان هناك ملف، نشرح لك قبل أي شيء كيف تُحسب الأتعاب، وتحصل على اتفاق مكتوب.</p></details><details><summary>أصبت قبل وقت طويل، هل فات الأوان؟</summary><p>ليس بالضرورة. لكل نوع مطالبة مدة تقادم مختلفة، وبعضها قصير. أرسل لنا التفاصيل ونقول لك بالضبط أين تقف.</p></details><details><summary>هل يمكن أن يكون لي أكثر من مطالبة واحدة؟</summary><p>غالبًا نعم. إصابة عمل مثلًا قد تعني مطالبة من التأمين الوطني، ودعوى ضد المشغّل أو شركة التأمين، وأحيانًا مطالبة من تأمين خاص أو صندوق التقاعد. نحن نفحصها كلها.</p></details><details><summary>هل تخدمون من هم خارج وادي عارة؟</summary><p>نعم. لأن الملف يُدار عن بُعد، نخدم موكلين في كل البلاد، بالعربية والعبرية.</p></details></div>
+</div></section>
 </main>
-<footer><div class="wrap">
-  <p><strong data-t="brand"></strong> · <span data-t="addr"></span></p>
-  <p data-t="disc"></p>
+<script type="application/json" id="intake-data">{"wa":"972505669505","t":{"pickArea":"بماذا يتعلّق الأمر؟","last":"أخيرًا، كيف نتوجّه إليك؟","name":"الاسم (اختياري)","town":"البلدة (اختياري)","send":"إرسال إلى واتساب المكتب","back":"رجوع","hello":"مرحبًا، أريد فحص حقوقي.","areaLbl":"الموضوع","nameLbl":"الاسم","townLbl":"البلدة","fine":"تُفتح رسالة واتساب جاهزة. لا شيء يُرسل قبل أن تضغط \"إرسال\" في الواتساب."},"areas":{"work-accidents":{"label":"إصابات العمل وحوادث البناء","questions":[{"q":"أين حدثت الإصابة؟","short":"المكان","o":["ورشة بناء","مصنع أو مخزن","في الطريق إلى العمل أو منه","مكان آخر"]},{"q":"متى حدث ذلك؟","short":"التوقيت","o":["خلال الشهر الأخير","قبل 1–12 شهرًا","قبل أكثر من سنة"]}]},"road-accidents":{"label":"حوادث الطرق","questions":[{"q":"كيف كنت في الحادث؟","short":"الدور","o":["سائق","راكب","مشاة","دراجة أو دراجة نارية"]},{"q":"ما مدى الإصابة؟","short":"الإصابة","o":["علاج في الطوارئ وعودة للبيت","كسر أو علاج مستمر","استشفاء أو عملية","لا أعرف بعد"]}]},"national-insurance":{"label":"التأمين الوطني","questions":[{"q":"ما نوع الطلب؟","short":"الطلب","o":["عجز عام","إصابة عمل","تمريض","آخر / لا أعرف"]},{"q":"أين يقف الأمر الآن؟","short":"المرحلة","o":["لم أقدّم بعد","قدّمت وأنتظر","حصلت على رفض أو نسبة منخفضة","يوجد موعد للجنة"]}]},"labor-law":{"label":"قانون العمل وحقوق العمّال","questions":[{"q":"ما الموضوع؟","short":"الموضوع","o":["فصل وتعويضات","راتب أو ساعات إضافية لم تُدفع","تقاعد","أنا مشغّل وأحتاج مرافقة"]},{"q":"هل ما زلت تعمل هناك؟","short":"الوضع","o":["نعم","تركت خلال السنة الأخيرة","تركت قبل أكثر من سنة"]}]},"insurance-claims":{"label":"التأمينات الخاصة وفقدان القدرة على العمل","questions":[{"q":"ما نوع التأمين؟","short":"التأمين","o":["فقدان القدرة على العمل / صندوق التقاعد","أمراض صعبة","تأمين حياة","لا أعرف إن كان لدي تأمين"]},{"q":"ما الوضع؟","short":"الوضع","o":["لم أطالب بعد","طالبت وأنتظر","حصلت على رفض"]}]},"inheritance-land":{"label":"الميراث، الوصايا والأراضي","questions":[{"q":"ما الموضوع؟","short":"الموضوع","o":["أمر ميراث","كتابة وصية","تسجيل أرض أو تقسيمها","شراء أو بيع عقار"]},{"q":"هل يوجد خلاف في العائلة؟","short":"خلاف","o":["لا، الجميع متّفق","يوجد خلاف","لا أعرف بعد"]}]},"business":{"label":"مرافقة الشركات والمقاولين","questions":[{"q":"ما الذي تحتاجه؟","short":"الحاجة","o":["تأسيس شركة","عقد أو اتفاق","جباية دين","مرافقة شهرية ثابتة"]},{"q":"ما حجم المصلحة؟","short":"الحجم","o":["مستقل / 1–5 عمّال","6–20 عاملًا","أكثر من 20 عاملًا"]}]}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LegalService","name":"مكتب المحامي منير كبها","telephone":"+972505669505","address":{"@type":"PostalAddress","addressLocality":"برطعة","addressCountry":"IL"},"areaServed":"IL","knowsLanguage":["ar","he"]}</script>
+<section class="cta-band"><div class="wrap"><div><h2>لا تنتظر حتى تمرّ المواعيد</h2><p>رسالة واحدة في الواتساب تكفي للبدء.</p></div>
+  <div class="actions" style="margin:0"><a class="btn primary" href="https://wa.me/972505669505?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%81%D8%AD%D8%B5%20%D8%AD%D9%82%D9%88%D9%82%D9%8A." target="_blank" rel="noopener">راسلنا في واتساب</a><a class="btn outline" href="tel:+972505669505" dir="ltr">050-566-9505</a></div></div></section>
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h3>مكتب المحامي منير كبها</h3><p>أكثر من 30 عامًا من التمثيل القانوني في وادي عارة والمثلث.</p></div>
+    <div><h3>مجالات العمل</h3><ul><li><a href="work-accidents.html">إصابات العمل وحوادث البناء</a></li><li><a href="road-accidents.html">حوادث الطرق</a></li><li><a href="national-insurance.html">التأمين الوطني</a></li><li><a href="labor-law.html">قانون العمل وحقوق العمّال</a></li><li><a href="insurance-claims.html">التأمينات الخاصة وفقدان القدرة على العمل</a></li><li><a href="inheritance-land.html">الميراث، الوصايا والأراضي</a></li><li><a href="business.html">مرافقة الشركات والمقاولين</a></li></ul></div>
+    <div><h3>اتصال</h3><ul>
+      <li><a href="tel:+972505669505" dir="ltr">050-566-9505</a></li>
+      <li><a href="https://wa.me/972505669505" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li>برطعة</li>
+      <li>ساعات العمل: الأحد–الخميس 08:30–17:00</li></ul></div>
+  </div>
+  <p class="legal">© 2026 مكتب المحامي منير كبها · المعلومات في هذا الموقع عامة ولا تشكّل استشارة قانونية. كل حالة تُفحص بحسب ظروفها.</p>
 </div></footer>
-</div>
-
-<script>
-// ---- Office details: fill these in ----
-const CONFIG = {
-  whatsapp: "",            // digits only with country code, e.g. "9725XXXXXXXX". Empty = visitor picks the contact.
-  name: { ar: "مكتب محاماة · برطعة", he: "משרד עורכי דין · ברטעה" }
-};
-
-const T = {
-  ar: {
-    brand: CONFIG.name.ar, brandSub: "تأمين وطني · إصابات عمل · حوادث طرق · قوانين العمل",
-    years: "سنة خبرة",
-    h1: "حقّك لا يضيع لأنك لم تعرف أنه موجود",
-    lead: "منذ ثلاثين عامًا نرافق مصابين وعمالًا من وادي عارة والمنطقة أمام التأمين الوطني، شركات التأمين والمحاكم. افحص وضعك في دقيقة، والاستشارة الأولى بدون التزام.",
-    f1: "تأمين وطني", f2: "إصابات عمل", f3: "حوادث طرق", f4: "قوانين العمل",
-    areasH: "مجالات عملنا",
-    a1h: "التأمين الوطني", a1p: "مخصّصات العجز العام، الخدمات الخاصة والتنقّل، مرافقة في اللجان الطبية والاستئناف على قراراتها.",
-    a2h: "إصابات العمل", a2p: "الاعتراف بالإصابة، بدل إصابة، نسبة عجز دائمة، ودعوى تعويض ضد المشغّل أو شركة التأمين عند الإهمال.",
-    a3h: "حوادث الطرق", a3p: "تعويض عن الألم والمعاناة، فقدان الدخل ومصاريف العلاج. القانون يعوّض المصاب حتى لو كان هو المذنب في الحادث.",
-    a4h: "قوانين العمل", a4p: "تعويضات الفصل، ساعات إضافية، قسائم راتب ناقصة وحقوق اجتماعية لم تُدفع. نمثّل أيضًا مشغّلين باستشارة ثابتة.",
-    stepsH: "كيف نعمل",
-    s1h: "فحص أوّلي", s1p: "تجيب عن ثلاثة أسئلة وترسلها عبر واتساب. نعود إليك خلال يوم عمل.",
-    s2h: "جمع المستندات", s2p: "نحدّد معك ما يلزم: تقارير طبية، قسائم راتب، نموذج ب.ل 250 أو تقرير الشرطة.",
-    s3h: "إدارة الملف حتى النهاية", s3p: "نقدّم الطلبات، نحضّرك للّجنة الطبية ونمثّلك في المحكمة. تتلقّى تحديثًا في كل مرحلة.",
-    faqH: "أسئلة شائعة",
-    q1: "أُصبت في العمل. ما أول شيء أفعله؟", r1: "توجّه لتلقّي علاج طبي واذكر أن الإصابة حدثت في العمل، واطلب من المشغّل نموذج ب.ل 250. طلب بدل الإصابة يُقدَّم على نموذج ب.ل 211، ويُفضَّل تقديمه خلال 12 شهرًا من يوم الإصابة.",
-    q2: "رفض التأمين الوطني طلبي. هل انتهى الأمر؟", r2: "لا. يمكن الاعتراض على قرار اللجنة الطبية أو تقديم دعوى لمحكمة العمل، لكن المدة محدودة. أرسل لنا كتاب الرفض في أقرب وقت.",
-    q3: "كم تكلّف الاستشارة؟", r3: "الفحص الأوّلي بدون تكلفة. في معظم ملفات الأضرار الجسدية الأتعاب نسبة من المبلغ الذي تحصل عليه فقط، ونتّفق عليها كتابيًا قبل البدء.",
-    q4: "هل يجب أن أحضر إلى المكتب في برطعة؟", r4: "ليس بالضرورة. معظم المستندات تُرسل عبر واتساب، وللمصابين الذين يصعب عليهم التنقّل نصل نحن إليهم.",
-    addr: "برطعة، وادي عارة",
-    disc: "المعلومات في هذه الصفحة عامة ولا تُعتبر استشارة قانونية. كل حالة تُفحص بحسب ظروفها.",
-    cH: "افحص حقوقك في دقيقة", cSub: "ثلاثة أسئلة، بدون تسجيل.",
-    back: "رجوع", restart: "فحص جديد",
-    resH: "هذا ما يستحق الفحص في حالتك",
-    namePh: "الاسم (اختياري)", send: "أرسل التفاصيل عبر واتساب", copy: "انسخ الملخّص", copied: "تم النسخ",
-    fine: "هذا فحص أوّلي عام وليس استشارة قانونية.",
-    msgHead: "مرحبًا، أجريت فحص الحقوق في الموقع:", msgName: "الاسم"
-  },
-  he: {
-    brand: CONFIG.name.he, brandSub: "ביטוח לאומי · תאונות עבודה · תאונות דרכים · דיני עבודה",
-    years: "שנות ניסיון",
-    h1: "זכות לא צריכה ללכת לאיבוד רק כי לא ידעת שהיא קיימת",
-    lead: "שלושים שנה אנחנו מלווים נפגעים ועובדים מוואדי עארה והסביבה מול הביטוח הלאומי, חברות הביטוח ובתי המשפט. בדקו את המצב שלכם בדקה. הייעוץ הראשוני ללא התחייבות.",
-    f1: "ביטוח לאומי", f2: "תאונות עבודה", f3: "תאונות דרכים", f4: "דיני עבודה",
-    areasH: "תחומי העיסוק",
-    a1h: "ביטוח לאומי", a1p: "נכות כללית, שירותים מיוחדים וניידות, ליווי בוועדות רפואיות וערעור על החלטותיהן.",
-    a2h: "תאונות עבודה", a2p: "הכרה בפגיעה, דמי פגיעה, קביעת נכות צמיתה, ותביעת פיצויים נגד המעסיק או המבטח במקרה של רשלנות.",
-    a3h: "תאונות דרכים", a3p: "פיצוי על כאב וסבל, אובדן הכנסה והוצאות רפואיות. החוק מפצה את הנפגע גם אם הוא אשם בתאונה.",
-    a4h: "דיני עבודה", a4p: "פיצויי פיטורים, שעות נוספות, תלושי שכר חסרים וזכויות סוציאליות שלא שולמו. מייצגים גם מעסיקים בליווי שוטף.",
-    stepsH: "איך עובדים איתנו",
-    s1h: "בדיקה ראשונית", s1p: "עונים על שלוש שאלות ושולחים בוואטסאפ. חוזרים אליכם בתוך יום עבודה.",
-    s2h: "איסוף מסמכים", s2p: "מגדירים יחד מה נדרש: מסמכים רפואיים, תלושי שכר, טופס בל/250 או אישור משטרה.",
-    s3h: "ניהול התיק עד הסוף", s3p: "מגישים את התביעות, מכינים אתכם לוועדה הרפואית ומייצגים בבית המשפט. מקבלים עדכון בכל שלב.",
-    faqH: "שאלות נפוצות",
-    q1: "נפגעתי בעבודה. מה הדבר הראשון שעושים?", r1: "פונים לטיפול רפואי ומציינים שהפגיעה אירעה בעבודה, ומבקשים מהמעסיק טופס בל/250. תביעה לדמי פגיעה מוגשת בטופס בל/211, ורצוי להגיש אותה בתוך 12 חודשים מיום הפגיעה.",
-    q2: "הביטוח הלאומי דחה את התביעה שלי. זה הסוף?", r2: "לא. אפשר לערער על החלטת הוועדה הרפואית או להגיש תביעה לבית הדין לעבודה, אבל המועדים קצרים. שלחו לנו את מכתב הדחייה בהקדם.",
-    q3: "כמה עולה הייעוץ?", r3: "הבדיקה הראשונית ללא עלות. ברוב תיקי נזקי הגוף שכר הטרחה הוא אחוז מהסכום שתקבלו בלבד, ומסוכם בכתב לפני שמתחילים.",
-    q4: "חייבים להגיע למשרד בברטעה?", r4: "לא בהכרח. את רוב המסמכים שולחים בוואטסאפ, ולנפגעים שקשה להם להתנייד אנחנו מגיעים הביתה.",
-    addr: "ברטעה, ואדי עארה",
-    disc: "המידע בעמוד זה כללי ואינו מהווה ייעוץ משפטי. כל מקרה נבחן לפי נסיבותיו.",
-    cH: "בדקו את הזכויות שלכם בדקה", cSub: "שלוש שאלות, בלי הרשמה.",
-    back: "חזרה", restart: "בדיקה חדשה",
-    resH: "זה מה שכדאי לבדוק במקרה שלכם",
-    namePh: "שם (לא חובה)", send: "שליחת הפרטים בוואטסאפ", copy: "העתקת הסיכום", copied: "הועתק",
-    fine: "זו בדיקה ראשונית כללית ולא ייעוץ משפטי.",
-    msgHead: "שלום, מילאתי את בדיקת הזכויות באתר:", msgName: "שם"
-  }
-};
-
-const Q = [
-  { id: "topic", ar: "ما الذي حدث؟", he: "מה קרה?", o: [
-    ["work", "أُصبت في العمل أو في الطريق إليه", "נפגעתי בעבודה או בדרך אליה"],
-    ["road", "حادث طرق", "תאונת דרכים"],
-    ["dis", "مرض أو إعاقة تمنعني من العمل", "מחלה או מגבלה שמונעת ממני לעבוד"],
-    ["labor", "فُصلت من العمل أو لم أحصل على حقوقي", "פוטרתי או שלא קיבלתי את הזכויות שלי"]] },
-  { id: "when", ar: "متى حدث ذلك؟", he: "מתי זה קרה?", o: [
-    ["y1", "خلال السنة الأخيرة", "בשנה האחרונה"],
-    ["y3", "قبل سنة إلى 3 سنوات", "לפני שנה עד 3 שנים"],
-    ["y7", "قبل 3 إلى 7 سنوات", "לפני 3 עד 7 שנים"],
-    ["old", "قبل أكثر من 7 سنوات", "לפני יותר מ־7 שנים"]] },
-  { id: "filed", ar: "هل قدّمت طلبًا أو دعوى؟", he: "הגשתם כבר תביעה?", o: [
-    ["no", "لا، لم أفعل شيئًا بعد", "לא, עוד לא עשיתי כלום"],
-    ["wait", "قدّمت وأنتظر الردّ", "הגשתי ואני מחכה לתשובה"],
-    ["rej", "رُفض طلبي أو حصلت على مبلغ قليل", "התביעה נדחתה או שקיבלתי מעט"]] }
-];
-
-const R = {
-  work: { ar: ["الاعتراف بالحادث كإصابة عمل في التأمين الوطني وبدل إصابة عن أيام الغياب.", "تحديد نسبة عجز دائمة ومنحة أو مخصّص شهري.", "دعوى تعويض ضد المشغّل أو شركة التأمين إذا كان هناك إهمال في شروط الأمان."],
-          he: ["הכרה באירוע כפגיעה בעבודה בביטוח הלאומי ודמי פגיעה על ימי ההיעדרות.", "קביעת אחוזי נכות צמיתה ומענק או קצבה חודשית.", "תביעת פיצויים נגד המעסיק או המבטח אם הייתה רשלנות בתנאי הבטיחות."] },
-  road: { ar: ["تعويض من شركة التأمين عن الألم والمعاناة، حتى لو كنت المذنب في الحادث.", "فقدان الدخل ومصاريف العلاج والمواصلات.", "إذا وقع الحادث أثناء العمل أو في الطريق إليه: حقوق إضافية من التأمين الوطني."],
-          he: ["פיצוי מחברת הביטוח על כאב וסבל, גם אם אתם אשמים בתאונה.", "אובדן הכנסה, הוצאות רפואיות ונסיעות.", "אם התאונה אירעה בעבודה או בדרך אליה: זכויות נוספות מהביטוח הלאומי."] },
-  dis:  { ar: ["مخصّص عجز عام من التأمين الوطني.", "مخصّص خدمات خاصة أو تنقّل بحسب الحالة.", "تأمين فقدان القدرة على العمل في صندوق التقاعد أو بوليصة خاصة."],
-          he: ["קצבת נכות כללית מהביטוח הלאומי.", "קצבת שירותים מיוחדים או ניידות, לפי המצב.", "ביטוח אובדן כושר עבודה בקרן הפנסיה או בפוליסה פרטית."] },
-  labor:{ ar: ["تعويضات فصل وبدل إشعار مسبق.", "ساعات إضافية، أيام إجازة ونقاهة لم تُدفع.", "إيداعات تقاعد ناقصة وقسائم راتب غير مطابقة."],
-          he: ["פיצויי פיטורים ודמי הודעה מוקדמת.", "שעות נוספות, ימי חופשה ודמי הבראה שלא שולמו.", "הפקדות חסרות לפנסיה ותלושי שכר שאינם תואמים."] }
-};
-
-function urgent(a, L) {
-  const ar = L === "ar";
-  if (a.filed === "rej") return ar ? "المدة للاعتراض على الرفض محدودة. أرسل لنا كتاب القرار اليوم." : "המועד לערער על דחייה קצר. שלחו לנו את מכתב ההחלטה עוד היום.";
-  if (a.topic === "work" && a.when === "y1" && a.filed === "no") return ar ? "يُفضّل تقديم الطلب للتأمين الوطني خلال 12 شهرًا من يوم الإصابة. لا تؤجّل." : "רצוי להגיש את התביעה לביטוח הלאומי בתוך 12 חודשים מיום הפגיעה. לא לדחות.";
-  if (a.when === "old" && a.topic !== "dis") return ar ? "قد يكون هناك تقادم بعد 7 سنوات. إذا كان المصاب قاصرًا وقت الحادث فالوضع مختلف، ويستحق الفحص." : "ייתכן שחלה התיישנות אחרי 7 שנים. אם הנפגע היה קטין בזמן האירוע המצב שונה, וכדאי לבדוק.";
-  if (a.when === "y7" && a.topic !== "dis") return ar ? "الوقت يقترب من مدة التقادم (7 سنوات في معظم الدعاوى). يُفضّل الفحص قريبًا." : "מתקרבים לתקופת ההתיישנות (7 שנים ברוב התביעות). כדאי לבדוק בקרוב.";
-  return "";
-}
-
-let lang = "ar", step = 0, ans = {};
-try { lang = localStorage.getItem("lang") || "ar" } catch (e) {}
-const $ = s => document.querySelector(s);
-const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-function summary() {
-  const t = T[lang], lines = [t.msgHead];
-  Q.forEach(q => { const o = q.o.find(o => o[0] === ans[q.id]); if (o) lines.push("• " + q[lang] + " " + o[lang === "ar" ? 1 : 2]) });
-  const n = ($("#visitor-name") || {}).value;
-  if (n && n.trim()) lines.push(t.msgName + ": " + n.trim());
-  return lines.join("\n");
-}
-
-function renderCheck() {
-  const t = T[lang], box = $("#check"), i = lang === "ar" ? 1 : 2;
-  let h = `<h2>${t.cH}</h2><p class="sub">${t.cSub}</p><div class="prog">` +
-    Q.map((_, k) => `<i class="${k < step || step >= Q.length ? "on" : k === step ? "on" : ""}"></i>`).join("") + `</div>`;
-  if (step < Q.length) {
-    const q = Q[step];
-    h += `<p class="q">${q[lang]}</p><div class="opts">` +
-      q.o.map(o => `<button type="button" id="opt-${q.id}-${o[0]}" data-v="${o[0]}">${o[i]}</button>`).join("") + `</div>`;
-    if (step > 0) h += `<button type="button" class="back" id="check-back">${t.back}</button>`;
-  } else {
-    const u = urgent(ans, lang);
-    h += `<div class="res"><h3>${t.resH}</h3><ul>` + R[ans.topic][lang].map(x => `<li>${x}</li>`).join("") + `</ul>` +
-      (u ? `<p class="urgent">${u}</p>` : "") + `</div>` +
-      `<input class="name" id="visitor-name" type="text" autocomplete="name" placeholder="${esc(t.namePh)}" aria-label="${esc(t.namePh)}">` +
-      `<a class="cta" id="send-wa" target="_blank" rel="noopener" href="#">${t.send}</a>` +
-      `<button type="button" class="cta ghost" id="copy-sum">${t.copy}</button>` +
-      `<button type="button" class="back" id="check-restart">${t.restart}</button><p class="fine">${t.fine}</p>`;
-  }
-  box.innerHTML = h;
-  const wa = $("#send-wa");
-  if (wa) {
-    const upd = () => wa.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(summary());
-    upd(); $("#visitor-name").addEventListener("input", upd);
-  }
-}
-
-$("#check").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.v) { ans[Q[step].id] = b.dataset.v; step++; renderCheck() }
-  else if (b.id === "check-back") { step--; renderCheck() }
-  else if (b.id === "check-restart") { step = 0; ans = {}; renderCheck() }
-  else if (b.id === "copy-sum") {
-    const done = () => { b.textContent = T[lang].copied; setTimeout(() => b.textContent = T[lang].copy, 1600) };
-    (navigator.clipboard ? navigator.clipboard.writeText(summary()) : Promise.reject()).then(done).catch(() => {
-      const ta = document.createElement("textarea"); ta.value = summary(); ta.style.cssText = "width:100%;margin-top:.6rem;min-height:7rem";
-      b.after(ta); ta.select();
-    });
-  }
-});
-
-function setLang(l) {
-  lang = l; try { localStorage.setItem("lang", l) } catch (e) {}
-  const p = $("#page"); p.lang = l; p.dir = "rtl";
-  document.querySelectorAll("[data-t]").forEach(el => el.textContent = T[l][el.dataset.t]);
-  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
-  renderCheck();
-}
-document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-setLang(lang === "he" ? "he" : "ar");
-</script>
+<a class="wa-fab" href="https://wa.me/972505669505?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%81%D8%AD%D8%B5%20%D8%AD%D9%82%D9%88%D9%82%D9%8A." target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<div class="mobile-bar"><a class="call" href="tel:+972505669505">اتصل</a><a class="wa" href="https://wa.me/972505669505?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%81%D8%AD%D8%B5%20%D8%AD%D9%82%D9%88%D9%82%D9%8A." target="_blank" rel="noopener">WhatsApp</a></div>
+<script src="assets/app.js" defer></script>
+</body></html>
