@@ -22,16 +22,16 @@ function head(lang, { title, desc, file, noindex }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="claude:search" content="Bilingual Arabic and Hebrew website for a law office: practice-area pages for work and road accidents, National Insurance, labor law, insurance claims, inheritance and business, with a short questionnaire that opens a prepared WhatsApp message. Navy and copper law-firm style.">
+<meta name="claude:search" content="Bilingual Arabic and Hebrew website for a law office: practice-area pages for work and road accidents, National Insurance, labor law, insurance claims, inheritance and business, with a short questionnaire that opens a prepared WhatsApp message. Teal and amber design.">
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">' : ''}
 ${canon}
 <link rel="alternate" hreflang="${alt}" href="${other(lang, file)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta name="theme-color" content="#14223F">
+<meta name="theme-color" content="#0A3D3F">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Frank+Ruhl+Libre:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&family=Rubik:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="${up(lang)}assets/style.css">
 </head>
 <body>
