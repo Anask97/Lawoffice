@@ -2,7 +2,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { OFFICE, UI, AREAS, CHILD, icon } from './content.mjs';
+import { OFFICE, UI, AREAS, CHILD, CLIENT, icon } from './content.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -40,7 +40,7 @@ ${canon}
 
 function header(lang, file, onHome) {
   const u = UI[lang];
-  const navHref = (h) => (onHome ? h : href(lang, 'index.html') + h);
+  const navHref = (h) => h.startsWith('#') ? (onHome ? h : href(lang, 'index.html') + h) : href(lang, h);
   return `
 <div class="strip"><div class="wrap"><span class="hide-sm">${u.stripLeft} · ${OFFICE.town[lang]}</span><span>${u.call}: <a href="tel:${OFFICE.phoneIntl}" dir="ltr">${OFFICE.phone}</a></span></div></div>
 <header class="site"><div class="wrap">
@@ -165,9 +165,7 @@ ${intakeData(lang)}
 
 function childPage(lang) {
   const c = CHILD[lang], u = UI[lang], file = 'child-savings.html';
-  return head(lang, { title: c.title, desc: c.lead, file, noindex: true }) + `
-<header class="site"><div class="wrap"><a class="logo" href="${href(lang, 'index.html')}"><span class="seal">${lang === 'ar' ? 'م ك' : 'מ כ'}</span><span><b>${OFFICE.name[lang]}</b><small>${OFFICE.town[lang]}</small></span></a>
-<a class="lang" href="${other(lang, file)}" lang="${u.other}">${u.otherLabel}</a></div></header>
+  return head(lang, { title: c.title, desc: c.lead, file }) + header(lang, file, false) + `
 <main id="main">
 <section class="hero"><div class="wrap"><h1>${c.h1}</h1><p class="lead">${c.lead}</p>
   <div class="actions"><a class="btn primary" href="${wa(c.waText)}" target="_blank" rel="noopener">${c.cta}</a><a class="btn outline" href="tel:${OFFICE.phoneIntl}" dir="ltr">${OFFICE.phone}</a></div></div></section>
@@ -178,6 +176,45 @@ function childPage(lang) {
 </main>` + footer(lang);
 }
 
+function clientAreaPage(lang) {
+  const c = CLIENT[lang], u = UI[lang], file = 'client-area.html';
+  return head(lang, { title: c.title + OFFICE.name[lang], desc: c.lead, file }) + header(lang, file, false) + `
+<main id="main">
+<section class="hero" style="padding-block:3.2rem 3.5rem"><div class="wrap">
+  <h1>${c.h1}</h1>
+  <p class="lead">${c.lead}</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="client-grid">
+    <div class="client-card accent">
+      <div class="client-icon">${icon('shield')}</div>
+      <h2>${c.statusH}</h2>
+      <p>${c.statusP}</p>
+      <a class="btn primary" href="${wa(c.statusWa)}" target="_blank" rel="noopener">${c.statusCta}</a>
+    </div>
+    <div class="client-card">
+      <div class="client-icon">${icon('file')}</div>
+      <h2>${c.docsH}</h2>
+      <p>${c.docsP}</p>
+      <ul class="ticks">${c.docsList.map((d) => `<li>${d}</li>`).join('')}</ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="sec-head"><h2>${c.timelineH}</h2></div>
+  <ol class="steps timeline-steps">${c.timeline.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
+</div></section>
+
+<section><div class="wrap" style="text-align:center;max-width:36em">
+  <h2>${c.newH}</h2>
+  <p style="color:var(--muted);margin:.6rem 0 1.2rem">${c.newP}</p>
+  <a class="btn primary" href="${href(lang, 'index.html')}#check">${c.newCta}</a>
+</div></section>
+</main>` + footer(lang);
+}
+
 function out(rel, html) {
   const p = join(ROOT, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, html);
 }
@@ -185,5 +222,6 @@ for (const lang of ['ar', 'he']) {
   out(base(lang) + 'index.html', home(lang));
   for (const a of AREAS) out(base(lang) + a.slug + '.html', areaPage(lang, a));
   out(base(lang) + 'child-savings.html', childPage(lang));
+  out(base(lang) + 'client-area.html', clientAreaPage(lang));
 }
-console.log('built', 2 * (AREAS.length + 2), 'pages');
+console.log('built', 2 * (AREAS.length + 3), 'pages');
