@@ -33,3 +33,4 @@
 - office-main.jpg, office-lounge.jpg, office-hall.jpg, office-second.jpg: הדמיות העיצוב של המשרד, מהקובץ שהמשרד מסר. מוצגות רק עם הכיתוב ״הדמיה״.
 - team-anas.jpg: תמונה שאנס כבהא מסר. נחתכה בלי הסימן של הסטודיו.
 - team-munir.jpg: תמונה שהמשרד מסר. נחתכה לגודל הכרטיס בלבד.
+- munir-wide.jpg: אותה תמונה כמו team-munir.jpg, בחיתוך רחב.

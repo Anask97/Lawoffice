@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { OFFICE, UI, AREAS, CHILD, CLIENT, PHOTOS, LANGS } from './site.mjs';
 import { GUIDES, GUIDE_UI } from './articles.mjs';
 import { homeTop, homeTools, childCalc, childMore, pages, footLinks } from './pages.mjs';
-import { GROUPS, CHILD_LABEL, TILES, LEADS, T, GALLERY, ONLINE, GREET, sayChips, caseDemo, motionBtn } from './shell.mjs';
+import { GROUPS, CHILD_LABEL, TILES, LEADS, T, GALLERY, ONLINE, GREET, sayChips, caseDemo, motionBtn, helper } from './shell.mjs';
 import { BENEFITS } from './practice.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -113,6 +113,7 @@ function footer(lang) {
   </div>
   <img class="lockup" src="${up(lang)}assets/img/logo-white.svg" alt="MK Kabha Law Firm" loading="lazy"><p class="legal">© ${new Date().getFullYear()} ${OFFICE.name[lang]}. ${u.legal}</p>
 </div></footer>
+${helper(lang, lang === 'he' ? 'index.html#services' : href(lang, 'index.html') + '#check', wa(u.intake.hello), 'tel:' + OFFICE.phoneIntl)}
 <div class="mobile-bar"><a class="call" href="tel:${OFFICE.phoneIntl}">${u.call}</a><a class="wa" href="${wa(u.intake.hello)}" target="_blank" rel="noopener">WhatsApp</a></div>
 <script>${JS}</script>
 </body></html>
@@ -135,8 +136,8 @@ function home(lang) {
     knowsLanguage: LANGS, ...(OFFICE.domain ? { url: OFFICE.domain } : {}) };
   return head(lang, { title: ({ he: 'עורך דין ונוטריון בברטעה ובוואדי ערה | ', ar: 'محامٍ وكاتب عدل في برطعة ووادي عارة | ' }[lang] || '') + OFFICE.name[lang], desc: u.lead, file: 'index.html' }) + header(lang, 'index.html') + `
 <main id="main">${he ? '<div id="app" class="app" hidden></div><div id="home">' : ''}
-${he ? homeTop({ photo }) : `<section class="start">${photo(lang, 'office-hall', '', true)}<div class="wrap"><div class="lead"><h1>${GREET[lang][0]}</h1><p>${GREET[lang][1]}</p>${sayChips(lang, (x) => areaHref(lang, 'index.html', x[2]))}
-    <div class="actions"><a class="btn light" href="#check">${u.ctaCheck}</a><a class="btn line" href="${wa(u.intake.hello)}" target="_blank" rel="noopener">${u.ctaWa}</a></div></div>${caseDemo(lang)}<p class="cap">${T.renderNote[lang]} ${motionBtn(lang)}</p></div></section>`}
+${he ? homeTop({ photo, founder: caseDemo('he', 'assets/img/munir-wide.jpg', OFFICE.team[0]) }) : `<section class="start">${photo(lang, 'office-hall', '', true)}<div class="wrap"><div class="lead"><h1>${GREET[lang][0]}</h1><p>${GREET[lang][1]}</p>${sayChips(lang, (x) => areaHref(lang, 'index.html', x[2]))}
+    <div class="actions"><a class="btn light" href="#check">${u.ctaCheck}</a><a class="btn line" href="${wa(u.intake.hello)}" target="_blank" rel="noopener">${u.ctaWa}</a></div></div>${caseDemo(lang, up(lang) + 'assets/img/munir-wide.jpg', OFFICE.team[0])}<p class="cap">${T.renderNote[lang]} ${motionBtn(lang)}</p></div></section>`}
 <section id="areas"><div class="wrap"><h2>${T.help[lang]}</h2>${mosaic(lang)}</div></section>
 ${he ? homeTools() : ''}
 <section id="about"${he ? '' : ' class="stone"'}><div class="wrap"><div class="row-head"><h2>${u.aboutH}</h2><a class="btn ghost" href="${href(lang, 'office.html')}">${T.more[lang]}</a></div>

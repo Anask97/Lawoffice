@@ -1,6 +1,6 @@
 // Hebrew-only pages: opening a company, partner lawyers, office successes, and the pieces of the Hebrew home page.
 import { WINS } from './wins.mjs';
-import { GREET, sayChips, caseDemo, motionBtn } from './shell.mjs';
+import { GREET, sayChips, motionBtn, ART } from './shell.mjs';
 
 const I = (d) => `<svg viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="${d}"/></svg>`;
 const ICON = {
@@ -14,8 +14,8 @@ const PACK = [['רשם החברות', 'תקנון, הצהרות, בקשה והג
 
 export const footLinks = `<div><h3>שירותים</h3><ul>${[['index.html#services', 'כל השירותים אונליין'], ['open-company.html', 'פתיחת חברה'], ['child-savings.html', 'חיסכון לכל ילד'], ['guides.html', 'מדריכים'], ['careers.html', 'קריירה ושותפויות'], ...(WINS.length ? [['successes.html', 'הצלחות המשרד']] : []), ['index.html#my', 'האזור האישי']].map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>`;
 
-export const homeTop = ({ photo }) => `<section class="start">${photo('he', 'office-hall', '', true)}<div class="wrap"><div class="lead"><h1>${GREET.he[0]}</h1><p>${GREET.he[1]}</p>
-  <form id="ask-form" class="ask"><label for="ask-text">מה צריך לטפל?</label><div><input id="ask-text" required maxlength="200" placeholder="למשל: פיטרו אותי" autocomplete="off"><button class="btn red">חיפוש</button></div><div id="ask-out" class="ask-out" aria-live="polite" hidden></div><details><summary>פרטיות</summary><p>כשאין התאמה מיידית, מה שכתבתם נשלח ל־AI של Claude. אין צורך בשמות או בפרטים רפואיים.</p></details></form>${sayChips('he', (x) => '#' + x[1])}</div>${caseDemo('he')}<p class="cap">הדמיה של המשרד המתחדש ${motionBtn('he')}</p></div></section>
+export const homeTop = ({ photo, founder }) => `<section class="start">${photo('he', 'office-hall', '', true)}<div class="wrap"><div class="lead"><h1>${GREET.he[0]}</h1><p>${GREET.he[1]}</p>
+  <form id="ask-form" class="ask"><label for="ask-text">מה צריך לטפל?</label><div><input id="ask-text" required maxlength="200" placeholder="למשל: פיטרו אותי" autocomplete="off"><button class="btn red">חיפוש</button></div><div id="ask-out" class="ask-out" aria-live="polite" hidden></div><details><summary>פרטיות</summary><p>כשאין התאמה מיידית, מה שכתבתם נשלח ל־AI של Claude. אין צורך בשמות או בפרטים רפואיים.</p></details></form>${sayChips('he', (x) => '#' + x[1])}</div>${founder}<p class="cap">הדמיה של המשרד המתחדש ${motionBtn('he')}</p></div></section>
 <div class="quick"><div class="wrap"><nav aria-label="פעולות מהירות">${QUICK.map(([h, i, t]) => `<a href="#${h}">${ICON[i]}<span>${t}</span></a>`).join('')}</nav></div></div>`;
 
 // Four quick checks share one place on the home page. The first panel is open before scripts run.
@@ -25,7 +25,7 @@ export const homeTools = () => { const panel = {
   board: `<div><h3>אל תגיעו לוועדה בלי הכנה</h3><p>מעלים מסמכים רפואיים, ואנחנו מסדרים אותם לתיק אחד. עורך דין אומר לכם אם להגיע לבד או איתו.</p><p><a href="#new-board">אין עדיין תאריך, או שכבר קיבלתם החלטה?</a></p></div><form id="board-form"><label for="board-date">מתי הוועדה?</label><input id="board-date" type="date" required><button class="btn red">להתחיל הכנה</button></form>`,
   company: `<div><h3>ממלאים פעם אחת, ואנחנו מגישים</h3><p>אותם פרטים כמו בטופס של רשם החברות. המשרד מתקשר, עובר איתכם ומגיש בשמכם.</p><div class="actions"><a class="btn red" href="#new-company">למילוי הטופס</a><a class="btn ghost" href="open-company.html">מה כלול</a></div></div><ul class="ticks">${PACK.map(([h, p]) => `<li><b>${h}:</b> ${p}</li>`).join('')}</ul>`,
   child: `<div><h3>כמה מחכה לילד בגיל 18?</h3><p>המדינה מפקידה לכל ילד בכל חודש. בדקו כמה הופקד ומתי אפשר למשוך.</p><p><a href="child-savings.html">כל מה שצריך לדעת על החיסכון</a></p></div>${childCalc('he')}` };
-  return `<section class="tools stone"><div class="wrap"><h2>בדיקה מהירה</h2><div class="tabbar" role="tablist" aria-label="בדיקה מהירה">${TOOLS.map(([k, t], i) => `<button type="button" role="tab" id="tab-${k}" aria-controls="tool-${k}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${t}</button>`).join('')}</div>${TOOLS.map(([k], i) => `<div class="tool" role="tabpanel" id="tool-${k}" aria-labelledby="tab-${k}"${i ? ' hidden' : ''}>${panel[k]}</div>`).join('')}</div></section>`; };
+  return `<section class="tools stone"><div class="wrap"><h2>בדיקה מהירה</h2><div class="tabbar" role="tablist" aria-label="בדיקה מהירה">${TOOLS.map(([k, t], i) => `<button type="button" role="tab" id="tab-${k}" aria-controls="tool-${k}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${t}</button>`).join('')}</div>${TOOLS.map(([k], i) => `<div class="tool" role="tabpanel" id="tool-${k}" aria-labelledby="tab-${k}"${i ? ' hidden' : ''}>${panel[k].replace(/((?:<\/div>)?)<\/div>/, (_, inner) => inner + ART[k] + '</div>')}</div>`).join('')}</div></section>`; };
 
 export const childCalc = (lang) => `<form class="ccalc" data-child="${lang}"><label for="cb">${lang === 'he' ? 'תאריך הלידה של הילד או הילדה' : 'تاريخ ولادة الولد أو البنت'}</label><input id="cb" type="date" required><label class="agree"><input type="checkbox" id="cd"><span>${lang === 'he' ? 'ההורים הכפילו את ההפקדה מקצבת הילדים' : 'الأهل ضاعفوا الإيداع من مخصصات الأولاد'}</span></label><button class="btn red">${lang === 'he' ? 'להציג את החיסכון' : 'اعرض التوفير'}</button><div class="cres" aria-live="polite"></div></form>`;
 

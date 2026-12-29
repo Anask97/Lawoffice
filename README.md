@@ -40,3 +40,4 @@ Money check (`RATE` and `money()` in `assets/portal.js`): estimates severance, n
 - `src/shell.mjs`: menu groups, home page tiles and the office gallery. The office pictures are design renderings and must keep their note until real photos replace them.
 - `src/practice.mjs`: torts, medical malpractice, insolvency and the National Insurance benefits list, checked in December 2026. `INSOL` in `assets/plans.js` and the same figure in `src/practice.mjs` are the 2026 insolvency threshold; check them every January.
 - Motion: CSS under "Motion" in `assets/style.css`, and the last block of `assets/app.js`. It is off when the visitor's device asks for less motion, and the home page has a stop button. What visitors say (`SAID`), the greeting and the example case are in `src/shell.mjs`.
+- The founder's card in the hero, the floating helper and the moving pictures of the quick checks are also in `src/shell.mjs` (`caseDemo`, `helper`, `ART`).

@@ -25,7 +25,7 @@ export const T = {
   more: L('עוד על המשרד', 'المزيد عن المكتب', 'More about the office', 'Mehr über die Kanzlei', 'Ofis hakkında daha fazla'),
   portal: L('האזור האישי', 'المنطقة الشخصية (بالعبرية)', 'Client portal (Hebrew)', 'Kundenportal (Hebräisch)', 'Müşteri portalı (İbranice)'),
   render: L('הדמיה', 'تصوّر', 'Rendering', 'Visualisierung', 'Görsel'),
-  renderNote: L('התמונות הן הדמיות של המשרד המתחדש.', 'الصور هي تصوّرات للمكتب المتجدد.', 'The pictures are design renderings of the renewed office.', 'Die Bilder sind Visualisierungen der neuen Kanzlei.', 'Görseller yenilenen ofisin tasarımlarıdır.'),
+  renderNote: L('תמונות המשרד הן הדמיות של העיצוב החדש.', 'صور المكتب هي تصوّرات للتصميم الجديد.', 'The office pictures are renderings of the new design.', 'Die Bilder der neuen Kanzlei sind Visualisierungen.', 'Ofis görselleri yeni tasarımın çizimleridir.'),
 };
 export const GALLERY = [
   ['office', L('עמדת הקבלה', 'الاستقبال', 'Reception', 'Empfang', 'Resepsiyon')], ['office-main', L('חדר המנהל', 'غرفة المدير', 'Main office', 'Hauptbüro', 'Ana oda')],
@@ -61,5 +61,23 @@ export const CASE = {
   tr: ['Süreç nasıl ilerler', 'Örnek', ['Ne olduğunu anlatırsınız', 'Belgelerin fotoğrafını çekersiniz', 'Bir avukat dosyayı inceler', 'Size bir yanıtla döneriz'], 'Hareketi durdur', 'Hareketi oynat'],
 };
 export const sayChips = (lang, link) => `<ul class="says">${says(lang).map((x) => `<li><a href="${link(x)}">${x[0]}</a></li>`).join('')}</ul>`;
-export const caseDemo = (lang) => { const [h, ex, steps] = CASE[lang]; return `<div class="glass"><p><b>${h}</b><small>${ex}</small></p><ol>${steps.map((t) => `<li><span>${t}</span></li>`).join('')}</ol></div>`; };
+// The founder greets visitors, with his own photo, above the example case.
+export const caseDemo = (lang, src, m) => { const [h, ex, steps] = CASE[lang]; return `<div class="glass"><figure><img src="${src}" alt="${m.name[lang]}"><figcaption><b>${m.name[lang]}</b><small>${m.role[lang]}</small></figcaption></figure><div><p><b>${h}</b><small>${ex}</small></p><ol>${steps.map((t) => `<li><span>${t}</span></li>`).join('')}</ol></div></div>`; };
 export const motionBtn = (lang) => `<button type="button" class="motion" hidden data-stop="${CASE[lang][3]}" data-play="${CASE[lang][4]}">${CASE[lang][3]}</button>`;
+
+// The floating helper on wide screens. Phones already have the call and WhatsApp bar. [question, form, WhatsApp, phone]
+const HELP = {
+  he: ['איך אפשר לעזור?', 'למלא טופס קצר', 'לכתוב בוואטסאפ', 'להתקשר'], ar: ['كيف نساعدك؟', 'أسئلة قصيرة', 'اكتب في واتساب', 'اتصل بنا'],
+  en: ['Can we help?', 'Answer a few questions', 'Write on WhatsApp', 'Call us'], de: ['Können wir helfen?', 'Kurze Fragen beantworten', 'Per WhatsApp schreiben', 'Anrufen'], tr: ['Yardımcı olalım mı?', 'Kısa soruları yanıtlayın', 'WhatsApp’tan yazın', 'Bizi arayın'],
+};
+export const helper = (lang, form, wa, tel) => { const [q, a, b, c] = HELP[lang]; return `<details class="help"><summary><svg viewBox="0 0 48 44" aria-hidden="true"><path class="bub" d="M8 4h32a5 5 0 0 1 5 5v19a5 5 0 0 1-5 5H23l-10 8v-8H8a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z"/><circle cx="14" cy="18.500" r="3"/><circle cx="24" cy="18.500" r="3"/><circle cx="34" cy="18.500" r="3"/></svg><span>${q}</span></summary><div><a href="${form}">${a}</a><a href="${wa}" target="_blank" rel="noopener">${b}</a><a href="${tel}">${c}</a></div></details>`; };
+
+// Small moving pictures for the quick checks.
+const art = (k, d) => `<svg class="art art-${k}" viewBox="0 0 200 130" aria-hidden="true">${d}</svg>`;
+const coin = (x, y, i) => `<g class="up" style="--n:${i}"><ellipse class="r" cx="${x}" cy="${y + 5}" rx="22" ry="8"/><ellipse class="w" cx="${x}" cy="${y}" rx="22" ry="8"/></g>`;
+export const ART = {
+  pay: art('pay', `<path class="s" d="M10 118h180"/>${[0, 1].map((i) => coin(48, 108 - i * 13, i)).join('')}${[0, 1, 2, 3].map((i) => coin(100, 108 - i * 13, i + 1)).join('')}${[0, 1, 2, 3, 4, 5].map((i) => coin(152, 108 - i * 13, i + 2)).join('')}`),
+  board: art('board', `<rect class="s" x="42" y="12" width="92" height="110" rx="9"/><rect class="r" x="68" y="4" width="40" height="17" rx="6"/>${[42, 66, 90].map((y, i) => `<g><rect class="w" x="54" y="${y - 8}" width="16" height="16" rx="4"/><path class="l tick" style="--n:${i * 3 + 1}" pathLength="1" d="M58 ${y}l3 4 6-8"/><path class="g" d="M80 ${y}h40"/></g>`).join('')}<g class="up" style="--n:10"><circle class="r" cx="146" cy="98" r="20"/><path class="wl" d="M146 88v20M136 98h20"/></g>`),
+  company: art('company', `<path class="s" d="M10 118h180"/><g class="grow" style="--n:0"><rect class="s" x="36" y="62" width="42" height="56"/></g><g class="grow" style="--n:2"><rect class="r" x="82" y="18" width="50" height="100"/></g><g class="grow" style="--n:4"><rect class="s" x="136" y="46" width="38" height="72"/></g>${[32, 50, 68, 86].flatMap((y, a) => [92, 111].map((x, b) => `<rect class="w win" style="--n:${8 + a * 2 + b}" x="${x}" y="${y}" width="11" height="10" rx="1.500"/>`)).join('')}`),
+  child: art('child', `<ellipse class="s" cx="100" cy="112" rx="62" ry="12"/><path class="l draw" pathLength="1" d="M100 110V42"/><g class="leaf" style="--n:6"><path class="r" d="M100 74C68 74 58 58 56 42c26 0 42 10 44 32z"/></g><g class="leaf" style="--n:9"><path class="r" d="M100 56c30 0 42-16 44-36-28 0-42 14-44 36z"/></g>`),
+};
