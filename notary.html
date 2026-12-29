@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שירותי נוטריון | מוניר כבהא, משרד עורכי דין ונוטריון</title>
+<meta name="claude:search" content="Website of a law and notary office in five languages: Hebrew, Arabic, English, German and Turkish. Practice-area pages, notary services, rental contracts, business disputes and import, and a short questionnaire that opens a prepared WhatsApp message. White pages, ribbon red and large photographs.">
+<meta name="description" content="אימות חתימה, אישור תרגום, העתק נאמן למקור, תצהירים וייפויי כוח, גם לשימוש בגרמניה, בטורקיה ובמדינות אחרות.">
+
+<meta property="og:title" content="שירותי נוטריון | מוניר כבהא, משרד עורכי דין ונוטריון">
+<meta property="og:description" content="אימות חתימה, אישור תרגום, העתק נאמן למקור, תצהירים וייפויי כוח, גם לשימוש בגרמניה, בטורקיה ובמדינות אחרות.">
+<meta name="theme-color" content="#A8142A">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Assistant:wght@400;600;700;800&display=swap">
+<style>/* The red ribbon and seal that bind a notarial document lead the design. */
+:root { --red: #A8142A; --deep: #7C0C1D; --ink: #211A1C; --soft: #5C5356; --stone: #E9EAE6; --line: #CFCFCA; --sky: #CFE0E8;
+  --font: Assistant, "Segoe UI", Arial, sans-serif }
+:lang(ar) { --font: Almarai, "Segoe UI", Tahoma, sans-serif }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 96px }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 18px/1.65 var(--font); overflow-x: clip }
+h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0 }
+h1, h2 { font-weight: 800; line-height: 1.12; text-wrap: balance }
+h1 { font-size: clamp(2rem, 4.2vw, 3.25rem) }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem) }
+h3 { font-size: 1.35rem; font-weight: 800; line-height: 1.3 }
+h4 { font-size: 1.16rem; font-weight: 700; line-height: 1.35 }
+:lang(ar) :is(h1, h2) { line-height: 1.35 }
+a { color: inherit }
+button { font: inherit; color: inherit; cursor: pointer }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px #fff }
+.wrap { max-width: 1200px; margin-inline: auto; padding-inline: 24px; width: 100% }
+.skip { position: absolute; inset-inline-start: -999px } .skip:focus { inset-inline-start: 8px; top: 8px; background: #fff; padding: .4rem .8rem; z-index: 99 }
+section { padding-block: 5.5rem }
+.stone { background: var(--stone) }
+.sec-head { max-width: 44rem; margin-bottom: 3rem } .sec-head p { color: var(--soft); margin-top: .8rem }
+.photo { display: block; width: 100%; object-fit: cover; background: var(--sky) }
+
+.strip { background: var(--ink); color: #fff; font-size: .95rem }
+.strip .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem }
+.langs { display: flex; flex-wrap: wrap; column-gap: 1.2rem }
+.strip a { text-decoration: none; padding-block: .5rem; opacity: .8 } .strip a:hover, .strip a[aria-current], .strip .tel { opacity: 1 }
+.strip a[aria-current] { box-shadow: inset 0 -3px var(--red) } .tel { font-weight: 700 }
+header.site { background: #fff; position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line) }
+header.site .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 80px }
+.logo { display: flex; align-items: center; gap: .8rem; text-decoration: none; margin-inline-end: auto }
+.logo .seal { width: 58px; height: 58px; color: var(--red); flex: none }
+.logo b { display: block; font-weight: 800; font-size: 1.12rem; line-height: 1.25 } .logo small { color: var(--soft); font-size: .9rem }
+nav.main { display: flex; gap: 1.4rem; font-weight: 600; font-size: 1.02rem }
+nav.main a { text-decoration: none; padding-block: .6rem } nav.main a:hover, nav.main a[aria-current] { box-shadow: inset 0 -3px var(--red) }
+.menu-btn { display: none; background: none; border: 2px solid var(--ink); padding: .45rem .9rem; font-weight: 700 }
+
+.hero { padding: 0; position: relative; display: grid; min-height: min(640px, 76vh); background: var(--sky) }
+.hero > * { grid-area: 1 / 1 } .hero .photo { height: 100%; position: absolute; inset: 0 }
+.hero .wrap { position: relative; display: flex; align-items: flex-end }
+/* The panel hangs from the header like the ribbon and ends in its notched tail. */
+.panel { background: var(--red); color: #fff; width: min(600px, 100%); align-self: flex-start; padding: 4rem 2.8rem 6.2rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 52px), 0 100%) }
+.panel p { margin-top: 1.1rem; font-size: 1.14rem }
+/* The signing hand sits on the left of the photo, so the panel stays on the right in every language. */
+[dir="ltr"] .hero .wrap { justify-content: flex-end }
+.hero.sub { min-height: 420px } .hero.sub .panel { padding-block: 3rem 5.4rem } .hero.sub h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem) }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem }
+.btn { display: inline-flex; justify-content: center; align-items: center; min-height: 50px; padding: .5rem 1.5rem; font-weight: 700; text-decoration: none; border: 2px solid transparent }
+.btn.light { background: #fff; color: var(--deep) } .btn.light:hover { background: var(--stone) }
+.btn.line { border-color: #fff; color: #fff } .btn.line:hover { background: #fff; color: var(--deep) }
+.btn.red { background: var(--red); color: #fff } .btn.red:hover { background: var(--deep) }
+
+.finder { padding-block: 3.2rem; background: var(--stone) } .finder h2 { font-size: 1.6rem }
+.find { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 1.4rem; background: var(--line); border: 2px solid var(--line) }
+.find a { background: #fff; padding: 1.1rem 1.2rem; min-height: 84px; display: flex; align-items: center; font-weight: 700; text-decoration: none; line-height: 1.35 }
+.find a:hover { background: var(--red); color: #fff }
+
+.group { display: grid; grid-template-columns: 5fr 7fr; gap: 3.5rem; align-items: stretch } .group + .group { margin-top: 4.5rem }
+.group .photo { height: 100%; min-height: 340px; max-height: 560px } .group.flip .photo { order: 2 }
+.group h3 { font-size: 1.75rem; color: var(--red); padding-bottom: .9rem; border-bottom: 3px solid var(--red) }
+.rows { list-style: none } .rows li { border-bottom: 1px solid var(--line) } .rows li > * { display: block; padding: 1.1rem 0; text-decoration: none }
+.rows p { color: var(--soft); font-size: 1rem; margin-top: .2rem } .rows a:hover h4 { color: var(--red); text-decoration: underline; text-underline-offset: 5px }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center } .split.top { align-items: start } .split .photo { aspect-ratio: 5/4 }
+.split p { margin-top: 1rem } .child { background: var(--sky) }
+.quote { font-size: 1.3rem; font-weight: 700; line-height: 1.5 }
+.ticks { list-style: none; display: grid; gap: .55rem; margin-top: 1.3rem } .ticks li { padding-inline-start: 1.7rem; position: relative }
+.ticks li::before { content: ""; position: absolute; inset-inline-start: 0; top: .62em; width: .7rem; height: .7rem; background: var(--red); border-radius: 50% }
+.steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem } .steps.five { grid-template-columns: repeat(5, 1fr) }
+.steps li { counter-increment: s; position: relative; padding-top: 4rem }
+.steps li::before { content: counter(s); position: absolute; top: 0; inset-inline-start: 0; z-index: 1; width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; display: grid; place-items: center }
+.steps li:not(:last-child)::after { content: ""; position: absolute; top: 18px; inset-inline: 0 -2rem; height: 8px; background: var(--red) }
+.steps p { color: var(--soft); margin-top: .4rem; font-size: 1.02rem }
+.team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem } #about .team { margin-top: 4rem }
+.team > div { border-top: 3px solid var(--red); padding-top: 1.1rem } .team p { color: var(--soft); margin-top: .4rem } .team .role { color: var(--red); font-weight: 700; margin: 0 }
+
+.intake { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start } .intake h2 + p { margin-top: 1rem }
+.box { background: #fff; border: 2px solid var(--ink); padding: 1.8rem }
+.prog { display: flex; gap: 5px; margin-bottom: 1.2rem } .prog i { flex: 1; height: 6px; background: var(--stone) } .prog i.on { background: var(--red) }
+.q { font-weight: 700; font-size: 1.15rem; margin-bottom: .9rem }
+.opts { display: grid; gap: .5rem } .opts button { text-align: start; background: var(--stone); border: 0; padding: .75rem 1rem; min-height: 48px } .opts button:hover { background: var(--red); color: #fff }
+.field { width: 100%; padding: .7rem .85rem; border: 1px solid var(--soft); background: #fff; font: inherit; color: var(--ink); margin-bottom: .6rem }
+.box .btn { width: 100%; margin-top: .4rem } .box .btn.primary { background: var(--red); color: #fff }
+.back { background: none; border: 0; text-decoration: underline; padding: .8rem 0 0 } .fine { color: var(--soft); font-size: .95rem; margin-top: .9rem }
+
+.faq { max-width: 54rem; border-top: 1px solid var(--line) } .faq details { border-bottom: 1px solid var(--line) }
+.stone .faq, .stone .faq details { border-color: #B9B9B3 }
+.faq summary { font-weight: 700; cursor: pointer; padding: 1.1rem 0; list-style: none; display: flex; justify-content: space-between; gap: 1rem }
+.faq summary::-webkit-details-marker { display: none } .faq summary::after { content: "+"; color: var(--red); font-size: 1.6rem; line-height: 1 } .faq details[open] summary::after { content: "–" }
+.faq p { color: var(--soft); padding-bottom: 1.2rem }
+
+.page-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 4rem; align-items: start }
+.prose h2 { font-size: 1.7rem; margin: 2.6rem 0 .8rem } .prose .intro { font-size: 1.25rem; line-height: 1.6 } .prose .ticks { margin-top: 0 }
+.warn { background: var(--sky); padding: 1.2rem 1.4rem; margin-top: 2.4rem; font-weight: 600 }
+aside { position: sticky; top: 110px } aside .box > p { color: var(--soft); margin: .4rem 0 1.2rem }
+.related { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem } .related a { font-weight: 600; text-decoration-color: var(--red); text-underline-offset: 5px; padding-block: .4rem }
+
+footer.site { background: var(--deep); color: #fff; padding-block: 4.5rem 2.5rem }
+.cols { display: grid; grid-template-columns: 1.3fr 1.5fr .9fr; gap: 3.5rem } footer h2 { font-size: 1.9rem } footer h2 + p { margin-top: .7rem }
+footer h3 { font-size: 1.1rem; margin-bottom: .8rem } footer ul { list-style: none; display: grid; gap: .5rem 1.5rem; font-size: 1rem } footer .two { grid-template-columns: 1fr 1fr }
+footer a:not(.btn) { text-decoration: none } footer a:not(.btn):hover { text-decoration: underline }
+.legal { border-top: 1px solid rgba(255, 255, 255, .3); margin-top: 3rem; padding-top: 1.2rem; font-size: .92rem }
+.mobile-bar { display: none }
+
+@media (max-width: 1020px) {
+  .menu-btn { display: block }
+  nav.main { display: none } nav.main.open { display: grid; gap: 0; position: absolute; top: 100%; inset-inline: 0; background: #fff; padding: .6rem 24px 1.2rem; border-bottom: 3px solid var(--red) }
+  .find { grid-template-columns: 1fr 1fr } .steps, .steps.five { grid-template-columns: 1fr 1fr } .steps li::after { display: none }
+  .cols, .page-grid, .group { grid-template-columns: 1fr } .group { gap: 1.8rem } .group .photo { min-height: 0; height: 300px } .group.flip .photo { order: 0 }
+  aside { position: static }
+}
+@media (max-width: 720px) {
+  body { font-size: 17px; padding-bottom: 54px } section { padding-block: 3.6rem }
+  .hero { display: block; min-height: 0 } .hero .photo { position: static; height: 210px } .hero.sub .photo { height: 160px }
+  .hero .wrap { padding: 0 } .panel, .hero.sub .panel { width: 100%; padding: 2rem 24px 4.6rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 34px), 0 100%) } .hero { background: var(--stone) }
+  .hero.sub { background: #fff }
+  .split, .intake, .team, .steps, .steps.five { grid-template-columns: 1fr } .split, .intake { gap: 2rem } .steps li { padding: 0; padding-inline-start: 62px }
+  .logo .seal { width: 46px; height: 46px } .logo b { font-size: 1rem } header.site .wrap { min-height: 68px } .langs { column-gap: .9rem } .strip { font-size: .88rem }
+  .mobile-bar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; bottom: 0; inset-inline: 0; z-index: 30 }
+  .mobile-bar a { padding: .85rem; text-align: center; font-weight: 700; text-decoration: none; background: var(--ink); color: #fff } .mobile-bar .wa { background: #25D366; color: #06210F }
+}
+@media (max-width: 440px) { .find, footer .two { grid-template-columns: 1fr } .strip .tel { display: none } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דלג לתוכן</a>
+<div class="strip"><div class="wrap"><nav class="langs" aria-label="שפה"><a href="notary.html" lang="he" hreflang="he" aria-current="true">עברית</a><a href="ar/notary.html" lang="ar" hreflang="ar">العربية</a><a href="en/notary.html" lang="en" hreflang="en">English</a><a href="de/notary.html" lang="de" hreflang="de">Deutsch</a><a href="tr/notary.html" lang="tr" hreflang="tr">Türkçe</a></nav><a class="tel" href="tel:+972505669505"><bdi dir="ltr">050-566-9505</bdi></a></div></div>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html"><svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M63.5 32.0L60.3 35.7L62.4 40.2L58.3 42.9L59.3 47.8L54.6 49.3L54.3 54.3L49.3 54.6L47.8 59.3L42.9 58.3L40.2 62.4L35.7 60.3L32.0 63.5L28.3 60.3L23.8 62.4L21.1 58.3L16.3 59.3L14.7 54.6L9.7 54.3L9.4 49.3L4.7 47.8L5.7 42.9L1.6 40.2L3.7 35.7L0.5 32.0L3.7 28.3L1.6 23.8L5.7 21.1L4.7 16.2L9.4 14.7L9.7 9.7L14.7 9.4L16.2 4.7L21.1 5.7L23.8 1.6L28.3 3.7L32.0 0.5L35.7 3.7L40.2 1.6L42.9 5.7L47.8 4.7L49.3 9.4L54.3 9.7L54.6 14.7L59.3 16.2L58.3 21.1L62.4 23.8L60.3 28.3Z"/><circle cx="32" cy="32" r="22" fill="none" stroke="#fff" stroke-width="1.2"/><text x="32" y="39" text-anchor="middle" fill="#fff" font-size="19" font-weight="800">מכ</text></svg><span><b>מוניר כבהא, משרד עורכי דין ונוטריון</b><small>ברטעה, ואדי עארה</small></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">תפריט</button>
+  <nav class="main" id="nav" aria-label="תפריט"><a href="index.html#areas">תחומי עיסוק</a><a href="notary.html" aria-current="page">נוטריון</a><a href="business.html">עסקים</a><a href="child-savings.html">חיסכון לכל ילד</a><a href="client-area.html">ללקוחות המשרד</a><a href="index.html#about">אודות</a></nav>
+</div></header>
+<main id="main">
+<section class="hero sub"><img class="photo " src="assets/img/hero.jpg" alt="חתימה על מסמך"><div class="wrap"><div class="panel"><h1>נוטריון: אישורים ותרגומים לארץ ולחו״ל</h1><p>אימות חתימה, אישור תרגום, העתק נאמן למקור, תצהירים וייפויי כוח, גם לשימוש בגרמניה, בטורקיה ובמדינות אחרות.</p><div class="actions"><a class="btn light" href="#intake">ספרו לנו מה קרה</a><a class="btn line" href="https://wa.me/972505669505?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%D7%99.%20%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%20%D7%A0%D7%95%D7%98%D7%A8%D7%99%D7%95%D7%9F" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a></div></div></div></section>
+<section><div class="wrap page-grid">
+  <article class="prose"><p class="intro">אוניברסיטה, קונסוליה, בנק או רשות זרה ביקשו מסמך "נוטריוני"? שלחו לנו צילום של המסמך ושל הדרישה. נגיד לכם איזה אישור צריך, ומה להביא לפגישה.</p><h2>מה עושים אצל הנוטריון</h2><ul class="ticks"><li>אימות חתימה על מסמך או על ייפוי כוח</li><li>אישור נכונות של תרגום</li><li>אישור שהעתק מתאים למקור</li><li>תצהיר או הצהרה בפני נוטריון</li><li>אישור שאדם בחיים, למשל לקרן פנסיה בחו״ל</li><li>אימות הסכם ממון לפני הנישואין</li></ul><h2>לומדים בחו״ל? מכינים את כל התיק יחד</h2><p>תעודת בגרות, גיליון ציונים, תעודת לידה וייפוי כוח להורים. עדיף לבדוק את כל הרשימה פעם אחת לפני ההרשמה, כי כל מוסד מבקש משהו אחר.</p><h2>ומה זה אפוסטיל?</h2><p>אפוסטיל מאשר מסמך לשימוש במדינה אחרת שחברה באמנה, כמו גרמניה וטורקיה. למסמך נוטריוני הוא ניתן דרך בית המשפט, ולתעודה ציבורית דרך משרד החוץ. למדינה שאינה באמנה נדרש בדרך כלל אישור קונסולרי.</p><h2>מה להביא</h2><ul class="ticks"><li>תעודת זהות או דרכון בתוקף</li><li>את המסמך המקורי, לא רק צילום</li><li>את הדרישה של הגוף שביקש את המסמך</li><li>מסמך שצריך אימות חתימה: לא לחתום מראש</li></ul>
+    <p class="warn">אל תחתמו לפני הפגישה. באימות חתימה, החותם מזדהה וחותם בפני הנוטריון.</p>
+    <h2>שאלות נפוצות</h2><div class="faq"><details><summary>אתם מאשרים תרגום בכל שפה?</summary><p>נוטריון מאשר תרגום רק כשהוא שולט בשתי השפות. בשפות אחרות אפשר להיעזר במתרגם שמצהיר על התרגום בפני הנוטריון. כדאי לוודא מראש שהגוף המבקש מקבל זאת.</p></details><details><summary>אפשר לעשות הכול מרחוק?</summary><p>את הבדיקה וההכנה עושים בוואטסאפ. לחתימה ולזיהוי מגיעים פיזית, ואת המקור מביאים איתכם.</p></details></div>
+    <h2>תחומים שעשויים לעניין אתכם</h2><div class="related"><a href="work-accidents.html">תאונות עבודה ובנייה</a><a href="road-accidents.html">תאונות דרכים</a><a href="national-insurance.html">ביטוח לאומי</a><a href="labor-law.html">דיני עבודה וזכויות עובדים</a><a href="insurance-claims.html">ביטוחים פרטיים ואובדן כושר עבודה</a><a href="rental-contracts.html">חוזי שכירות</a><a href="inheritance-land.html">ירושות, צוואות ומקרקעין</a><a href="business.html">ליווי עסקים וקבלנים</a><a href="company-disputes.html">סכסוכי חברות ושותפים</a><a href="import-trade.html">יבוא וסחר בינלאומי</a></div>
+  </article>
+  <aside><div class="box"><h3>בדקו את התיק שלכם</h3><p>כמה שאלות קצרות, ואז הודעת וואטסאפ מוכנה למשרד.</p><div id="intake" data-area="notary" aria-live="polite"></div></div></aside>
+</div></section>
+</main>
+<script type="application/json" id="intake-data">{"wa":"972505669505","t":{"pickArea":"במה מדובר?","last":"ולסיום, איך לפנות אליכם?","name":"שם (לא חובה)","town":"יישוב (לא חובה)","send":"שליחה לוואטסאפ של המשרד","back":"חזרה","hello":"שלום, אני רוצה לבדוק את הזכויות שלי.","areaLbl":"נושא","nameLbl":"שם","townLbl":"יישוב","fine":"נפתחת הודעת וואטסאפ מוכנה. שום דבר לא נשלח לפני שתלחצו \"שליחה\" בוואטסאפ."},"areas":{"work-accidents":{"label":"תאונות עבודה ובנייה","questions":[{"q":"איפה קרתה הפגיעה?","short":"מקום","o":["אתר בנייה","מפעל או מחסן","בדרך לעבודה או ממנה","מקום אחר"]},{"q":"מתי זה קרה?","short":"מועד","o":["בחודש האחרון","לפני 1–12 חודשים","לפני יותר משנה"]}]},"road-accidents":{"label":"תאונות דרכים","questions":[{"q":"איך הייתם מעורבים בתאונה?","short":"תפקיד","o":["נהג","נוסע","הולך רגל","אופניים או אופנוע"]},{"q":"מה חומרת הפגיעה?","short":"פגיעה","o":["טיפול במיון וחזרה הביתה","שבר או טיפול מתמשך","אשפוז או ניתוח","עוד לא ידוע"]}]},"national-insurance":{"label":"ביטוח לאומי","questions":[{"q":"איזה סוג תביעה?","short":"תביעה","o":["נכות כללית","נפגעי עבודה","סיעוד","אחר / לא יודע"]},{"q":"איפה זה עומד עכשיו?","short":"שלב","o":["עוד לא הגשתי","הגשתי ומחכה","קיבלתי דחייה או אחוזים נמוכים","נקבעה ועדה"]}]},"labor-law":{"label":"דיני עבודה וזכויות עובדים","questions":[{"q":"במה מדובר?","short":"נושא","o":["פיטורים ופיצויים","שכר או שעות נוספות שלא שולמו","פנסיה","אני מעסיק וצריך ליווי"]},{"q":"אתם עדיין עובדים שם?","short":"מצב","o":["כן","עזבתי בשנה האחרונה","עזבתי לפני יותר משנה"]}]},"insurance-claims":{"label":"ביטוחים פרטיים ואובדן כושר עבודה","questions":[{"q":"איזה ביטוח?","short":"ביטוח","o":["אובדן כושר עבודה / קרן פנסיה","מחלות קשות","ביטוח חיים","לא יודע אם יש לי ביטוח"]},{"q":"מה המצב?","short":"מצב","o":["עוד לא תבעתי","תבעתי ומחכה","קיבלתי דחייה"]}]},"notary":{"label":"שירותי נוטריון","questions":[{"q":"איזה אישור צריך?","short":"אישור","o":["תרגום","אימות חתימה או ייפוי כוח","העתק נאמן למקור","לא יודע, ביקשו \"נוטריוני\""]},{"q":"לאן המסמך מיועד?","short":"יעד","o":["ישראל","גרמניה","טורקיה","מדינה אחרת"]}]},"rental-contracts":{"label":"חוזי שכירות","questions":[{"q":"מי אתם?","short":"צד","o":["בעל הנכס","שוכר","עסק"]},{"q":"מה צריך?","short":"צורך","o":["חוזה חדש","בדיקת חוזה","אימות חתימות","חוב או פינוי"]}]},"inheritance-land":{"label":"ירושות, צוואות ומקרקעין","questions":[{"q":"במה מדובר?","short":"נושא","o":["צו ירושה","עריכת צוואה","רישום קרקע או חלוקה","קנייה או מכירה של נכס"]},{"q":"יש מחלוקת במשפחה?","short":"מחלוקת","o":["לא, כולם מסכימים","יש מחלוקת","עוד לא ברור"]}]},"business":{"label":"ליווי עסקים וקבלנים","questions":[{"q":"מה אתם צריכים?","short":"צורך","o":["הקמת חברה","חוזה או הסכם","גביית חוב","ליווי חודשי קבוע"]},{"q":"מה גודל העסק?","short":"גודל","o":["עצמאי / 1–5 עובדים","6–20 עובדים","יותר מ־20 עובדים"]}]},"company-disputes":{"label":"סכסוכי חברות ושותפים","questions":[{"q":"על מה המחלוקת?","short":"מחלוקת","o":["כסף ורווחים","ניהול וקבלת החלטות","יציאה של שותף","רוצים הסכם מראש"]},{"q":"יש הסכם כתוב?","short":"הסכם","o":["כן","לא","לא בטוח"]}]},"import-trade":{"label":"יבוא וסחר בינלאומי","questions":[{"q":"מה אתם צריכים?","short":"צורך","o":["חוזה חדש או בדיקה","סחורה פגומה או חסרה","חוב או מקדמה","הסכם הפצה"]},{"q":"מאיפה הספק?","short":"מדינה","o":["טורקיה","אירופה","סין או המזרח","מדינה אחרת"]}]}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"אתם מאשרים תרגום בכל שפה?","acceptedAnswer":{"@type":"Answer","text":"נוטריון מאשר תרגום רק כשהוא שולט בשתי השפות. בשפות אחרות אפשר להיעזר במתרגם שמצהיר על התרגום בפני הנוטריון. כדאי לוודא מראש שהגוף המבקש מקבל זאת."}},{"@type":"Question","name":"אפשר לעשות הכול מרחוק?","acceptedAnswer":{"@type":"Answer","text":"את הבדיקה וההכנה עושים בוואטסאפ. לחתימה ולזיהוי מגיעים פיזית, ואת המקור מביאים איתכם."}}]}</script>
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h2>אל תחכו שהמועדים יעברו</h2><p>הודעה אחת בוואטסאפ מספיקה כדי להתחיל.</p>
+      <div class="actions"><a class="btn light" href="https://wa.me/972505669505?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%D7%99." target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a><a class="btn line" href="tel:+972505669505"><bdi dir="ltr">050-566-9505</bdi></a></div></div>
+    <div><h3>תחומי עיסוק</h3><ul class="two"><li><a href="work-accidents.html">תאונות עבודה ובנייה</a></li><li><a href="road-accidents.html">תאונות דרכים</a></li><li><a href="national-insurance.html">ביטוח לאומי</a></li><li><a href="labor-law.html">דיני עבודה וזכויות עובדים</a></li><li><a href="insurance-claims.html">ביטוחים פרטיים ואובדן כושר עבודה</a></li><li><a href="notary.html">שירותי נוטריון</a></li><li><a href="rental-contracts.html">חוזי שכירות</a></li><li><a href="inheritance-land.html">ירושות, צוואות ומקרקעין</a></li><li><a href="business.html">ליווי עסקים וקבלנים</a></li><li><a href="company-disputes.html">סכסוכי חברות ושותפים</a></li><li><a href="import-trade.html">יבוא וסחר בינלאומי</a></li></ul></div>
+    <div><h3>יצירת קשר</h3><ul><li>ברטעה</li><li>שעות פעילות: א׳–ה׳ 08:30–17:00</li></ul></div>
+  </div>
+  <p class="legal">© 2026 מוניר כבהא, משרד עורכי דין ונוטריון. המידע באתר הוא כללי ואינו מהווה ייעוץ משפטי. כל מקרה נבחן לפי נסיבותיו.</p>
+</div></footer>
+<div class="mobile-bar"><a class="call" href="tel:+972505669505">התקשרו</a><a class="wa" href="https://wa.me/972505669505?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%D7%99." target="_blank" rel="noopener">WhatsApp</a></div>
+<script>// Menu toggle + intake questionnaire that hands off to WhatsApp (nothing is stored on the site).
+(function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.querySelector('nav.main');
+  if (btn && nav) btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', open);
+  });
+
+  var root = document.getElementById('intake');
+  var cfgEl = document.getElementById('intake-data');
+  if (!root || !cfgEl) return;
+  var C = JSON.parse(cfgEl.textContent);
+  var state = { area: root.dataset.area || null, answers: [] };
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function steps() { var a = C.areas[state.area]; return a ? a.questions : []; }
+  function total() { return (root.dataset.area ? 0 : 1) + (state.area ? steps().length : 2) + 1; }
+  function done() { return (root.dataset.area ? 0 : (state.area ? 1 : 0)) + state.answers.length; }
+
+  function render() {
+    root.innerHTML = '';
+    var prog = el('div', { class: 'prog', 'aria-hidden': 'true' });
+    for (var i = 0; i < total(); i++) prog.appendChild(el('i', i < done() + 1 ? { class: 'on' } : {}));
+    root.appendChild(prog);
+
+    if (!state.area) {
+      root.appendChild(el('p', { class: 'q' }, C.t.pickArea));
+      var o = el('div', { class: 'opts' });
+      Object.keys(C.areas).forEach(function (k) {
+        var b = el('button', { type: 'button' }, C.areas[k].label);
+        b.onclick = function () { state.area = k; state.answers = []; render(); };
+        o.appendChild(b);
+      });
+      root.appendChild(o);
+      return;
+    }
+    var qs = steps();
+    if (state.answers.length < qs.length) {
+      var q = qs[state.answers.length];
+      root.appendChild(el('p', { class: 'q' }, q.q));
+      var opts = el('div', { class: 'opts' });
+      q.o.forEach(function (label) {
+        var b = el('button', { type: 'button' }, label);
+        b.onclick = function () { state.answers.push(label); render(); };
+        opts.appendChild(b);
+      });
+      root.appendChild(opts);
+      backBtn();
+      return;
+    }
+    // final step: name + town, then WhatsApp
+    root.appendChild(el('p', { class: 'q' }, C.t.last));
+    var name = el('input', { class: 'field', placeholder: C.t.name, autocomplete: 'name' });
+    var town = el('input', { class: 'field', placeholder: C.t.town, autocomplete: 'address-level2' });
+    var go = el('a', { class: 'btn primary', href: '#', target: '_blank', rel: 'noopener' }, C.t.send);
+    function link() {
+      var a = C.areas[state.area], lines = [C.t.hello, C.t.areaLbl + ': ' + a.label];
+      a.questions.forEach(function (q, i) { lines.push('• ' + q.short + ': ' + state.answers[i]); });
+      if (name.value.trim()) lines.push(C.t.nameLbl + ': ' + name.value.trim());
+      if (town.value.trim()) lines.push(C.t.townLbl + ': ' + town.value.trim());
+      go.href = 'https://wa.me/' + C.wa + '?text=' + encodeURIComponent(lines.join('\n'));
+    }
+    name.oninput = town.oninput = link; link();
+    root.appendChild(name); root.appendChild(town); root.appendChild(go);
+    root.appendChild(el('p', { class: 'fine' }, C.t.fine));
+    backBtn();
+  }
+  function backBtn() {
+    var b = el('button', { type: 'button', class: 'back' }, C.t.back);
+    b.onclick = function () {
+      if (state.answers.length) state.answers.pop();
+      else if (!root.dataset.area) state.area = null;
+      render();
+    };
+    if (state.answers.length || !root.dataset.area) root.appendChild(b);
+  }
+  render();
+})();
+</script>
+</body></html>

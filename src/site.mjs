@@ -1,0 +1,30 @@
+// Joins the content files into what build.mjs renders.
+import { OFFICE as O, UI as U, AREAS as A, CHILD, CLIENT } from './content.mjs';
+import { OFFICE_INTL, UI_INTL, SHORT, TRADE } from './intl.mjs';
+import { DOCS } from './documents.mjs';
+
+export { CHILD, CLIENT };
+export const LANGS = ['he', 'ar', 'en', 'de', 'tr'];
+const mix = (a, b) => ({ ...a, ...b });
+export const OFFICE = { ...O, name: OFFICE_INTL.name, town: mix(O.town, OFFICE_INTL.town), address: mix(O.address, OFFICE_INTL.address), hours: mix(O.hours, OFFICE_INTL.hours),
+  team: O.team.map((m, i) => ({ name: mix(m.name, OFFICE_INTL.team[i].name), role: mix(m.role, OFFICE_INTL.team[i].role), bio: mix(m.bio, OFFICE_INTL.team[i].bio) })) };
+export const UI = Object.fromEntries(LANGS.map((l) => [l, mix(U[l], UI_INTL[l])]));
+
+const AREA_PHOTO = { 'work-accidents': 'work', 'road-accidents': 'road', 'national-insurance': 'papers', 'labor-law': 'work', 'insurance-claims': 'papers', 'inheritance-land': 'land', business: 'business' };
+const old = A.map((a) => ({ ...a, photo: AREA_PHOTO[a.slug], ...Object.fromEntries(Object.entries(SHORT[a.slug]).map(([l, [label, short]]) => [l, { label, short }])) }));
+export const AREAS = [...old.slice(0, 5), ...DOCS, old[5], old[6], ...TRADE];
+
+const alt = (he, ar, en, de, tr) => ({ he, ar, en, de, tr });
+export const PHOTOS = {
+  hero: { file: 'hero.jpg', alt: alt('חתימה על מסמך', 'توقيع على مستند', 'Signing a document', 'Unterzeichnung eines Dokuments', 'Belge imzalama') },
+  work: { file: 'work.jpg', alt: alt('עובדים באתר בנייה', 'عمّال في ورشة بناء', 'Workers on a construction site', 'Arbeiter auf einer Baustelle', 'İnşaat alanında işçiler') },
+  road: { file: 'road.jpg', alt: alt('כביש', 'شارع', 'A road', 'Eine Straße', 'Bir yol') },
+  notary: { file: 'hero.jpg', alt: alt('חתימה על מסמך', 'توقيع على مستند', 'Signing a document', 'Unterzeichnung eines Dokuments', 'Belge imzalama') },
+  keys: { file: 'keys.jpg', alt: alt('מפתחות לדירה', 'مفاتيح بيت', 'House keys', 'Hausschlüssel', 'Ev anahtarları') },
+  business: { file: 'business.jpg', alt: alt('לחיצת יד', 'مصافحة', 'A handshake', 'Ein Handschlag', 'El sıkışma') },
+  port: { file: 'port.jpg', alt: alt('מכולות בנמל', 'حاويات في ميناء', 'Containers in a port', 'Container im Hafen', 'Limanda konteynerler') },
+  papers: { file: 'medical.jpg', alt: alt('סטטוסקופ', 'سماعة طبيب', 'A stethoscope', 'Ein Stethoskop', 'Stetoskop') },
+  land: { file: 'land.jpg', alt: alt('שדה בשקיעה', 'حقل عند الغروب', 'A field at sunset', 'Ein Feld bei Sonnenuntergang', 'Gün batımında tarla') },
+  child: { file: 'child.jpg', alt: alt('צעירים', 'شباب', 'Young people', 'Junge Menschen', 'Gençler') },
+  about: { file: 'about.jpg', alt: alt('ארון ספרים', 'خزانة كتب', 'Bookshelves', 'Bücherregale', 'Kitaplık') },
+};
