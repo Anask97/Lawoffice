@@ -26,5 +26,12 @@ export const PHOTOS = {
   papers: { file: 'medical.jpg', alt: alt('סטטוסקופ', 'سماعة طبيب', 'A stethoscope', 'Ein Stethoskop', 'Stetoskop') },
   land: { file: 'land.jpg', alt: alt('שדה בשקיעה', 'حقل عند الغروب', 'A field at sunset', 'Ein Feld bei Sonnenuntergang', 'Gün batımında tarla') },
   child: { file: 'child.jpg', alt: alt('צעירים', 'شباب', 'Young people', 'Junge Menschen', 'Gençler') },
+  tower: { file: 'tower.jpg', alt: alt('בנייני משרדים', 'أبراج مكاتب', 'Office towers', 'Bürotürme', 'Ofis kuleleri') },
+  room: { file: 'room.jpg', alt: alt('ישיבת עבודה', 'اجتماع عمل', 'A meeting', 'Eine Besprechung', 'Bir toplantı') },
+  talk: { file: 'talk.jpg', alt: alt('שיחה סביב שולחן', 'حديث حول طاولة', 'A talk around a table', 'Ein Gespräch am Tisch', 'Masada görüşme') },
+  bills: { file: 'bills.jpg', alt: alt('מסמכים ומחשבון', 'مستندات وآلة حاسبة', 'Papers and a calculator', 'Papiere und Taschenrechner', 'Belgeler ve hesap makinesi') },
+  lawyer: { file: 'lawyer.jpg', alt: alt('אדם בחליפה', 'شخص ببدلة', 'A person in a suit', 'Eine Person im Anzug', 'Takım elbiseli biri') },
+  grow: { file: 'grow.jpg', alt: alt('נבט על מטבעות', 'نبتة على نقود', 'A seedling on coins', 'Ein Keimling auf Münzen', 'Paraların üzerinde fidan') },
+  family: { file: 'family.jpg', alt: alt('משפחה בחוף בשקיעה', 'عائلة على الشاطئ عند الغروب', 'A family on a beach at sunset', 'Familie am Strand bei Sonnenuntergang', 'Gün batımında sahilde aile') },
   about: { file: 'about.jpg', alt: alt('ארון ספרים', 'خزانة كتب', 'Bookshelves', 'Bücherregale', 'Kitaplık') },
 };

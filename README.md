@@ -26,3 +26,12 @@ Translations: the notary certifies Hebrew, Arabic, English and German. Turkish g
 `src/articles.mjs` holds the Hebrew and Arabic guides, each with its source link and the date it was checked. When `OFFICE.domain` is set, the build also writes canonical and hreflang links, `sitemap.xml` and `robots.txt`.
 
 Money check (`RATE` and `money()` in `assets/portal.js`): estimates severance, notice, leave, convalescence, overtime, pension deposits and minimum wage. The figures are for 2026. Review `RATE` every January, and have the office confirm the figures marked there as coming from press sources. The site must not advise on withdrawing or keeping pension savings: that needs a pension adviser licence.
+
+## Forms, documents, partners and successes
+
+- `assets/plans.js`: the steps and guidance of every form, required documents, the visible opening of each document, office tasks after filing, and default prices before VAT (`DEFAULTS`). `assets/views.js`: files, forms, client area, office desk and partner area. The build places both inside `assets/portal.js`.
+- The company form follows the screens of the Registrar's online form. Its registration fee in `DEFAULTS.company` and on `open-company.html` is for 2026; check it, and `VAT`, every January.
+- Prices are shown only inside a case. The Bar's advertising rules do not allow a reference to fees in public text offering a service.
+- Uploaded files are kept in the preview's asset store, or in the visitor's browser elsewhere. Sample files only: the pilot has no login that separates clients from each other.
+- `src/pages.mjs`: Hebrew pages for opening a company, partner lawyers and successes. `src/wins.mjs`: the successes. While the list is empty the page is not linked publicly and is marked noindex. Add only real cases with the client's written consent.
+- Partner lawyers: the office checks the licence by hand. Fees are shared only between lawyers and only by express agreement (Bar Association Law s. 58, ethics rule 30); the rules set no percentage.

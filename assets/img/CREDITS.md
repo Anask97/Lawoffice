@@ -12,3 +12,15 @@
 - land.jpg: https://images.unsplash.com/photo-1500382017468-9049fed747ef
 - child.jpg: https://images.unsplash.com/photo-1529156069898-49953e39b3ac
 - about.jpg: https://images.unsplash.com/photo-1521587760476-6c12a4b040da
+- calc.jpg: https://images.unsplash.com/photo-1554224154-26032ffc0d07
+- talk.jpg: https://images.unsplash.com/photo-1517048676732-d65bc937f952
+- write.jpg: https://images.unsplash.com/photo-1434030216411-0b793f4b4173
+- laptop.jpg: https://images.unsplash.com/photo-1516321318423-f06f85e504b3
+- tower.jpg: https://images.unsplash.com/photo-1486406146926-c627a92ad1ab
+- room.jpg: https://images.unsplash.com/photo-1542744173-8e7e53415bb0
+- house.jpg: https://images.unsplash.com/photo-1560520653-9e0e4c89eb11
+- grow.jpg: https://images.unsplash.com/photo-1579621970563-ebec7560ff3e
+- pen.jpg: https://images.unsplash.com/photo-1456324504439-367cee3b3c32
+- bills.jpg: https://images.unsplash.com/photo-1554224155-6726b3ff858f
+- lawyer.jpg: https://images.unsplash.com/photo-1507679799987-c73779587ccf
+- family.jpg: https://images.unsplash.com/photo-1511895426328-dc8714191300

@@ -1,3 +1,24 @@
+// Child savings estimate and lawyers' fee split. Everything is computed in the browser.
+// Deposits and grants: btl.gov.il, HisahoLayeled/Pages/sum.aspx (58 a month from 1 January 2026). Counted from January 2017.
+document.querySelectorAll('[data-child]').forEach(function (f) {
+  var he = f.dataset.child === 'he', res = f.querySelector('.cres'), nis = function (n) { return n.toLocaleString('he-IL') + (he ? ' ש״ח' : ' شيكل'); };
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = new Date(f.querySelector('#cb').value + 'T00:00'), now = new Date(), old = b < new Date(2017, 0, 1);
+    var at = function (y) { return new Date(b.getFullYear() + y, b.getMonth(), b.getDate()); }, open = new Date(b.getFullYear() + 18, b.getMonth() + 1, 1), d = function (x) { return x.toLocaleDateString('he-IL'); };
+    if (b > now) { res.innerHTML = '<p class="err">' + (he ? 'התאריך הוא בעתיד. בדקו אותו שוב.' : 'التاريخ في المستقبل. تأكدوا منه.') + '</p>'; return; }
+    if (at(18) < new Date(2017, 0, 1)) { res.innerHTML = '<p>' + (he ? 'החישוב כאן מתחיל בינואר 2017, ולכן אין לנו הערכה לגיל הזה. בדקו באתר הביטוח הלאומי אם יש חיסכון.' : 'حسابنا يبدأ من كانون الثاني 2017. افحصوا في موقع التأمين الوطني إن كان هناك توفير.') + '</p>'; return; }
+    var from = old ? new Date(2017, 0, 1) : b, m = function (to) { return Math.max(0, (to.getFullYear() - from.getFullYear()) * 12 + to.getMonth() - from.getMonth()); };
+    var sum = m(at(18)) * (f.querySelector('#cd').checked ? 116 : 58), soFar = m(now < at(18) ? now : at(18)) * (f.querySelector('#cd').checked ? 116 : 58);
+    var L = old ? [[at(18), he ? 'מענק בגיל 18' : 'منحة عند سن 18', 582]] : [[at(3), he ? 'מענק בגיל 3' : 'منحة عند سن 3', 291], [at(12), he ? 'מענק בת מצווה, או בגיל 13 לבנים' : 'منحة عند 12 للبنات أو 13 للأولاد', 291]];
+    L.push([open, he ? 'אפשר למשוך, באישור הורה' : 'يمكن السحب بموافقة أحد الوالدين', 0], [at(21), he ? 'מענק נוסף, אם לא משכו קודם' : 'منحة إضافية إذا لم يُسحب المال', 582]);
+    res.innerHTML = '<small>' + (he ? 'הפקדות עד גיל 18, בערך' : 'الإيداعات حتى سن 18، تقريبًا') + '</small><b class="csum">' + nis(sum) + '</b><p>' + (he ? 'עד היום הופקדו בערך ' : 'أُودع حتى اليوم تقريبًا ') + nis(soFar) + '.</p><ol>' + L.map(function (x) { return '<li class="' + (x[0] <= now ? 'past' : '') + '"><time>' + d(x[0]) + '</time><span>' + x[1] + '</span>' + (x[2] ? '<b>' + nis(x[2]) + '</b>' : '') + '</li>'; }).join('') + '</ol><p class="mute">' + (he ? 'לפי הסכום של 2026 לכל החודשים, מינואר 2017. בשנים קודמות הסכום היה שונה. בלי רווחים ובלי ניכוי מס. הסכום המדויק אצל הבנק או קופת הגמל.' : 'بحسب مبلغ 2026 لكل الأشهر، من كانون الثاني 2017. في السنوات السابقة كان المبلغ مختلفًا. دون أرباح ودون خصم ضريبة. المبلغ الدقيق لدى البنك أو صندوق التوفير.') + '</p>';
+  });
+});
+(function () {
+  var f = document.getElementById('split'); if (!f) return;
+  f.addEventListener('input', function () { var s = +f.querySelector('#sf').value, p = Math.min(100, +f.querySelector('#sp').value), o = f.querySelector('#split-out'); o.hidden = !(s > 0 && p > 0); if (!o.hidden) o.innerHTML = '<small>החלק שלכם</small><b>' + Math.round(s * p / 100).toLocaleString('he-IL') + ' ש״ח</b><span>למשרד: ' + Math.round(s * (100 - p) / 100).toLocaleString('he-IL') + ' ש״ח. לפני מע״מ ומס.</span>'; });
+})();
 // Menu toggle + intake questionnaire that hands off to WhatsApp (nothing is stored on the site).
 (function () {
   var btn = document.querySelector('.menu-btn'), nav = document.querySelector('nav.main');

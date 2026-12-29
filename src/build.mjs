@@ -4,12 +4,15 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { OFFICE, UI, AREAS, CHILD, CLIENT, PHOTOS, LANGS } from './site.mjs';
 import { GUIDES, GUIDE_UI } from './articles.mjs';
+import { homeTop, homeFollow, childCalc, childMore, pages, footLinks, audiences } from './pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Inlined so a page can never load without its design, whatever path it is served from.
 const CSS = readFileSync(join(ROOT, 'assets/style.css'), 'utf8');
 const JS = readFileSync(join(ROOT, 'assets/app.js'), 'utf8');
-const PORTAL = readFileSync(join(ROOT, 'assets/portal.js'), 'utf8');
+const part = (f) => readFileSync(join(ROOT, 'assets', f), 'utf8');
+const PORTAL = part('portal.js').replace('/*PLANS*/', () => part('plans.js')).replace('/*VIEWS*/', () => part('views.js'));
+const HE_ONLY = ['open-company.html', 'lawyers.html', 'successes.html'];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -18,7 +21,7 @@ const up = (lang) => (lang === 'he' ? '' : '../');
 const href = (lang, file) => (lang === 'he' ? '' : '../' + base(lang)) + file;
 const dirOf = (lang) => (lang === 'he' || lang === 'ar' ? 'rtl' : 'ltr');
 const wa = (text) => `https://wa.me/${OFFICE.wa}${text ? '?text=' + encodeURIComponent(text) : ''}`;
-const hasPage = (lang, file) => file === 'index.html' || (!!GUIDE_UI[lang] && (file === 'guides.html' || GUIDES.some((g) => g.slug + '.html' === file)))
+const hasPage = (lang, file) => file === 'index.html' || (lang === 'he' && HE_ONLY.includes(file)) || (!!GUIDE_UI[lang] && (file === 'guides.html' || GUIDES.some((g) => g.slug + '.html' === file)))
   || (file === 'child-savings.html' && !!CHILD[lang]) || (file === 'client-area.html' && !!CLIENT[lang])
   || AREAS.some((a) => a.slug + '.html' === file && a[lang].body);
 const area = (slug) => AREAS.find((a) => a.slug === slug);
@@ -64,7 +67,7 @@ function header(lang, file) {
   const navHref = (h) => (h.startsWith('#') ? (file === 'index.html' ? h : href(lang, 'index.html') + h) : href(lang, h));
   const langs = LANGS.map((l) => `<a href="${href2(lang, l, hasPage(l, file) ? file : 'index.html')}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${UI[l].self}</a>`).join('');
   return `
-<div class="strip"><div class="wrap"><nav class="langs" aria-label="${u.langLabel}">${langs}</nav><a class="tel" href="tel:${OFFICE.phoneIntl}"><bdi dir="ltr">${OFFICE.phone}</bdi></a></div></div>
+<div class="strip"><div class="wrap">${lang === 'he' ? audiences(file) : ''}<nav class="langs" aria-label="${u.langLabel}">${langs}</nav><a class="tel" href="tel:${OFFICE.phoneIntl}"><bdi dir="ltr">${OFFICE.phone}</bdi></a></div></div>
 <header class="site"><div class="wrap">
   <a class="logo" href="${href(lang, 'index.html')}">${mark}<span><b>${LOGO[lang][0]}</b><small>${LOGO[lang][1]}</small></span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">${u.menu}</button>
@@ -85,11 +88,11 @@ function footer(lang) {
   const areas = AREAS.map((a) => `<li>${a[lang].body ? `<a href="${href(lang, a.slug + '.html')}">${a[lang].label}</a>` : a[lang].label}</li>`).join('');
   return `
 <footer class="site"><div class="wrap">
-  <div class="cols">
+  <div class="cols${lang === 'he' ? ' four' : ''}">
     <div><h2>${u.ctaBandH}</h2><p>${u.ctaBandP}</p>
       <div class="actions"><a class="btn light" href="${wa(u.intake.hello)}" target="_blank" rel="noopener">${u.ctaWa}</a><a class="btn line" href="tel:${OFFICE.phoneIntl}"><bdi dir="ltr">${OFFICE.phone}</bdi></a></div></div>
     <div><h3>${u.footAreas}</h3><ul class="two">${areas}</ul></div>
-    <div><h3>${u.footContact}</h3><ul><li>${OFFICE.address[lang]}</li><li>${u.footHours}: ${OFFICE.hours[lang]}</li></ul></div>
+    ${lang === 'he' ? footLinks : ''}<div><h3>${u.footContact}</h3><ul><li>${OFFICE.address[lang]}</li><li>${u.footHours}: ${OFFICE.hours[lang]}</li></ul></div>
   </div>
   <p class="legal">© ${new Date().getFullYear()} ${OFFICE.name[lang]}. ${u.legal}</p>
 </div></footer>
@@ -113,15 +116,16 @@ function home(lang) {
     knowsLanguage: LANGS, ...(OFFICE.domain ? { url: OFFICE.domain } : {}) };
   return head(lang, { title: ({ he: 'עורך דין ונוטריון בברטעה ובוואדי ערה | ', ar: 'محامٍ وكاتب عدل في برطعة ووادي عارة | ' }[lang] || '') + OFFICE.name[lang], desc: u.lead, file: 'index.html' }) + header(lang, 'index.html') + `
 <main id="main">${lang === 'he' ? '<div id="app" class="app" hidden></div><div id="home">' : ''}
-${lang === 'he' ? portalTop : `<section class="hero"><div class="wrap"><div class="panel"><h1>${u.h1}</h1><p>${u.lead}</p>
+${lang === 'he' ? homeTop({ photo, wa }) : `<section class="hero"><div class="wrap"><div class="panel"><h1>${u.h1}</h1><p>${u.lead}</p>
     <div class="actions"><a class="btn red" href="#check">${u.ctaCheck}</a><a class="btn ghost" href="${wa(u.intake.hello)}" target="_blank" rel="noopener">${u.ctaWa}</a></div></div>${photo(lang, 'hero', '', true)}</div>
 </section>
 <section class="finder"><div class="wrap"><h2>${u.finderH}</h2><div class="find">${finder}</div></div></section>`}
 
 <section id="areas"><div class="wrap"><div class="sec-head"><h2>${u.areasH}</h2><p>${u.areasP}</p></div>${groups}</div></section>
 
-${CHILD[lang] ? `<section class="child"><div class="wrap split">${photo(lang, 'child')}<div><h2>${CHILD[lang].h1}</h2><p>${CHILD[lang].lead}</p>
-  <div class="actions"><a class="btn red" href="${lang === 'he' ? '#new-child' : href(lang, 'child-savings.html')}">${lang === 'he' ? 'בדיקה אישית לילד' : u.childCta}</a></div></div></div></section>` : ''}
+${CHILD[lang] ? `<section class="child"><div class="wrap split">${photo(lang, 'family')}<div><h2>${lang === 'he' ? 'כמה מחכה לילד בגיל 18?' : CHILD[lang].h1}</h2><p>${lang === 'he' ? 'המדינה מפקידה לכל ילד כסף בכל חודש. בדקו מתי אפשר למשוך וכמה הופקד.' : CHILD[lang].lead}</p>
+  ${childCalc(lang)}<p class="mute"><a href="${href(lang, 'child-savings.html')}">${lang === 'he' ? 'כל מה שצריך לדעת על החיסכון' : u.childCta}</a></p></div></div></section>` : ''}
+${lang === 'he' ? homeFollow : ''}
 
 ${GUIDE_UI[lang] ? `<section class="guides"><div class="wrap"><div class="sec-head"><h2>${GUIDE_UI[lang].h1}</h2><p>${GUIDE_UI[lang].lead}</p></div>${guideCards(lang, GUIDES.slice(0, 3))}<p class="actions"><a class="btn ghost" href="${href(lang, 'guides.html')}">${GUIDE_UI[lang].all}</a></p></div></section>` : ''}
 
@@ -145,23 +149,6 @@ ${intakeData(lang)}
 <script type="application/ld+json">${json(ld)}</script>` + footer(lang).replace('</body>', lang === 'he' ? () => `<script>${PORTAL}</script></body>` : '</body>');
 }
 
-const BIG = [['rent', 'keys', 'חוזה שכירות', 'תשובה על הביטחונות והאופציה, ואז חוזה.'], ['trans', 'notary', 'תרגום ואישור נוטריוני', 'למשרד הפנים, לאוניברסיטה או לחו״ל.'], ['will', 'about', 'צוואה', 'טיוטה מסודרת לפני הפגישה.'], ['child', 'child', 'חיסכון לכל ילד בגיל 18', 'מתי מושכים, ומה עושים כשנתקעים.']];
-const SMALL = [['sale', 'חוזה מכר ומקרקעין'], ['heir', 'צו ירושה'], ['debt', 'חובות והסדרים'], ['biz', 'מנוי חוזים לעסקים'], ['check', 'בדיקת חוזה לפני חתימה'], ['letter', 'מכתב דרישה'], ['work', 'זומנתי לשימוע'], ['company', 'פתיחת חברה'], ['ask', 'משהו אחר']];
-const fake = (n) => `<i style="width:${n}%"></i>`;
-const portalTop = `<section class="start">${photo('he', 'about', '', true)}<div class="wrap"><div><h1>רואים את המסמך, ואז מחליטים</h1><p>ממלאים טופס קצר ומקבלים תצוגה מקדימה. רוצים אותו מלא? עורך דין בודק, מתקן ומאשר.</p><div class="actions"><a class="btn light" href="#services">כל השירותים</a><a class="btn line" href="${wa('שלום, אשמח לדבר עם עורך דין.')}" target="_blank" rel="noopener">וואטסאפ למשרד</a></div></div>
-  <form id="ask-form" class="ask"><label for="ask-text">מה צריך לטפל?</label><div><input id="ask-text" required maxlength="200" placeholder="למשל: פיטרו אותי" autocomplete="off"><button class="btn red">חיפוש</button></div><div id="ask-out" class="ask-out" aria-live="polite" hidden></div><details><summary>פרטיות</summary><p>כשאין התאמה מיידית, מה שכתבתם נשלח ל־AI של Claude. אין צורך בשמות או בפרטים רפואיים.</p></details></form></div></section>
-<section class="board"><div class="wrap"><div class="board-text"><h2>זימנו אתכם לוועדה רפואית? אל תגיעו בלי הכנה</h2><p>מעלים את המסמכים הרפואיים, וחותמים על ויתור סודיות. אנחנו מסדרים אותם לתיק אחד, ועורך דין אומר לכם אם להגיע לבד או איתו.</p>
-  <form id="board-form"><label for="board-date">מתי הוועדה?</label><div><input id="board-date" type="date" required><button class="btn red">להתחיל הכנה</button></div></form><p><a href="#new-board">עוד אין תאריך, או שכבר קיבלתם החלטה? התחילו כאן</a></p></div>
-  <div class="file"><small>תיק לדוגמה</small><h3>תיק הכנה לוועדה רפואית</h3><dl><dt>ממה אני סובל היום</dt><dd>כאבי גב תחתון שמקרינים לרגל, אחרי נפילה בעבודה</dd><dt>מה קשה לי</dt><dd>לשבת יותר מ־20 דקות, להרים קניות, לישון לילה רצוף</dd></dl><div class="lines" aria-hidden="true"><b>ציר זמן רפואי</b>${fake(92)}${fake(78)}${fake(85)}<b>שאלות להתכונן אליהן</b>${fake(88)}${fake(64)}</div>
-  <div class="verdict"><small>ההמלצה של עורך הדין</small><b>להגיע יחד עם עורך דין</b><span>חסר סיכום אשפוז. נשלים אותו לפני הוועדה.</span></div></div></div></section>
-<section class="owed"><div class="wrap"><div><h2>עזבתם עבודה? בדקו כמה כסף מגיע לכם</h2><p>פיצויים, חופשה, הבראה, שעות נוספות ופנסיה. מצלמים תלוש, עונים על כמה שאלות ורואים סכום. עורך דין בודק לפני שדורשים.</p></div>
-  <form id="pay-form"><label for="q-years">כמה שנים עבדתם?</label><input id="q-years" type="number" min="0" max="60" step="any" inputmode="decimal"><label for="q-pay">שכר ברוטו לחודש</label><input id="q-pay" type="number" min="0" step="any" inputmode="decimal"><div id="pay-out" aria-live="polite" hidden></div><button class="btn red">לבדיקה המלאה</button></form></div></section>
-<section class="ready"><div class="wrap"><div class="sec-head"><h2>מתחילים כאן, בלי להגיע למשרד</h2></div>
-  <div class="big">${BIG.map(([id, ph, t, d]) => `<a href="#new-${id}">${photo('he', ph)}<span><b>${t}</b>${d}</span></a>`).join('')}</div>
-  <div class="small">${SMALL.map(([id, t]) => `<a href="#new-${id}">${t}</a>`).join('')}</div></div></section>
-<section class="follow"><div class="wrap split"><div><h2>תמיד יודעים איפה התיק עומד</h2><p>כל טופס פותח תיק באזור האישי. שם רואים את התשובה, משלימים פרטים, כותבים לעורך הדין ומורידים את המסמך אחרי האישור.</p><div class="actions"><a class="btn light" href="#my">לאזור האישי</a></div></div>
-  <div class="sample"><small>תיק לדוגמה</small><h3>חוזה שכירות, דירה בערערה</h3><ol><li class="past">הטופס התקבל</li><li class="past">ראיתם תצוגה מקדימה</li><li class="past">התשלום התקבל</li><li class="now">עורך דין בודק את סעיף הביטחונות</li><li>המסמך מוכן להורדה</li></ol></div></div></section>`;
-
 const guideCards = (lang, gs) => `<div class="gcards">${gs.map((g) => `<a href="${href(lang, g.slug + '.html')}">${photo(lang, g.photo)}<b>${g[lang].title}</b><span>${g[lang].desc}</span></a>`).join('')}</div>`;
 function guidePage(lang, g) {
   const c = g[lang], t = GUIDE_UI[lang], file = g.slug + '.html';
@@ -180,7 +167,7 @@ const guidesPage = (lang) => head(lang, { title: `${GUIDE_UI[lang].h1} | ${OFFIC
 const subHero = (lang, key, h1, lead, actions) => `
 <section class="hero sub"><div class="wrap"><div class="panel"><h1>${h1}</h1><p>${lead}</p>${actions ? `<div class="actions">${actions}</div>` : ''}</div>${photo(lang, key, '', true)}</div></section>`;
 
-const FORM = { notary: 'trans', 'rental-contracts': 'rent', 'inheritance-land': 'heir', business: 'biz', 'company-disputes': 'ask', 'import-trade': 'ask', 'work-accidents': 'ask', 'road-accidents': 'ask', 'national-insurance': 'board', 'labor-law': 'pay', 'insurance-claims': 'ask' };
+const FORM = { notary: 'trans', 'rental-contracts': 'rent', 'inheritance-land': 'heir', business: 'company', 'company-disputes': 'ask', 'import-trade': 'ask', 'work-accidents': 'ask', 'road-accidents': 'ask', 'national-insurance': 'board', 'labor-law': 'pay', 'insurance-claims': 'ask' };
 function areaPage(lang, a) {
   const u = UI[lang], c = a[lang], file = a.slug + '.html';
   const body = c.body.map(([h, p]) => `<h2>${h}</h2>` + (Array.isArray(p) ? list(p) : `<p>${p}</p>`)).join('');
@@ -205,8 +192,9 @@ ${intakeData(lang)}
 function childPage(lang) {
   const c = CHILD[lang], file = 'child-savings.html';
   return head(lang, { title: c.title, desc: c.lead, file }) + header(lang, file) + `
-<main id="main">` + subHero(lang, 'child', c.h1, c.lead, `${lang === 'he' ? '<a class="btn red" href="index.html#new-child">בדיקה אישית לילד</a>' : ''}<a class="btn ${lang === 'he' ? 'ghost' : 'red'}" href="${wa(c.waText)}" target="_blank" rel="noopener">${c.cta}</a>`) + `
-<section><div class="wrap team">${c.cards.map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></section>
+<main id="main">` + subHero(lang, 'family', c.h1, c.lead, `${lang === 'he' ? '<a class="btn red" href="index.html#new-child">בדיקה אישית לילד</a>' : ''}<a class="btn ${lang === 'he' ? 'ghost' : 'red'}" href="${wa(c.waText)}" target="_blank" rel="noopener">${c.cta}</a>`) + `
+<section class="child"><div class="wrap split"><div><h2>${lang === 'he' ? 'מתי הכסף נפתח, וכמה הופקד?' : 'متى يُفتح التوفير، وكم أُودع؟'}</h2><p>${lang === 'he' ? 'כתבו תאריך לידה. החישוב נעשה בדפדפן שלכם ולא נשמר.' : 'اكتبوا تاريخ الولادة. الحساب يجري في متصفحكم ولا يُحفظ.'}</p>${childCalc(lang)}</div>${photo(lang, 'grow')}</div></section>${lang === 'he' ? childMore({ faq }) : ''}
+${lang === 'he' ? '' : `<section><div class="wrap team">${c.cards.map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></section>`}
 <section class="stone"><div class="wrap"><div class="sec-head"><h2>${c.familyH}</h2><p>${c.familyP}</p></div>
   <div class="related">${AREAS.slice(0, 5).map((x) => `<a href="${href(lang, x.slug + '.html')}">${x[lang].label}</a>`).join('')}</div></div></section>
 </main>` + footer(lang);
@@ -222,8 +210,10 @@ function clientPage(lang) {
 </main>` + footer(lang);
 }
 
+const HE_PAGES = pages({ head, header, footer, subHero, list, faq, wa, photo });
 let n = 0;
 function out(rel, html) { const p = join(ROOT, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, html); n++; }
+for (const [f, h] of HE_PAGES) out(f, h);
 for (const lang of LANGS) {
   out(base(lang) + 'index.html', home(lang));
   for (const a of AREAS) if (a[lang].body) out(base(lang) + a.slug + '.html', areaPage(lang, a));
@@ -232,7 +222,7 @@ for (const lang of LANGS) {
   if (CLIENT[lang]) out(base(lang) + 'client-area.html', clientPage(lang));
 }
 if (OFFICE.domain) {
-  const files = ['index.html', 'guides.html', 'child-savings.html', ...GUIDES.map((g) => g.slug + '.html'), ...AREAS.map((a) => a.slug + '.html')];
+  const files = ['index.html', 'guides.html', 'child-savings.html', 'open-company.html', 'lawyers.html', ...GUIDES.map((g) => g.slug + '.html'), ...AREAS.map((a) => a.slug + '.html')];
   const urls = LANGS.flatMap((l) => files.filter((f) => hasPage(l, f)).map((f) => `<url><loc>${OFFICE.domain}/${base(l)}${f === 'index.html' ? '' : f}</loc></url>`));
   writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
   writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${OFFICE.domain}/sitemap.xml\n`);
