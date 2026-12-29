@@ -26,3 +26,4 @@
 - family.jpg: https://images.unsplash.com/photo-1511895426328-dc8714191300
 - office.jpg: הדמיית העיצוב של המשרד, מהקובץ שהמשרד מסר. מוצגת רק עם הכיתוב ״הדמיה״.
 - logo-white.svg, logo-burgundy.svg: הלוגו של המשרד, שורטט מחדש מהתמונה שהמשרד מסר.
+- plane.jpg: Unsplash, photo-1436491865332-7a61a109cc05 (Unsplash License).

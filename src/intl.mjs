@@ -6,8 +6,11 @@ export const OFFICE_INTL = {
   hours: { en: 'Sunday to Thursday 08:30–17:00', de: 'Sonntag bis Donnerstag 08:30–17:00', tr: 'Pazar–Perşembe 08:30–17:00' },
   team: [
     { name: { en: 'Adv. Munir Kabha', de: 'RA Munir Kabha', tr: 'Av. Munir Kabha' },
-      role: { he: 'עורך דין ונוטריון, מייסד המשרד', ar: 'محامٍ وكاتب عدل، مؤسس المكتب', en: 'Lawyer and notary, founder', de: 'Rechtsanwalt und Notar, Gründer', tr: 'Avukat ve noter, kurucu' },
-      bio: { en: 'More than 30 years of National Insurance, injury and labor cases before medical boards, labor courts and civil courts.', de: 'Über 30 Jahre Erfahrung mit Sozialversicherung, Unfällen und Arbeitsrecht vor medizinischen Ausschüssen, Arbeits- und Zivilgerichten.', tr: 'Tıbbi kurullar, iş mahkemeleri ve hukuk mahkemelerinde sosyal sigorta, kaza ve iş hukuku alanında 30 yılı aşkın deneyim.' } },
+      role: { he: 'עורך דין, נוטריון ומגשר, מייסד המשרד', ar: 'محامٍ وكاتب عدل ووسيط، مؤسس المكتب', en: 'Lawyer, notary and mediator, founder', de: 'Rechtsanwalt, Notar und Mediator, Gründer', tr: 'Avukat, noter ve arabulucu, kurucu' },
+      bio: { en: 'Founded the firm in 1997. Holds an LLM from Bonn, Germany, and is a notary and mediator. National Insurance and labor law have been at the heart of his work since then, representing clients from across the country before medical boards and the courts.', de: 'Gründete die Kanzlei 1997. LL.M. aus Bonn, Notar und Mediator. Sozialversicherung und Arbeitsrecht stehen seitdem im Mittelpunkt seiner Arbeit. Er vertritt Mandanten aus dem ganzen Land vor medizinischen Ausschüssen und Gerichten.', tr: 'Ofisi 1997’de kurdu. Almanya’nın Bonn kentinden LLM derecesine sahip, noter ve arabulucudur. Sosyal sigorta ve iş hukuku o günden beri işinin merkezindedir; ülkenin her yerinden müvekkilleri tıbbi kurullarda ve mahkemelerde temsil eder.' } },
+    { name: { en: 'Anas Kabha', de: 'Anas Kabha', tr: 'Anas Kabha' },
+      role: { he: 'מנהל מחלקת סחר, יבוא, חברות ותרגומים', ar: 'مدير قسم التجارة والاستيراد والشركات والترجمات', en: 'Head of trade, import, companies and translations', de: 'Leiter Handel, Import, Unternehmen und Übersetzungen', tr: 'Ticaret, ithalat, şirketler ve çeviri bölümü yöneticisi' },
+      bio: { en: 'Runs trade and import files, company services, translations and aviation, from the first enquiry to delivery. Legal advice is given by the firm’s lawyers.', de: 'Betreut Handel und Import, Unternehmensservice, Übersetzungen und Luftfahrt von der ersten Anfrage bis zur Übergabe. Die Rechtsberatung erfolgt durch die Anwälte der Kanzlei.', tr: 'Ticaret ve ithalat, şirket hizmetleri, çeviri ve havacılık dosyalarını ilk başvurudan teslime kadar yürütür. Hukuki danışmanlığı ofisin avukatları verir.' } },
     { name: { en: 'Associate lawyer', de: 'Rechtsanwalt/Rechtsanwältin der Kanzlei', tr: 'Ofis avukatı' }, role: { en: 'Case work', de: 'Fallbearbeitung', tr: 'Dosya takibi' },
       bio: { en: 'Follows cases from opening to decision and handles documents and deadlines with clients.', de: 'Begleitet Fälle von der Eröffnung bis zur Entscheidung und kümmert sich um Unterlagen und Fristen.', tr: 'Dosyaları açılıştan karara kadar izler, belge ve süreleri müvekkillerle birlikte yürütür.' } },
     { name: { en: 'Office manager', de: 'Büroleitung', tr: 'Ofis yönetimi' }, role: { en: 'First contact', de: 'Erster Kontakt', tr: 'İlk iletişim' },
@@ -15,7 +18,7 @@ export const OFFICE_INTL = {
   ],
 };
 
-const SLUGS = [['work-accidents', 'road-accidents', 'national-insurance', 'insurance-claims', 'labor-law'], ['notary', 'rental-contracts', 'inheritance-land'], ['business', 'company-disputes', 'import-trade']];
+const SLUGS = [['work-accidents', 'road-accidents', 'national-insurance', 'insurance-claims', 'labor-law'], ['notary', 'rental-contracts', 'inheritance-land'], ['business', 'company-disputes', 'import-trade', 'aviation']];
 const groups = (a, b, c) => [a, b, c].map((h, i) => ({ h, slugs: SLUGS[i], photo: ['work', 'keys', 'business'][i] }));
 const F = ['work-accidents', 'national-insurance', 'notary', 'notary', 'rental-contracts', 'company-disputes', 'import-trade', 'inheritance-land'];
 const finder = (...t) => t.map((x, i) => [x, F[i]]);
@@ -24,7 +27,7 @@ export const UI_INTL = {
   he: {
     self: 'עברית', langLabel: 'שפה',
     nav: [['#services', 'שירותים אונליין'], ['#areas', 'תחומי עיסוק'], ['open-company.html', 'פתיחת חברה'], ['notary.html', 'נוטריון'], ['child-savings.html', 'חיסכון לכל ילד'], ['#about', 'המשרד']],
-    h1: 'עורכי דין ונוטריון בברטעה, כבר יותר מ־30 שנה',
+    h1: 'עורכי דין ונוטריון בברטעה מאז 1997',
     lead: 'תאונות וביטוח לאומי, חוזים ונוטריון, עסקים ויבוא. מדברים איתכם בעברית, ערבית, אנגלית, גרמנית וטורקית.',
     ctaCheck: 'ספרו לנו מה קרה',
     finderH: 'עם מה אפשר לעזור?',
@@ -38,7 +41,7 @@ export const UI_INTL = {
   ar: {
     self: 'العربية', langLabel: 'اللغة',
     nav: [['#areas', 'مجالات العمل'], ['notary.html', 'كاتب عدل'], ['business.html', 'شركات'], ['child-savings.html', 'توفير لكل ولد'], ['client-area.html', 'لموكلي المكتب'], ['#about', 'عن المكتب']],
-    h1: 'محامون وكاتب عدل في برطعة منذ أكثر من 30 عامًا',
+    h1: 'محامون وكاتب عدل في برطعة منذ عام 1997',
     lead: 'حوادث وتأمين وطني، عقود وكاتب عدل، شركات واستيراد. نتحدّث معكم بالعربية والعبرية والإنجليزية والألمانية والتركية.',
     ctaCheck: 'احكِ لنا ما حدث',
     finderH: 'بماذا يمكننا أن نساعد؟',
@@ -52,7 +55,7 @@ export const UI_INTL = {
   en: {
     self: 'English', langLabel: 'Language', menu: 'Menu', skip: 'Skip to content', call: 'Call',
     nav: [['#areas', 'What we do'], ['notary.html', 'Notary'], ['rental-contracts.html', 'Rental contracts'], ['company-disputes.html', 'Company disputes'], ['import-trade.html', 'Import'], ['#about', 'About']],
-    h1: 'Lawyers and notary in Barta’a for more than 30 years',
+    h1: 'Lawyers and notary in Barta’a since 1997',
     lead: 'Living abroad, doing business here or dealing with an Israeli authority? We handle it in English, German, Turkish, Arabic and Hebrew.',
     ctaCheck: 'Tell us what happened', ctaWa: 'Message us on WhatsApp',
     finderH: 'What do you need help with?',
@@ -61,7 +64,7 @@ export const UI_INTL = {
     areasH: 'What the office handles', areasP: 'One accident can lead to more than one claim, and one good contract can prevent all of them. We look at the full picture.',
     remoteH: 'Most matters start on your phone', remoteP: 'We tell you in advance when you do need to come in, for example to sign before the notary.',
     steps: [['Send the details', 'Answer a few questions here or write on WhatsApp.'], ['A lawyer replies', 'You hear what can be done and what the next step is.'], ['Send documents', 'Photograph them and send them to the office.'], ['We act and update you', 'We file, represent you and report at each stage.']],
-    aboutH: 'A name people here have known for over 30 years', aboutP: 'Adv. Munir Kabha founded the office in Barta’a and has since represented families, workers and business owners from Wadi Ara, the Triangle and beyond.',
+    aboutH: 'A name people here have known since 1997', aboutP: 'Adv. Munir Kabha founded the office in Barta’a and has since represented families, workers and business owners from Wadi Ara, the Triangle and beyond.',
     approach: 'We tell clients the truth from the start and do not stop at the first claim if more is due.',
     aboutTicks: ['Representation before National Insurance medical boards', 'Representation in labor and civil courts', 'Notary services in the office', 'English, German, Turkish, Arabic and Hebrew'],
     checkH: 'A few questions, then an answer from a lawyer', checkP: 'At the end a WhatsApp message to the office opens, ready to send.',
@@ -76,7 +79,7 @@ export const UI_INTL = {
   de: {
     self: 'Deutsch', langLabel: 'Sprache', menu: 'Menü', skip: 'Zum Inhalt', call: 'Anrufen',
     nav: [['#areas', 'Leistungen'], ['notary.html', 'Notar'], ['rental-contracts.html', 'Mietverträge'], ['company-disputes.html', 'Gesellschafterstreit'], ['import-trade.html', 'Import'], ['#about', 'Kanzlei']],
-    h1: 'Rechtsanwälte und Notar in Barta’a seit über 30 Jahren',
+    h1: 'Rechtsanwälte und Notar in Barta’a seit 1997',
     lead: 'Sie leben in Deutschland und haben eine rechtliche Angelegenheit in Israel? Wir beraten Sie auf Deutsch, Englisch, Türkisch, Arabisch und Hebräisch.',
     ctaCheck: 'Anliegen schildern', ctaWa: 'Per WhatsApp schreiben',
     finderH: 'Wobei brauchen Sie Hilfe?',
@@ -85,7 +88,7 @@ export const UI_INTL = {
     areasH: 'Das übernimmt die Kanzlei', areasP: 'Aus einem Unfall können mehrere Ansprüche entstehen, und ein guter Vertrag kann viele Streitfälle verhindern. Wir prüfen das ganze Bild.',
     remoteH: 'Das meiste beginnt am Telefon', remoteP: 'Wir sagen Ihnen vorab, wann Sie persönlich kommen müssen, etwa zur Unterschrift beim Notar.',
     steps: [['Angaben senden', 'Beantworten Sie einige Fragen oder schreiben Sie per WhatsApp.'], ['Ein Anwalt antwortet', 'Sie erfahren, was möglich ist und was als Nächstes kommt.'], ['Unterlagen senden', 'Fotografieren Sie die Unterlagen und schicken Sie sie uns.'], ['Wir handeln und berichten', 'Wir reichen ein, vertreten Sie und informieren Sie laufend.']],
-    aboutH: 'Seit über 30 Jahren in der Region bekannt', aboutP: 'Rechtsanwalt Munir Kabha gründete die Kanzlei in Barta’a und vertritt seitdem Familien, Beschäftigte und Unternehmen aus Wadi Ara, dem Dreieck und darüber hinaus.',
+    aboutH: 'Seit 1997 in der Region bekannt', aboutP: 'Rechtsanwalt Munir Kabha gründete die Kanzlei in Barta’a und vertritt seitdem Familien, Beschäftigte und Unternehmen aus Wadi Ara, dem Dreieck und darüber hinaus.',
     approach: 'Wir sagen von Anfang an die Wahrheit und hören nicht beim ersten Anspruch auf, wenn Ihnen mehr zusteht.',
     aboutTicks: ['Vertretung vor medizinischen Ausschüssen der Sozialversicherung', 'Vertretung vor Arbeits- und Zivilgerichten', 'Notar im Haus', 'Deutsch, Englisch, Türkisch, Arabisch und Hebräisch'],
     checkH: 'Einige Fragen, dann antwortet ein Anwalt', checkP: 'Am Ende öffnet sich eine vorbereitete WhatsApp-Nachricht an die Kanzlei.',
@@ -100,7 +103,7 @@ export const UI_INTL = {
   tr: {
     self: 'Türkçe', langLabel: 'Dil', menu: 'Menü', skip: 'İçeriğe geç', call: 'Ara',
     nav: [['#areas', 'Hizmetler'], ['notary.html', 'Noter'], ['rental-contracts.html', 'Kira sözleşmeleri'], ['company-disputes.html', 'Ortaklık davaları'], ['import-trade.html', 'İthalat'], ['#about', 'Ofis']],
-    h1: '30 yılı aşkın süredir Barta’a’da avukat ve noter',
+    h1: '1997’den beri Barta’a’da avukat ve noter',
     lead: 'İsrail’de bir iş ortağınız, alacağınız veya resmi bir işleminiz mi var? Türkçe, İngilizce, Almanca, Arapça ve İbranice hizmet veriyoruz.',
     ctaCheck: 'Konunuzu anlatın', ctaWa: 'WhatsApp’tan yazın',
     finderH: 'Hangi konuda yardıma ihtiyacınız var?',
@@ -109,7 +112,7 @@ export const UI_INTL = {
     areasH: 'Ofisin çalışma alanları', areasP: 'Tek bir kaza birden fazla talep doğurabilir, iyi bir sözleşme ise birçok davayı önleyebilir. Konunun tamamını inceliyoruz.',
     remoteH: 'Çoğu iş telefonunuzdan başlar', remoteP: 'Noter önünde imza gibi gelmeniz gereken durumları size önceden söyleriz.',
     steps: [['Bilgileri gönderin', 'Birkaç soruyu yanıtlayın veya WhatsApp’tan yazın.'], ['Avukat size döner', 'Neler yapılabileceğini ve sonraki adımı öğrenirsiniz.'], ['Belgeleri gönderin', 'Fotoğrafını çekip ofise iletin.'], ['İşlemi yürütürüz', 'Başvuruyu yapar, sizi temsil eder ve bilgi veririz.']],
-    aboutH: 'Bölgede 30 yılı aşkın süredir bilinen bir isim', aboutP: 'Av. Munir Kabha ofisi Barta’a’da kurdu. O günden beri Vadi Ara, Üçgen bölgesi ve ötesinden aileleri, çalışanları ve işletmeleri temsil ediyor.',
+    aboutH: 'Bölgede 1997’den beri bilinen bir isim', aboutP: 'Av. Munir Kabha ofisi Barta’a’da kurdu. O günden beri Vadi Ara, Üçgen bölgesi ve ötesinden aileleri, çalışanları ve işletmeleri temsil ediyor.',
     approach: 'Müvekkile baştan doğruyu söyler, daha fazlasına hakkı varsa ilk talepte durmayız.',
     aboutTicks: ['Sosyal sigorta tıbbi kurullarında temsil', 'İş ve hukuk mahkemelerinde temsil', 'Ofiste noter hizmeti', 'Türkçe, İngilizce, Almanca, Arapça ve İbranice'],
     checkH: 'Birkaç soru, ardından avukattan yanıt', checkP: 'Sonunda ofise gönderilmeye hazır bir WhatsApp mesajı açılır.',
@@ -134,7 +137,7 @@ export const SHORT = {
   business: { en: ['Business support', 'Company formation, contracts and debt collection.'], de: ['Unternehmensberatung', 'Gründung, Verträge und Forderungseinzug.'], tr: ['Şirket danışmanlığı', 'Kuruluş, sözleşmeler ve alacak tahsili.'] },
 };
 
-const q = (question, short, ...o) => ({ q: question, short, o });
+export const q = (question, short, ...o) => ({ q: question, short, o });
 export const TRADE = [
   { slug: 'company-disputes', photo: 'business',
     he: { label: 'סכסוכי חברות ושותפים', title: 'סכסוך בין שותפים: לפתור לפני שהעסק נעצר', short: 'מחלוקת על כסף, ניהול או יציאה של שותף. משא ומתן, הסכם פרידה, וכשצריך גם בית משפט.',

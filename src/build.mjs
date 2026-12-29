@@ -85,6 +85,8 @@ function intakeData(lang) {
 }
 
 const CONTACT = { he: ['טלפון ופקס', 'דוא״ל'], ar: ['هاتف وفاكس', 'البريد الإلكتروني'], en: ['Phone and fax', 'Email'], de: ['Telefon und Fax', 'E-Mail'], tr: ['Telefon ve faks', 'E-posta'] };
+// The real portrait once assets/img/team-*.jpg exists; the initial until then.
+const portrait = (lang, m) => !m.file ? '' : existsSync(`assets/img/${m.file}`) ? `<img class="face" src="${up(lang)}assets/img/${m.file}" alt="${m.name[lang]}" loading="lazy">` : `<span class="face" aria-hidden="true">${m.initial[lang]}</span>`;
 function footer(lang) {
   const u = UI[lang];
   const areas = AREAS.map((a) => `<li>${a[lang].body ? `<a href="${href(lang, a.slug + '.html')}">${a[lang].label}</a>` : a[lang].label}</li>`).join('');
@@ -138,7 +140,7 @@ ${lang === 'he' ? '' : `<section id="remote"><div class="wrap"><div class="sec-h
   <div><h2>${u.aboutH}</h2><p>${u.aboutP}</p><p class="quote">${u.approach}</p>${list(u.aboutTicks)}</div>
   <figure>${photo(lang, 'office')}<figcaption>${PHOTOS.office.note[lang]}</figcaption></figure>
 </div>
-<div class="wrap team">${OFFICE.team.map((m) => `<div><h3>${m.name[lang]}</h3><p class="role">${m.role[lang]}</p><p>${m.bio[lang]}</p></div>`).join('')}</div></section>
+<div class="wrap team">${OFFICE.team.map((m) => `<div${m.file ? ' class="lead"' : ''}>${portrait(lang, m)}<h3>${m.name[lang]}</h3><p class="role">${m.role[lang]}</p><p>${m.bio[lang]}</p></div>`).join('')}</div></section>
 
 ${lang === 'he' ? '' : `<section id="check"><div class="wrap intake">
   <div><h2>${u.checkH}</h2><p>${u.checkP}</p>${list(u.checkTicks)}</div>
@@ -169,7 +171,7 @@ const guidesPage = (lang) => head(lang, { title: `${GUIDE_UI[lang].h1} | ${OFFIC
 const subHero = (lang, key, h1, lead, actions) => `
 <section class="hero sub"><div class="wrap"><div class="panel"><h1>${h1}</h1><p>${lead}</p>${actions ? `<div class="actions">${actions}</div>` : ''}</div>${photo(lang, key, '', true)}</div></section>`;
 
-const FORM = { notary: 'trans', 'rental-contracts': 'rent', 'inheritance-land': 'heir', business: 'company', 'company-disputes': 'ask', 'import-trade': 'ask', 'work-accidents': 'ask', 'road-accidents': 'ask', 'national-insurance': 'board', 'labor-law': 'pay', 'insurance-claims': 'ask' };
+const FORM = { notary: 'trans', 'rental-contracts': 'rent', 'inheritance-land': 'heir', business: 'company', 'company-disputes': 'ask', 'import-trade': 'ask', aviation: 'ask', 'work-accidents': 'ask', 'road-accidents': 'ask', 'national-insurance': 'board', 'labor-law': 'pay', 'insurance-claims': 'ask' };
 function areaPage(lang, a) {
   const u = UI[lang], c = a[lang], file = a.slug + '.html';
   const body = c.body.map(([h, p]) => `<h2>${h}</h2>` + (Array.isArray(p) ? list(p) : `<p>${p}</p>`)).join('');

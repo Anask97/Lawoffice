@@ -35,3 +35,5 @@ Money check (`RATE` and `money()` in `assets/portal.js`): estimates severance, n
 - Uploaded files are kept in the preview's asset store, or in the visitor's browser elsewhere. Sample files only: the pilot has no login that separates clients from each other.
 - `src/pages.mjs`: Hebrew pages for opening a company, partner lawyers and successes. `src/wins.mjs`: the successes. While the list is empty the page is not linked publicly and is marked noindex. Add only real cases with the client's written consent.
 - Partner lawyers: the office checks the licence by hand. Fees are shared only between lawyers and only by express agreement (Bar Association Law s. 58, ethics rule 30); the rules set no percentage.
+- Team portraits: add `assets/img/team-munir.jpg` and `assets/img/team-anas.jpg` and rebuild; the initials are replaced. The office was founded in 1997, so texts say "since 1997" and need no yearly update.
+- `src/aviation.mjs`: flights and aviation, in five languages. Passenger rights come from the 2012 Aviation Services Law; recheck when it changes.

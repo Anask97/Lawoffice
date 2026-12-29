@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>עורכי דין שותפים: בדיקה, הערות ותיקים משותפים | מוניר כבהא</title>
 <meta name="claude:search" content="Website of a law and notary office in five languages: Hebrew, Arabic, English, German and Turkish. Practice-area pages, notary services, rental contracts, business disputes and import, and a short questionnaire that opens a prepared WhatsApp message. The Hebrew home page includes a client portal: service forms, AI-prepared drafts, lawyer review and case tracking. Guides in Hebrew and Arabic explain common questions with sources. Deep burgundy with photographs.">
-<meta name="description" content="לעורכי דין צעירים: בדיקה של עורך דין עם יותר מ־30 שנות ניסיון, ותיקים שמטפלים בהם יחד לפי הסכם כתוב.">
+<meta name="description" content="לעורכי דין צעירים: בדיקה של עורך דין עם ותק מאז 1997, ותיקים שמטפלים בהם יחד לפי הסכם כתוב.">
 
 <meta property="og:title" content="עורכי דין שותפים: בדיקה, הערות ותיקים משותפים | מוניר כבהא">
-<meta property="og:description" content="לעורכי דין צעירים: בדיקה של עורך דין עם יותר מ־30 שנות ניסיון, ותיקים שמטפלים בהם יחד לפי הסכם כתוב.">
+<meta property="og:description" content="לעורכי דין צעירים: בדיקה של עורך דין עם ותק מאז 1997, ותיקים שמטפלים בהם יחד לפי הסכם כתוב.">
 <meta name="theme-color" content="#6B1025">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%271032 166 320 320%27%3E%3Crect x=%271032%27 y=%27166%27 width=%27320%27 height=%27320%27 rx=%2772%27 fill=%27%236B1025%27/%3E%3Cpath fill=%27%23fff%27 d=%27M1076.500 249h42.500l24.500 42.500 24.500-42.500h40.500l-58 101.500q-6.500 9-13 0l-26.500-45.500v99.500h-34.500zM1180 332l34.500-59.500v36q1 9 8.500 9 5.500 0 8.500-5l36.500-63.500h39.500l-46.500 80.500q-14.500 23-39.500 23l-7-.6v52.600h-34.500zM1245.500 364.500q16-5.500 27.500-21l34.500 61h-39.500z%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -225,6 +225,11 @@ mark { background: var(--stone); color: var(--deep); font-weight: 700; font-size
 .sheet header img, .doc header img { height: 74px; width: auto } .sheet header > div, .doc header > div { text-align: start } .sheet header small, .doc header small { display: block } .sheet header, .doc header { align-items: center }
 footer .lockup { height: 112px; width: auto; margin-top: 2.5rem; display: block }
 figure figcaption { color: var(--soft); font-size: .95rem; margin-top: .6rem }
+
+/* Team: two leads with portraits, then the rest */
+#about .team { grid-template-columns: 1fr 1fr } .team .lead { display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; align-content: start; border: 0; padding: 1.75rem; background: #fff; border-radius: 18px; box-shadow: var(--lift) }
+.team .lead > :not(.face) { grid-column: 2 } .team .face { grid-row: 1 / span 9; width: 132px; height: 160px; border-radius: 14px; object-fit: cover; background: linear-gradient(160deg, #8A1631, #4E0B1B); color: #fff; display: grid; place-items: center; font-size: 3.4rem; font-weight: 800 }
+@media (max-width: 860px) { #about .team { grid-template-columns: 1fr } .team .lead { padding: 1.25rem; column-gap: 1rem } .team .face { width: 84px; height: 104px; font-size: 2.2rem } }
 </style>
 </head>
 <body>
@@ -245,7 +250,7 @@ figure figcaption { color: var(--soft); font-size: .95rem; margin-top: .6rem }
   <div class="cols four">
     <div><h2>אל תחכו שהמועדים יעברו</h2><p>הודעה אחת בוואטסאפ מספיקה כדי להתחיל.</p>
       <div class="actions"><a class="btn light" href="https://wa.me/972505669505?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%D7%99." target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a><a class="btn line" href="tel:+97246254104"><bdi dir="ltr">04-6254104</bdi></a></div></div>
-    <div><h3>תחומי עיסוק</h3><ul class="two"><li><a href="work-accidents.html">תאונות עבודה ובנייה</a></li><li><a href="road-accidents.html">תאונות דרכים</a></li><li><a href="national-insurance.html">ביטוח לאומי</a></li><li><a href="labor-law.html">דיני עבודה וזכויות עובדים</a></li><li><a href="insurance-claims.html">ביטוחים פרטיים ואובדן כושר עבודה</a></li><li><a href="notary.html">שירותי נוטריון</a></li><li><a href="rental-contracts.html">חוזי שכירות</a></li><li><a href="inheritance-land.html">ירושות, צוואות ומקרקעין</a></li><li><a href="business.html">ליווי עסקים וקבלנים</a></li><li><a href="company-disputes.html">סכסוכי חברות ושותפים</a></li><li><a href="import-trade.html">יבוא וסחר בינלאומי</a></li></ul></div>
+    <div><h3>תחומי עיסוק</h3><ul class="two"><li><a href="work-accidents.html">תאונות עבודה ובנייה</a></li><li><a href="road-accidents.html">תאונות דרכים</a></li><li><a href="national-insurance.html">ביטוח לאומי</a></li><li><a href="labor-law.html">דיני עבודה וזכויות עובדים</a></li><li><a href="insurance-claims.html">ביטוחים פרטיים ואובדן כושר עבודה</a></li><li><a href="notary.html">שירותי נוטריון</a></li><li><a href="rental-contracts.html">חוזי שכירות</a></li><li><a href="inheritance-land.html">ירושות, צוואות ומקרקעין</a></li><li><a href="business.html">ליווי עסקים וקבלנים</a></li><li><a href="company-disputes.html">סכסוכי חברות ושותפים</a></li><li><a href="import-trade.html">יבוא וסחר בינלאומי</a></li><li><a href="aviation.html">טיסות ותעופה</a></li></ul></div>
     <div><h3>שירותים</h3><ul><li><a href="index.html#services">כל השירותים אונליין</a></li><li><a href="open-company.html">פתיחת חברה</a></li><li><a href="child-savings.html">חיסכון לכל ילד</a></li><li><a href="lawyers.html">עורכי דין שותפים</a></li><li><a href="index.html#my">האזור האישי</a></li></ul></div><div><h3>יצירת קשר</h3><ul><li>ברטעה</li><li>טלפון ופקס: <a href="tel:+97246254104"><bdi dir="ltr">04-6254104</bdi></a></li><li>WhatsApp: <a href="https://wa.me/972505669505" target="_blank" rel="noopener"><bdi dir="ltr">050-566-9505</bdi></a></li><li>דוא״ל: <a href="mailto:Office@munirlegal.com"><bdi dir="ltr">Office@munirlegal.com</bdi></a></li><li>שעות פעילות: א׳–ה׳ 08:30–17:00</li></ul></div>
   </div>
   <img class="lockup" src="assets/img/logo-white.svg" alt="MK Kabha Law Firm" loading="lazy"><p class="legal">© 2026 מוניר כבהא, משרד עורכי דין ונוטריון. המידע באתר הוא כללי ואינו מהווה ייעוץ משפטי. כל מקרה נבחן לפי נסיבותיו.</p>
