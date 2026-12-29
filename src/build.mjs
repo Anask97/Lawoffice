@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { OFFICE, UI, AREAS, CHILD, CLIENT, PHOTOS, LANGS } from './site.mjs';
 import { GUIDES, GUIDE_UI } from './articles.mjs';
+import { ASK, ASK_WORDS, askBox } from './ask.mjs';
 import { homeTop, homeTools, childCalc, childMore, pages, footLinks } from './pages.mjs';
 import { GROUPS, CHILD_LABEL, TILES, LEADS, T, GALLERY, ONLINE, GREET, sayChips, caseDemo, motionBtn, helper } from './shell.mjs';
 import { BENEFITS } from './practice.mjs';
@@ -13,7 +14,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CSS = readFileSync(join(ROOT, 'assets/style.css'), 'utf8');
 const JS = readFileSync(join(ROOT, 'assets/app.js'), 'utf8');
 const part = (f) => readFileSync(join(ROOT, 'assets', f), 'utf8');
-const PORTAL = part('portal.js').replace('/*PLANS*/', () => part('plans.js')).replace('/*VIEWS*/', () => part('views.js'));
+const PORTAL = part('portal.js').replace('/*PLANS*/', () => part('plans.js')).replace('/*VIEWS*/', () => part('scan.js') + part('views.js'));
 const HE_ONLY = ['open-company.html', 'careers.html', 'successes.html'];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -91,10 +92,10 @@ function header(lang, file) {
 }
 const href2 = (from, to, file) => up(from) + base(to) + file;
 
-function intakeData(lang) {
+function intakeData(lang, home) {
   const areas = {};
   for (const a of AREAS) areas[a.slug] = { label: a[lang].label, questions: a[lang].questions || [] };
-  return `<script type="application/json" id="intake-data">${json({ wa: OFFICE.wa, t: UI[lang].intake, areas })}</script>`;
+  return `<script type="application/json" id="intake-data">${json({ wa: OFFICE.wa, t: UI[lang].intake, areas, ...(home ? { ask: ASK[lang], words: ASK_WORDS[lang] } : {}) })}</script>`;
 }
 
 const CONTACT = { he: ['טלפון ופקס', 'דוא״ל'], ar: ['هاتف وفاكس', 'البريد الإلكتروني'], en: ['Phone and fax', 'Email'], de: ['Telefon und Fax', 'E-Mail'], tr: ['Telefon ve faks', 'E-posta'] };
@@ -136,14 +137,14 @@ function home(lang) {
     knowsLanguage: LANGS, ...(OFFICE.domain ? { url: OFFICE.domain } : {}) };
   return head(lang, { title: ({ he: 'עורך דין ונוטריון בברטעה ובוואדי ערה | ', ar: 'محامٍ وكاتب عدل في برطعة ووادي عارة | ' }[lang] || '') + OFFICE.name[lang], desc: u.lead, file: 'index.html' }) + header(lang, 'index.html') + `
 <main id="main">${he ? '<div id="app" class="app" hidden></div><div id="home">' : ''}
-${he ? homeTop({ photo, founder: caseDemo('he', 'assets/img/munir-wide.jpg', OFFICE.team[0]) }) : `<section class="start">${photo(lang, 'office-hall', '', true)}<div class="wrap"><div class="lead"><h1>${GREET[lang][0]}</h1><p>${GREET[lang][1]}</p>${sayChips(lang, (x) => areaHref(lang, 'index.html', x[2]))}
-    <div class="actions"><a class="btn light" href="#check">${u.ctaCheck}</a><a class="btn line" href="${wa(u.intake.hello)}" target="_blank" rel="noopener">${u.ctaWa}</a></div></div>${caseDemo(lang, up(lang) + 'assets/img/munir-wide.jpg', OFFICE.team[0])}<p class="cap">${T.renderNote[lang]} ${motionBtn(lang)}</p></div></section>`}
+${he ? homeTop({ photo, founder: caseDemo('he', 'assets/img/munir-wide.jpg', OFFICE.team[0]) }) : `<section class="start">${photo(lang, 'office-hall', '', true)}<div class="wrap"><div class="lead"><h1>${GREET[lang][0]}</h1><p>${GREET[lang][1]}</p>
+  ${askBox(lang)}${sayChips(lang, () => '#check')}</div>${caseDemo(lang, up(lang) + 'assets/img/munir-wide.jpg', OFFICE.team[0])}<p class="cap">${T.renderNote[lang]} ${motionBtn(lang)}</p></div></section>`}
 <section id="areas"><div class="wrap"><h2>${T.help[lang]}</h2>${mosaic(lang)}</div></section>
 ${he ? homeTools() : ''}
 <section id="about"${he ? '' : ' class="stone"'}><div class="wrap"><div class="row-head"><h2>${u.aboutH}</h2><a class="btn ghost" href="${href(lang, 'office.html')}">${T.more[lang]}</a></div>
   ${gallery(lang)}<div class="team">${OFFICE.team.filter((m) => m.file).map((m) => person(lang, m)).join('')}</div></div></section>
 ${he ? '</div>' : intake(lang)}</main>
-${he ? '' : intakeData(lang)}
+${he ? '' : intakeData(lang, true)}
 <script type="application/ld+json">${json(ld)}</script>` + footer(lang).replace('</body>', he ? () => `<script>${PORTAL}</script></body>` : '</body>');
 }
 

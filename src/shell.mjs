@@ -60,7 +60,7 @@ export const CASE = {
   de: ['So geht es voran', 'Beispiel', ['Sie erzählen, was passiert ist', 'Sie fotografieren die Unterlagen', 'Ein Anwalt prüft die Akte', 'Wir melden uns mit einer Antwort'], 'Bewegung anhalten', 'Bewegung abspielen'],
   tr: ['Süreç nasıl ilerler', 'Örnek', ['Ne olduğunu anlatırsınız', 'Belgelerin fotoğrafını çekersiniz', 'Bir avukat dosyayı inceler', 'Size bir yanıtla döneriz'], 'Hareketi durdur', 'Hareketi oynat'],
 };
-export const sayChips = (lang, link) => `<ul class="says">${says(lang).map((x) => `<li><a href="${link(x)}">${x[0]}</a></li>`).join('')}</ul>`;
+export const sayChips = (lang, link) => `<ul class="says">${says(lang).map((x) => `<li><a href="${link(x)}" data-area="${x[2]}">${x[0]}</a></li>`).join('')}</ul>`;
 // The founder greets visitors, with his own photo, above the example case.
 export const caseDemo = (lang, src, m) => { const [h, ex, steps] = CASE[lang]; return `<div class="glass"><figure><img src="${src}" alt="${m.name[lang]}"><figcaption><b>${m.name[lang]}</b><small>${m.role[lang]}</small></figcaption></figure><div><p><b>${h}</b><small>${ex}</small></p><ol>${steps.map((t) => `<li><span>${t}</span></li>`).join('')}</ol></div></div>`; };
 export const motionBtn = (lang) => `<button type="button" class="motion" hidden data-stop="${CASE[lang][3]}" data-play="${CASE[lang][4]}">${CASE[lang][3]}</button>`;
