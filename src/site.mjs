@@ -1,8 +1,10 @@
 // Joins the content files into what build.mjs renders.
 import { OFFICE as O, UI as U, AREAS as A, CHILD, CLIENT } from './content.mjs';
 import { OFFICE_INTL, UI_INTL, SHORT, TRADE } from './intl.mjs';
+import { GALLERY, T } from './shell.mjs';
 import { DOCS } from './documents.mjs';
 import { AVIATION } from './aviation.mjs';
+import { PRACTICE } from './practice.mjs';
 
 export { CHILD, CLIENT };
 export const LANGS = ['he', 'ar', 'en', 'de', 'tr'];
@@ -11,9 +13,9 @@ export const OFFICE = { ...O, name: OFFICE_INTL.name, town: mix(O.town, OFFICE_I
   team: O.team.map((m, i) => ({ name: mix(m.name, OFFICE_INTL.team[i].name), role: mix(m.role, OFFICE_INTL.team[i].role), bio: mix(m.bio, OFFICE_INTL.team[i].bio), initial: mix(Object.fromEntries(LANGS.map((l) => [l, m.lat])), m.initial), file: m.file })) };
 export const UI = Object.fromEntries(LANGS.map((l) => [l, mix(U[l], UI_INTL[l])]));
 
-const AREA_PHOTO = { 'work-accidents': 'work', 'road-accidents': 'road', 'national-insurance': 'papers', 'labor-law': 'work', 'insurance-claims': 'papers', 'inheritance-land': 'land', business: 'business' };
+const AREA_PHOTO = { 'work-accidents': 'work', 'road-accidents': 'road', 'national-insurance': 'clinic', 'labor-law': 'work', 'insurance-claims': 'papers', 'inheritance-land': 'land', business: 'business' };
 const old = A.map((a) => ({ ...a, photo: AREA_PHOTO[a.slug], ...Object.fromEntries(Object.entries(SHORT[a.slug]).map(([l, [label, short]]) => [l, { label, short }])) }));
-export const AREAS = [...old.slice(0, 5), ...DOCS, old[5], old[6], ...TRADE, ...AVIATION];
+export const AREAS = [...old.slice(0, 5), ...DOCS, old[5], old[6], ...TRADE, ...AVIATION, ...PRACTICE];
 
 const alt = (he, ar, en, de, tr) => ({ he, ar, en, de, tr });
 export const PHOTOS = {
@@ -35,7 +37,10 @@ export const PHOTOS = {
   lawyer: { file: 'lawyer.jpg', alt: alt('אדם בחליפה', 'شخص ببدلة', 'A person in a suit', 'Eine Person im Anzug', 'Takım elbiseli biri') },
   grow: { file: 'grow.jpg', alt: alt('נבט על מטבעות', 'نبتة على نقود', 'A seedling on coins', 'Ein Keimling auf Münzen', 'Paraların üzerinde fidan') },
   family: { file: 'family.jpg', alt: alt('משפחה בחוף בשקיעה', 'عائلة على الشاطئ عند الغروب', 'A family on a beach at sunset', 'Familie am Strand bei Sonnenuntergang', 'Gün batımında sahilde aile') },
-  // A design rendering of the planned office, so it is always shown with its note.
-  office: { file: 'office.jpg', note: alt('הדמיה של המשרד המתחדש', 'تصوّر تصميمي للمكتب المتجدد', 'Design rendering of the renewed office', 'Entwurfsvisualisierung der neuen Kanzlei', 'Yenilenen ofisin tasarım görseli'), alt: alt('עמדת הקבלה במשרד, הדמיה', 'استقبال المكتب، تصوّر', 'Office reception, rendering', 'Empfang der Kanzlei, Visualisierung', 'Ofis resepsiyonu, görsel') },
+  clinic: { file: 'clinic.jpg', alt: alt('דלפק קבלה במרפאה', 'استقبال في عيادة', 'A clinic reception', 'Empfang einer Klinik', 'Klinik resepsiyonu') },
+  surgery: { file: 'surgery.jpg', alt: alt('רופאים בחדר ניתוח', 'أطباء في غرفة عمليات', 'Doctors in an operating room', 'Ärzte im Operationssaal', 'Ameliyathanede doktorlar') },
+  careers: { file: 'careers.jpg', alt: alt('אנשים עובדים יחד', 'أشخاص يعملون معًا', 'People working together', 'Menschen bei der Arbeit', 'Birlikte çalışan insanlar') },
+  // Design renderings of the planned office, so they are always shown with a note.
+  ...Object.fromEntries(GALLERY.map(([k, t]) => [k, { file: k + '.jpg', alt: Object.fromEntries(LANGS.map((l) => [l, `${t[l]} (${T.render[l]})`])) }])),
   about: { file: 'about.jpg', alt: alt('ארון ספרים', 'خزانة كتب', 'Bookshelves', 'Bücherregale', 'Kitaplık') },
 };

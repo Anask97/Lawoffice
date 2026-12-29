@@ -27,3 +27,8 @@
 - office.jpg: הדמיית העיצוב של המשרד, מהקובץ שהמשרד מסר. מוצגת רק עם הכיתוב ״הדמיה״.
 - logo-white.svg, logo-burgundy.svg: הלוגו של המשרד, שורטט מחדש מהתמונה שהמשרד מסר.
 - plane.jpg: Unsplash, photo-1436491865332-7a61a109cc05 (Unsplash License).
+- surgery.jpg: https://images.unsplash.com/photo-1551190822-a9333d879b1f
+- clinic.jpg: https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d
+- careers.jpg: https://images.unsplash.com/photo-1521737604893-d14cc237f11d
+- office-main.jpg, office-lounge.jpg, office-hall.jpg, office-second.jpg: הדמיות העיצוב של המשרד, מהקובץ שהמשרד מסר. מוצגות רק עם הכיתוב ״הדמיה״.
+- team-anas.jpg: תמונה שאנס כבהא מסר. נחתכה בלי הסימן של הסטודיו.

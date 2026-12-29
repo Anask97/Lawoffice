@@ -1,4 +1,4 @@
-// Child savings estimate and lawyers' fee split. Everything is computed in the browser.
+// Child savings estimate. Everything is computed in the browser.
 // Deposits and grants: btl.gov.il, HisahoLayeled/Pages/sum.aspx (58 a month from 1 January 2026). Counted from January 2017.
 document.querySelectorAll('[data-child]').forEach(function (f) {
   var he = f.dataset.child === 'he', res = f.querySelector('.cres'), nis = function (n) { return n.toLocaleString('he-IL') + (he ? ' ש״ח' : ' شيكل'); };
@@ -15,15 +15,22 @@ document.querySelectorAll('[data-child]').forEach(function (f) {
     res.innerHTML = '<small>' + (he ? 'הפקדות עד גיל 18, בערך' : 'الإيداعات حتى سن 18، تقريبًا') + '</small><b class="csum">' + nis(sum) + '</b><p>' + (he ? 'עד היום הופקדו בערך ' : 'أُودع حتى اليوم تقريبًا ') + nis(soFar) + '.</p><ol>' + L.map(function (x) { return '<li class="' + (x[0] <= now ? 'past' : '') + '"><time>' + d(x[0]) + '</time><span>' + x[1] + '</span>' + (x[2] ? '<b>' + nis(x[2]) + '</b>' : '') + '</li>'; }).join('') + '</ol><p class="mute">' + (he ? 'לפי הסכום של 2026 לכל החודשים, מינואר 2017. בשנים קודמות הסכום היה שונה. בלי רווחים ובלי ניכוי מס. הסכום המדויק אצל הבנק או קופת הגמל.' : 'بحسب مبلغ 2026 لكل الأشهر، من كانون الثاني 2017. في السنوات السابقة كان المبلغ مختلفًا. دون أرباح ودون خصم ضريبة. المبلغ الدقيق لدى البنك أو صندوق التوفير.') + '</p>';
   });
 });
-(function () {
-  var f = document.getElementById('split'); if (!f) return;
-  f.addEventListener('input', function () { var s = +f.querySelector('#sf').value, p = Math.min(100, +f.querySelector('#sp').value), o = f.querySelector('#split-out'); o.hidden = !(s > 0 && p > 0); if (!o.hidden) o.innerHTML = '<small>החלק שלכם</small><b>' + Math.round(s * p / 100).toLocaleString('he-IL') + ' ש״ח</b><span>למשרד: ' + Math.round(s * (100 - p) / 100).toLocaleString('he-IL') + ' ש״ח. לפני מע״מ ומס.</span>'; });
-})();
 // Menu toggle + intake questionnaire that hands off to WhatsApp (nothing is stored on the site).
 (function () {
-  var btn = document.querySelector('.menu-btn'), nav = document.querySelector('nav.main');
-  if (btn && nav) btn.addEventListener('click', function () {
-    var open = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', open);
+  var btn = document.querySelector('.menu-btn'), nav = document.querySelector('nav.main'), drops = [].slice.call(document.querySelectorAll('header .drop'));
+  var narrow = function () { return btn && getComputedStyle(btn).display !== 'none'; };
+  var shut = function (keep) { drops.forEach(function (d) { if (d !== keep) d.open = false; }); };
+  window.closeMenus = function () { shut(); if (nav) nav.classList.remove('open'); if (btn) btn.setAttribute('aria-expanded', false); };
+  if (btn && nav) btn.addEventListener('click', function () { var open = !nav.classList.contains('open'); closeMenus(); nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); });
+  drops.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) { shut(d); if (narrow() && d.classList.contains('lang')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); } } }); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('header.site') || e.target.closest('.menu a, nav.main > a')) closeMenus(); });
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; var o = drops.filter(function (d) { return d.open; })[0]; closeMenus(); if (o) o.querySelector('summary').focus(); });
+
+  var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
+  tabs.forEach(function (t, i) {
+    var pick = function (x) { tabs.forEach(function (y) { var on = y === x; y.setAttribute('aria-selected', on); y.tabIndex = on ? 0 : -1; document.getElementById(y.getAttribute('aria-controls')).hidden = !on; }); };
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) { var k = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!k) return; if (document.documentElement.dir !== 'rtl') k = -k; var x = tabs[(i + k + tabs.length) % tabs.length]; pick(x); x.focus(); });
   });
 
   var root = document.getElementById('intake');
@@ -50,7 +57,7 @@ document.querySelectorAll('[data-child]').forEach(function (f) {
 
     if (!state.area) {
       root.appendChild(el('p', { class: 'q' }, C.t.pickArea));
-      var o = el('div', { class: 'opts' });
+      var o = el('div', { class: 'opts pick2' });
       Object.keys(C.areas).forEach(function (k) {
         var b = el('button', { type: 'button' }, C.areas[k].label);
         b.onclick = function () { state.area = k; state.answers = []; render(); };

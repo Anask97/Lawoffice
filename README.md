@@ -14,7 +14,7 @@
 `assets/portal.js` is inlined into the Hebrew home page: service forms, an instant rule-based answer, a partly blurred AI preview, demo payment, lawyer review and case tracking.
 The page shows only the opening of a draft; the blurred lines are filler. The pilot has no server, so the stored case still holds the full draft. A production server must withhold it until a lawyer approves.
 The lawyer desk edits drafts, sends a fee with itemised expenses, sets fixed prices (shown only inside a case, never on the public site), and records the recommendation for a medical committee.
-Fees in disability claims are capped by law, so the committee service accepts only an opening fee, up to `CAP.board`. Check the amount every January.
+Fees in disability claims are capped by law, so the committee service accepts only an opening fee, up to `CAP`. Check the amount every January.
 In the Claude preview, cases live in the preview database and drafts come from Claude. On any other host, cases stay in the visitor's browser and no AI draft is made.
 Not for real clients or real medical documents yet: there is no login separating clients from the office, and payment is a demonstration button. Production needs a server with accounts, storage, an AI key and a clearing provider.
 
@@ -33,7 +33,9 @@ Money check (`RATE` and `money()` in `assets/portal.js`): estimates severance, n
 - The company form follows the screens of the Registrar's online form. Its registration fee in `DEFAULTS.company` and on `open-company.html` is for 2026; check it, and `VAT`, every January.
 - Prices are shown only inside a case. The Bar's advertising rules do not allow a reference to fees in public text offering a service.
 - Uploaded files are kept in the preview's asset store, or in the visitor's browser elsewhere. Sample files only: the pilot has no login that separates clients from each other.
-- `src/pages.mjs`: Hebrew pages for opening a company, partner lawyers and successes. `src/wins.mjs`: the successes. While the list is empty the page is not linked publicly and is marked noindex. Add only real cases with the client's written consent.
+- `src/pages.mjs`: Hebrew pages for opening a company, careers and partner lawyers (`ROLES`: the office confirms which roles are open), and successes. `src/wins.mjs`: the successes. While the list is empty the page is not linked publicly and is marked noindex. Add only real cases with the client's written consent.
 - Partner lawyers: the office checks the licence by hand. Fees are shared only between lawyers and only by express agreement (Bar Association Law s. 58, ethics rule 30); the rules set no percentage.
 - Team portraits: add `assets/img/team-munir.jpg` and `assets/img/team-anas.jpg` and rebuild; the initials are replaced. The office was founded in 1997, so texts say "since 1997" and need no yearly update.
 - `src/aviation.mjs`: flights and aviation, in five languages. Passenger rights come from the 2012 Aviation Services Law; recheck when it changes.
+- `src/shell.mjs`: menu groups, home page tiles and the office gallery. The office pictures are design renderings and must keep their note until real photos replace them.
+- `src/practice.mjs`: torts, medical malpractice, insolvency and the National Insurance benefits list, checked in December 2026. `INSOL` in `assets/plans.js` and the same figure in `src/practice.mjs` are the 2026 insolvency threshold; check them every January.

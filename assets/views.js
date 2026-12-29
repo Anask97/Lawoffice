@@ -31,10 +31,10 @@ function docs(c, by) {
 
 /* shared pieces */
 const app = $('#app'), homeEl = $('#home');
-const SHOT = { pay: 'calc', work: 'talk', letter: 'write', board: 'medical', ask: 'laptop', company: 'tower', biz: 'business', check: 'room', rent: 'keys', sale: 'house', aff: 'hero', child: 'grow', will: 'pen', heir: 'land', trans: 'about', debt: 'bills', lawyer: 'lawyer', review: 'room', refer: 'business' };
+const SHOT = { pay: 'calc', work: 'talk', letter: 'write', board: 'medical', ask: 'laptop', company: 'tower', biz: 'business', check: 'room', rent: 'keys', sale: 'house', aff: 'hero', child: 'grow', will: 'pen', heir: 'land', trans: 'about', debt: 'calc', nii: 'clinic', injury: 'road', insol: 'bills', job: 'careers', lawyer: 'lawyer', review: 'room', refer: 'business' };
 const fmt = (t) => new Date(t).toLocaleDateString('he-IL', { day: 'numeric', month: 'long' }) + ', ' + new Date(t).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
 const isPro = (c) => svc(c.service).pro;
-const stText = (c) => (isPro(c) ? { sent: c.service === 'lawyer' ? 'המשרד בודק את הרישיון' : 'אצל עורך הדין המנוסה', done: c.service === 'lawyer' ? 'הצטרפתם' : 'ההערות מוכנות' }[c.status] : c.status === 'sent' && svc(c.service).call ? 'המשרד יתקשר אליכם' : '') || ST[c.status][1];
+const stText = (c) => (c.service === 'job' ? { sent: 'המשרד קורא את הפנייה', done: 'נתקשר לקבוע שיחה', closed: 'הפנייה נסגרה' }[c.status] : isPro(c) ? { sent: c.service === 'lawyer' ? 'המשרד בודק את הרישיון' : 'אצל עורך הדין המנוסה', done: c.service === 'lawyer' ? 'הצטרפתם' : 'ההערות מוכנות' }[c.status] : c.status === 'sent' && svc(c.service).call ? 'המשרד יתקשר אליכם' : '') || ST[c.status][1];
 const PROST = ['נשלח', 'אצל המשרד', 'מוכן'];
 const track = (c) => { const p = isPro(c), at = p ? (['done', 'closed'].includes(c.status) ? 2 : 1) : ST[c.status][0]; return `<ol class="track t${(p ? PROST : STEPS).length}">${(p ? PROST : STEPS).map((s, i) => `<li class="${i < at || c.status === 'done' ? 'past' : i === at ? 'now' : ''}">${s}</li>`).join('')}</ol>`; };
 const tile = (s) => `<a class="tile" href="#new-${s.id}"><img src="assets/img/${SHOT[s.id]}.jpg" alt="" loading="lazy"><b>${s.t}</b><span>${s.d}</span></a>`;
@@ -44,6 +44,7 @@ function now(c) {
   if (c.status === 'info') return ['המשרד שאל אתכם שאלה', 'ענו בהודעה, ועורך הדין ימשיך.', 1, 'למענה', 'msgs'];
   if (c.status === 'preview') return ['התצוגה המקדימה מוכנה', 'בדקו שהפרטים נכונים, ושלחו לעורך דין.', 1, 'לתצוגה המקדימה', 'now'];
   if (c.status === 'pay') return ['נשאר לשלם', 'אחרי התשלום עורך הדין מתחיל לעבוד.', 1, 'לתשלום', 'now'];
+  if (c.status === 'done' && s.id === 'job') return ['המשרד רוצה לדבר איתכם', 'נתקשר לטלפון שמסרתם.'];
   if (c.status === 'done') return s.id === 'lawyer' ? ['הצטרפתם לשותפי המשרד', 'עכשיו אפשר לשלוח עבודה לבדיקה או להביא תיק.', 1, 'לאזור השותפים', 'now'] : ['המסמך מוכן', 'עורך הדין אישר אותו. אפשר להוריד.', 1, 'למסמך', 'now'];
   if (n) return [n === 1 ? 'חסר מסמך אחד' : `חסרים ${n} מסמכים`, 'צלמו והעלו אותם, כדי שלא נתעכב.', 1, 'להעלאה', 'docs'];
   return { drafting: ['מכינים את המסמך', 'זה לוקח רגע. אפשר להשאיר את הדף פתוח.'], sent: s.call ? ['המשרד יתקשר אליכם', 'נעבור יחד על הפרטים ונסגור את התשלום.'] : s.pro ? ['המשרד בודק', 'התשובה תופיע כאן.'] : ['המשרד מכין הצעת מחיר', 'אין חיוב לפני שתאשרו.'], closed: ['התיק נסגר', 'אפשר לכתוב למשרד בכל שאלה.'] }[c.status] || ['עורך הדין עובד על התיק', 'אין מה לעשות עכשיו. נעדכן כאן.'];
@@ -84,17 +85,17 @@ const PRIVACY = '<details class="priv"><summary>מה קורה עם הפרטים 
 const verified = () => cases.some((c) => c.service === 'lawyer' && c.status === 'done');
 function vNew(id) {
   const s = svc(id); if (!s) return vMissing();
-  if (s.pro && id !== 'lawyer' && !verified()) return vPro();
+  if (s.pro && id !== 'lawyer' && id !== 'job' && !verified()) return vPro();
   if (!form || form.id !== id) { let v = {}; try { v = JSON.parse(localStorage.getItem(dkey(id))) || {}; } catch {} form = { id, step: 0, top: 0, v, files: [] }; }
   const P = stepsOf(s), n = P.length, last = form.step >= n, p = P[form.step], need = NEED[id] || [];
   form.top = Math.max(form.top || 0, form.step);
   const names = [...P.map((x) => x.t), 'בדיקה ושליחה'];
-  return `<a class="backlink" href="${s.pro ? '#pro' : form.edit ? '#case-' + form.edit : '#services'}">${s.pro ? 'עורכי דין שותפים' : form.edit ? 'חזרה לתיק' : 'כל השירותים'}</a><div class="fill"><aside class="path"><h1>${s.t}</h1><p>${s.d}</p>
+  return `<a class="backlink" href="${id === 'job' ? 'careers.html' : s.pro ? '#pro' : form.edit ? '#case-' + form.edit : '#services'}">${id === 'job' ? 'קריירה' : s.pro ? 'עורכי דין שותפים' : form.edit ? 'חזרה לתיק' : 'כל השירותים'}</a><div class="fill"><aside class="path"><h1>${s.t}</h1><p>${s.d}</p>
   <div class="prog" role="img" aria-label="שלב ${form.step + 1} מתוך ${n + 1}">${names.map((_, i) => `<i class="${i <= form.step ? 'on' : ''}"></i>`).join('')}</div>
   <ol>${names.map((t, i) => `<li class="${i < form.step ? 'past' : i === form.step ? 'now' : ''}">${i !== form.step && i <= form.top ? `<button type="button" data-act="goto" data-i="${i}">${t}</button>` : `<span${i === form.step ? ' aria-current="step"' : ''}>${t}</span>`}</li>`).join('')}</ol>
   ${need.length ? `<details class="prep"${innerWidth > 1020 ? ' open' : ''}><summary>מה כדאי להכין</summary><ul>${need.map(([t, r]) => `<li>${t}${r ? '' : ', אם יש'}</li>`).join('')}</ul><p>אפשר להעלות גם אחר כך, בתיק.</p></details>` : ''}</aside>
   <form class="form card" data-act="step"><div class="stephead"><small>שלב ${form.step + 1} מתוך ${n + 1}</small><h2>${last ? 'בדיקה ושליחה' : p.t}</h2><p>${last ? 'עברו על הפרטים. אפשר לתקן כל חלק.' : p.hint}</p></div>
-  ${last ? `<div class="review">${details({ service: id, data: form.v }, 1)}</div>${form.files.length ? `<p>יצורפו לתיק ${form.files.length} קבצים.</p>` : ''}${id === 'lawyer' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני עורך דין עם רישיון בתוקף, ומאשר למשרד לבדוק זאת מול לשכת עורכי הדין.</span></label>' : `<label class="agree"><input type="checkbox" id="agree" required><span>ברור לי שאין למסמך תוקף לפני בדיקה ואישור של עורך דין.</span></label><label class="agree"><input type="checkbox" id="useai"><span>אני מסכים שהפרטים שמסרתי, כולל צילומים ומידע רפואי, יישלחו ל־AI כדי להכין טיוטה. בלי סימון, עורך דין יכין אותה בעצמו.</span></label>`}${PRIVACY}` : p.fields.map((f) => fieldHtml(f, form.v)).join('')}
+  ${last ? `<div class="review">${details({ service: id, data: form.v }, 1)}</div>${form.files.length ? `<p>יצורפו לתיק ${form.files.length} קבצים.</p>` : ''}${id === 'lawyer' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני עורך דין עם רישיון בתוקף, ומאשר למשרד לבדוק זאת מול לשכת עורכי הדין.</span></label>' : id === 'job' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני מאשר למשרד לשמור את הפרטים כדי לטפל במועמדות שלי.</span></label>' : `<label class="agree"><input type="checkbox" id="agree" required><span>ברור לי שאין למסמך תוקף לפני בדיקה ואישור של עורך דין.</span></label><label class="agree"><input type="checkbox" id="useai"><span>אני מסכים שהפרטים שמסרתי, כולל צילומים ומידע רפואי, יישלחו ל־AI כדי להכין טיוטה. בלי סימון, עורך דין יכין אותה בעצמו.</span></label>`}${PRIVACY}` : p.fields.map((f) => fieldHtml(f, form.v)).join('')}
   <p class="err" role="alert"></p><div class="row"><button class="btn red">${last ? (s.pro ? 'שליחה למשרד' : form.edit ? 'שמירה ועדכון התיק' : 'פתיחת התיק ותצוגה מקדימה') : 'המשך'}</button>${form.step ? '<button type="button" class="btn ghost" data-act="prev">חזרה</button>' : ''}<small class="saved">${form.edit ? '' : 'נשמר בדפדפן הזה. אפשר לעצור ולחזור.'}</small></div></form></div>`;
 }
 function collect(f, final) {
@@ -136,7 +137,7 @@ function preview(c, s) {
 }
 const recView = (c) => (c.rec ? `<div class="rec"><small>ההמלצה של עורך הדין</small><h2>${esc(c.rec.t)}</h2>${c.rec.note ? `<p>${esc(c.rec.note)}</p>` : ''}${c.rec.call ? `<p><b>שיחת ייעוץ: ${fmt(new Date(c.rec.call))}</b></p>` : ''}</div>` : '');
 // Representation at National Insurance: https://www.btl.gov.il/Pages/MeyatzegGimlaot.aspx (lawyer's smart card, client's consent)
-const NII = ['board', 'child'], NII_ST = ['עוד לא התחיל', 'נשלח ללקוח לחתימה', 'נחתם אצל הלקוח', 'שודר לביטוח הלאומי, אישור עד 48 שעות', 'אושר, אפשר לראות את התיק'];
+const NII = ['board', 'child', 'nii'], NII_ST = ['עוד לא התחיל', 'נשלח ללקוח לחתימה', 'נחתם אצל הלקוח', 'שודר לביטוח הלאומי, אישור עד 48 שעות', 'אושר, אפשר לראות את התיק'];
 const intl = (t) => String(t || '').replace(/\D/g, '').replace(/^0/, '972');
 const niiText = (c) => `שלום ${c.data.name}, כאן משרד עו״ד מוניר כבהא. כדי שנוכל לבדוק את התיק שלכם בביטוח הלאומי צריך ייפוי כוח וויתור סודיות. הטופס מצורף כאן. קראו אותו, חתמו בעט ליד כל סימון, ושלחו צילום ברור. אפשר גם לחתום במשרד. אל תשלחו לנו סיסמה או קוד כניסה, אנחנו לא צריכים אותם.`;
 const niiDesk = (c) => (!NII.includes(c.service) || ['drafting', 'done', 'closed'].includes(c.status) ? '' : `<section class="nii"><h2>הרשאה לביטוח הלאומי</h2><p><b>${NII_ST[c.nii || 0]}</b></p>${[
@@ -165,11 +166,12 @@ function vCase(id) {
   const main = c.status === 'preview' ? preview(c, s)
     : c.status === 'sent' && !s.pro ? `<div class="paybox"><h2>${s.call ? 'הבקשה אצל המשרד' : 'הבקשה אצל עורך הדין'}</h2><p>${s.call ? 'נתקשר לטלפון שמסרתם, נעבור על הפרטים, ונשלם יחד את האגרה בזמן ההגשה.' : 'המשרד קורא את הפרטים ושולח לכאן הצעת מחיר. אין חיוב לפני שתאשרו.'}</p>${c.quote ? payRows(c) + '<p class="mute">זה הסכום הצפוי. הוא סופי רק אחרי השיחה.</p>' : ''}</div>`
     : c.status === 'done' && s.id === 'lawyer' ? '<div class="row"><a class="btn red" href="#pro">לאזור השותפים</a></div>'
+    : c.status === 'done' && s.id === 'job' ? ''
     : c.status === 'done' ? `${DONE[c.service] ? `<p class="warn">${DONE[c.service]}</p>` : ''}<div class="doc">${HEADER}<p class="ok">עורך הדין בדק ואישר ב־${fmt(c.approved)}</p><pre>${esc(c.draft)}</pre></div><div class="row"><button class="btn red" data-act="dl">הורדת המסמך</button></div>`
     : c.status === 'pay' ? `<div class="paybox"><h2>אחרי התשלום עורך דין מתחיל לעבוד</h2>${payRows(c)}${CAP[c.service] ? '<p>בתביעות נכות החוק מגביל את שכר הטרחה. עכשיו משלמים רק פתיחת תיק, והיתרה תלויה בקצבה שתאושר. ההכנה והליווי לוועדה כלולים. אפשר גם לקבל הכנה בחינם במרכזי ״יד מכוונת״ של הביטוח הלאומי, 2496*.</p>' : ''}<button class="btn red" data-act="paid">תשלום בהדגמה</button><p class="mute">הסליקה עוד לא מחוברת. הכפתור לא מחייב כסף.</p></div>` : '';
   const T = [['now', 'מצב התיק', ''], ['docs', 'מסמכים', n ? (n === 1 ? 'חסר אחד' : `${n} חסרים`) : (c.files || []).length || ''], ['msgs', 'הודעות', c.status === 'info' ? 'חדש' : c.msgs.length || ''], ['info', 'הפרטים שמסרתי', '']];
   const can = ['preview', 'sent'].includes(c.status);
-  return `${bar(s.pro ? 'pro' : 'my')}<a class="backlink" href="#${s.pro ? 'pro' : 'my'}">${s.pro ? 'אזור השותפים' : 'כל התיקים'}</a><h1>${s.t}</h1><p class="sub">${stText(c)}</p>${track(c)}
+  return `${bar(s.pro ? 'pro' : 'my')}<a class="backlink" href="#${s.pro ? 'pro' : 'my'}">${s.id === 'job' ? 'הפניות שלי' : s.pro ? 'אזור השותפים' : 'כל התיקים'}</a><h1>${s.t}</h1><p class="sub">${stText(c)}</p>${track(c)}
   <div class="nowbox ${x[2] ? 'you' : ''}"><small>${x[2] ? 'התור שלכם' : 'אצל המשרד'}</small><b>${x[0]}</b><p>${x[1]}</p>${x[2] && x[4] !== 'now' ? `<button class="btn red" data-act="tab" data-t="${x[4]}">${x[3]}</button>` : ''}</div>
   <div class="casetabs">${T.map(([k, t, b]) => `<button data-act="tab" data-t="${k}" aria-pressed="${tab === k}">${t}${b ? ` <i>${b}</i>` : ''}</button>`).join('')}</div>
   <div data-pane="now"${tab === 'now' ? '' : ' hidden'}>${moneyView(c)}${c.money && can ? '<div class="row"><button class="btn ghost" data-act="edit">הוספת נתונים ועדכון החישוב</button></div>' : ''}${main}${taskView(c)}${recView(c)}${niiClient(c)}
@@ -184,7 +186,7 @@ function vPro() {
   const mine = cases.filter(isPro), ok = verified(), wait = mine.some((c) => c.service === 'lawyer' && c.status !== 'done' && c.status !== 'closed');
   return `${bar('pro')}<div class="mytop"><div><h1>עורכי דין שותפים</h1><p class="sub">${ok ? 'שלחו עבודה לבדיקה, או הביאו תיק ונטפל בו יחד.' : wait ? 'הבקשה התקבלה. המשרד בודק את מספר הרישיון, ואז האזור נפתח.' : 'לעורכי דין שרוצים עין מנוסה על העבודה, או שותף לתיק גדול.'}</p></div>${ok || wait ? '' : '<a class="btn red" href="#new-lawyer">הצטרפות עם מספר רישיון</a>'}</div>
   <div class="tiles">${ok ? ['review', 'refer'].map((i) => tile(svc(i))).join('') : [['review', 'בדיקה והערות', 'מעלים מסמך בלי פרטים מזהים, ומקבלים הערות בכתב.'], ['refer', 'להביא תיק', 'קובעים בכתב מי עושה מה ואיך מתחלקים בשכר הטרחה.'], ['lawyer', 'לקבל תיקים', 'המשרד מציע תיקים לפי התחומים שסימנתם.']].map(([i, t, d]) => `<div class="tile"><img src="assets/img/${SHOT[i]}.jpg" alt=""><b>${t}</b><span>${d}</span></div>`).join('')}</div>
-  ${mine.length ? `<section><h2>הבקשות שלי</h2><div class="ccards">${mine.map(caseCard).join('')}</div></section>` : ''}<p class="row"><a class="btn ghost" href="lawyers.html">המדריך לעורכי דין</a></p>`;
+  ${mine.length ? `<section><h2>הבקשות שלי</h2><div class="ccards">${mine.map(caseCard).join('')}</div></section>` : ''}<p class="row"><a class="btn ghost" href="careers.html#partners">המדריך לעורכי דין</a></p>`;
 }
 
 /* office */
@@ -195,6 +197,7 @@ function vDeskCase(id) {
   const c = cases.find((x) => x.id === id); if (!c) return vMissing();
   const s = svc(c.service), busy = c.status === 'drafting', open = !['done', 'closed'].includes(c.status), q = c.quote || priceOf(s.id) || {};
   const head = `${bar('desk')}<a class="backlink" href="#desk">כל התיקים</a><h1>${esc(c.data.name)}: ${s.t}</h1>${track(c)}`;
+  if (s.id === 'job') return `${head}<div class="desk"><div>${details(c)}${docs(c, 'office')}</div><aside class="side">${open ? '<button class="btn red" data-act="verify">מתאים, להזמין לשיחה</button><button class="btn ghost" data-act="close">לא מתאים</button>' : ''}</aside></div>${msgs(c, 'office')}`;
   if (s.id === 'lawyer') return `${head}<div class="desk"><div>${details(c)}${docs(c, 'office')}</div><aside class="side"><section><h2>אימות הרישיון</h2><p>חפשו את השם ומספר הרישיון באתר לשכת עורכי הדין, והתקשרו למספר שמופיע שם ולא למספר שבטופס.</p><a class="btn ghost" href="https://www.israelbar.org.il/" target="_blank" rel="noopener">אתר לשכת עורכי הדין</a></section>${open ? '<button class="btn red" data-act="verify">הרישיון נבדק, לאשר הצטרפות</button><button class="btn ghost" data-act="close">דחייה</button>' : ''}</aside></div>${msgs(c, 'office')}`;
   return `${head}<div class="desk"><div>
     ${c.aiError ? `<p class="warn">${esc(c.aiError)}</p>` : ''}
@@ -213,7 +216,7 @@ function vDeskCase(id) {
     ${['paid', 'review', 'info'].includes(c.status) ? `<form data-act="approve" class="inline"><label class="agree"><input type="checkbox" id="read" required><span>קראתי, תיקנתי ואני מאשר את המסמך כעורך הדין המטפל.</span></label><button class="btn red">אישור ומסירה ${s.pro ? 'לעורך הדין' : 'ללקוח'}</button></form>` : ''}${open && !busy ? '<button class="btn ghost" data-act="close">סגירה בלי מסמך</button>' : ''}
   </aside></div>${msgs(c, 'office')}`;
 }
-const vServices = () => `<h1>במה נתחיל?</h1><p class="sub">ממלאים, רואים תצוגה מקדימה, ורק אז מחליטים אם לשלוח לעורך דין.</p>${CATS.map(([t, ids]) => `<section><h2>${t}</h2><div class="tiles">${ids.map((i) => tile(svc(i))).join('')}</div></section>`).join('')}`;
+const vServices = () => `<h1>במה נתחיל?</h1><p class="sub">ממלאים, רואים תצוגה מקדימה, ורק אז מחליטים אם לשלוח לעורך דין.</p>${`<div class="tiles">${CATS.map(([t, ids]) => `<section class="scat"><img src="assets/img/${SHOT[ids[0]]}.jpg" alt="" loading="lazy"><h2>${t}</h2><ul>${ids.map((i) => `<li><a href="#new-${i}">${svc(i).t}</a></li>`).join('')}</ul></section>`).join('')}</div>`}`;
 
 let last = '';
 function route(keep) {
@@ -222,7 +225,7 @@ function route(keep) {
   const fn = map[v]; homeEl.hidden = !!fn; app.hidden = !fn;
   if (fn) { app.innerHTML = `<div class="wrap">${fn()}</div>`; hydrate(); if (!keep && h !== last) scrollTo(0, 0); }
   else if (!keep && h) document.getElementById(h)?.scrollIntoView();
-  last = h; document.querySelector('nav.main')?.classList.remove('open');
+  last = h; window.closeMenus?.();
 }
 // Another update must not wipe what someone is typing.
 function refresh() {

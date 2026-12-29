@@ -18,10 +18,6 @@ export const OFFICE_INTL = {
   ],
 };
 
-const SLUGS = [['work-accidents', 'road-accidents', 'national-insurance', 'insurance-claims', 'labor-law'], ['notary', 'rental-contracts', 'inheritance-land'], ['business', 'company-disputes', 'import-trade', 'aviation']];
-const groups = (a, b, c) => [a, b, c].map((h, i) => ({ h, slugs: SLUGS[i], photo: ['work', 'keys', 'business'][i] }));
-const F = ['work-accidents', 'national-insurance', 'notary', 'notary', 'rental-contracts', 'company-disputes', 'import-trade', 'inheritance-land'];
-const finder = (...t) => t.map((x, i) => [x, F[i]]);
 
 export const UI_INTL = {
   he: {
@@ -30,9 +26,7 @@ export const UI_INTL = {
     h1: 'עורכי דין ונוטריון בברטעה מאז 1997',
     lead: 'תאונות וביטוח לאומי, חוזים ונוטריון, עסקים ויבוא. מדברים איתכם בעברית, ערבית, אנגלית, גרמנית וטורקית.',
     ctaCheck: 'ספרו לנו מה קרה',
-    finderH: 'עם מה אפשר לעזור?',
-    finder: finder('נפגעתי בעבודה או בדרכים', 'הביטוח הלאומי דחה אותי', 'צריך תרגום או אישור נוטריוני', 'מסמך לחו״ל או ללימודים', 'חוזה שכירות', 'סכסוך עם שותף', 'בעיה עם ספק מחו״ל', 'ירושה, צוואה או קרקע'),
-    groups: groups('כשנפגעתם', 'מסמכים, בית ומשפחה', 'עסקים וחברות'),
+    
     areasH: 'במה המשרד מטפל', areasP: 'תאונה אחת יכולה לפתוח יותר מתביעה אחת, וחוזה אחד טוב יכול למנוע את כולן. אנחנו בודקים את התמונה המלאה.',
     childCta: 'איך מושכים את הכסף',
     aboutTicks: ['ייצוג בוועדות הרפואיות של הביטוח הלאומי', 'ייצוג בבית הדין לעבודה ובבתי המשפט האזרחיים', 'שירותי נוטריון במשרד', 'עברית, ערבית, אנגלית, גרמנית וטורקית'],
@@ -44,9 +38,7 @@ export const UI_INTL = {
     h1: 'محامون وكاتب عدل في برطعة منذ عام 1997',
     lead: 'حوادث وتأمين وطني، عقود وكاتب عدل، شركات واستيراد. نتحدّث معكم بالعربية والعبرية والإنجليزية والألمانية والتركية.',
     ctaCheck: 'احكِ لنا ما حدث',
-    finderH: 'بماذا يمكننا أن نساعد؟',
-    finder: finder('أُصبت في العمل أو في حادث طرق', 'التأمين الوطني رفض طلبي', 'أحتاج ترجمة أو تصديق كاتب عدل', 'مستند للخارج أو للدراسة', 'عقد إيجار', 'خلاف مع شريك', 'مشكلة مع مورّد من الخارج', 'ميراث أو وصية أو أرض'),
-    groups: groups('حين تُصاب', 'مستندات، بيت وعائلة', 'مصالح وشركات'),
+    
     areasH: 'ما الذي يعالجه المكتب', areasP: 'حادث واحد قد يفتح أكثر من مطالبة، وعقد واحد جيد قد يمنعها كلها. نحن نفحص الصورة كاملة.',
     childCta: 'كيف نسحب المال',
     aboutTicks: ['تمثيل أمام اللجان الطبية في التأمين الوطني', 'تمثيل في محكمة العمل والمحاكم المدنية', 'خدمات كاتب العدل داخل المكتب', 'العربية والعبرية والإنجليزية والألمانية والتركية'],
@@ -58,9 +50,7 @@ export const UI_INTL = {
     h1: 'Lawyers and notary in Barta’a since 1997',
     lead: 'Living abroad, doing business here or dealing with an Israeli authority? We handle it in English, German, Turkish, Arabic and Hebrew.',
     ctaCheck: 'Tell us what happened', ctaWa: 'Message us on WhatsApp',
-    finderH: 'What do you need help with?',
-    finder: finder('I was injured at work or on the road', 'National Insurance refused my claim', 'I need a notarized translation', 'A document for use abroad', 'A rental contract', 'A dispute with a partner', 'A problem with a supplier', 'Inheritance, a will or land'),
-    groups: groups('When you are injured', 'Documents, home and family', 'Business'),
+    
     areasH: 'What the office handles', areasP: 'One accident can lead to more than one claim, and one good contract can prevent all of them. We look at the full picture.',
     remoteH: 'Most matters start on your phone', remoteP: 'We tell you in advance when you do need to come in, for example to sign before the notary.',
     steps: [['Send the details', 'Answer a few questions here or write on WhatsApp.'], ['A lawyer replies', 'You hear what can be done and what the next step is.'], ['Send documents', 'Photograph them and send them to the office.'], ['We act and update you', 'We file, represent you and report at each stage.']],
@@ -82,9 +72,7 @@ export const UI_INTL = {
     h1: 'Rechtsanwälte und Notar in Barta’a seit 1997',
     lead: 'Sie leben in Deutschland und haben eine rechtliche Angelegenheit in Israel? Wir beraten Sie auf Deutsch, Englisch, Türkisch, Arabisch und Hebräisch.',
     ctaCheck: 'Anliegen schildern', ctaWa: 'Per WhatsApp schreiben',
-    finderH: 'Wobei brauchen Sie Hilfe?',
-    finder: finder('Unfall bei der Arbeit oder im Verkehr', 'Ablehnung der Sozialversicherung', 'Notariell bestätigte Übersetzung', 'Dokument für Deutschland oder ein Studium', 'Mietvertrag', 'Streit mit einem Partner', 'Problem mit einem Lieferanten', 'Erbe, Testament oder Grundstück'),
-    groups: groups('Nach einem Unfall', 'Dokumente, Haus und Familie', 'Unternehmen'),
+    
     areasH: 'Das übernimmt die Kanzlei', areasP: 'Aus einem Unfall können mehrere Ansprüche entstehen, und ein guter Vertrag kann viele Streitfälle verhindern. Wir prüfen das ganze Bild.',
     remoteH: 'Das meiste beginnt am Telefon', remoteP: 'Wir sagen Ihnen vorab, wann Sie persönlich kommen müssen, etwa zur Unterschrift beim Notar.',
     steps: [['Angaben senden', 'Beantworten Sie einige Fragen oder schreiben Sie per WhatsApp.'], ['Ein Anwalt antwortet', 'Sie erfahren, was möglich ist und was als Nächstes kommt.'], ['Unterlagen senden', 'Fotografieren Sie die Unterlagen und schicken Sie sie uns.'], ['Wir handeln und berichten', 'Wir reichen ein, vertreten Sie und informieren Sie laufend.']],
@@ -106,9 +94,7 @@ export const UI_INTL = {
     h1: '1997’den beri Barta’a’da avukat ve noter',
     lead: 'İsrail’de bir iş ortağınız, alacağınız veya resmi bir işleminiz mi var? Türkçe, İngilizce, Almanca, Arapça ve İbranice hizmet veriyoruz.',
     ctaCheck: 'Konunuzu anlatın', ctaWa: 'WhatsApp’tan yazın',
-    finderH: 'Hangi konuda yardıma ihtiyacınız var?',
-    finder: finder('İş veya trafik kazası geçirdim', 'Sosyal sigorta başvurum reddedildi', 'Noter onaylı çeviri', 'Yurt dışı veya eğitim için belge', 'Kira sözleşmesi', 'Ortağımla anlaşmazlık', 'Alıcı veya tedarikçi sorunu', 'Miras, vasiyet veya arazi'),
-    groups: groups('Kaza ve yaralanma', 'Belgeler, ev ve aile', 'Şirketler'),
+    
     areasH: 'Ofisin çalışma alanları', areasP: 'Tek bir kaza birden fazla talep doğurabilir, iyi bir sözleşme ise birçok davayı önleyebilir. Konunun tamamını inceliyoruz.',
     remoteH: 'Çoğu iş telefonunuzdan başlar', remoteP: 'Noter önünde imza gibi gelmeniz gereken durumları size önceden söyleriz.',
     steps: [['Bilgileri gönderin', 'Birkaç soruyu yanıtlayın veya WhatsApp’tan yazın.'], ['Avukat size döner', 'Neler yapılabileceğini ve sonraki adımı öğrenirsiniz.'], ['Belgeleri gönderin', 'Fotoğrafını çekip ofise iletin.'], ['İşlemi yürütürüz', 'Başvuruyu yapar, sizi temsil eder ve bilgi veririz.']],

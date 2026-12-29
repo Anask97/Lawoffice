@@ -4,7 +4,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { OFFICE, UI, AREAS, CHILD, CLIENT, PHOTOS, LANGS } from './site.mjs';
 import { GUIDES, GUIDE_UI } from './articles.mjs';
-import { homeTop, homeFollow, childCalc, childMore, pages, footLinks, audiences } from './pages.mjs';
+import { homeTop, homeTools, childCalc, childMore, pages, footLinks } from './pages.mjs';
+import { GROUPS, CHILD_LABEL, TILES, LEADS, T, GALLERY, ONLINE } from './shell.mjs';
+import { BENEFITS } from './practice.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Inlined so a page can never load without its design, whatever path it is served from.
@@ -12,7 +14,7 @@ const CSS = readFileSync(join(ROOT, 'assets/style.css'), 'utf8');
 const JS = readFileSync(join(ROOT, 'assets/app.js'), 'utf8');
 const part = (f) => readFileSync(join(ROOT, 'assets', f), 'utf8');
 const PORTAL = part('portal.js').replace('/*PLANS*/', () => part('plans.js')).replace('/*VIEWS*/', () => part('views.js'));
-const HE_ONLY = ['open-company.html', 'lawyers.html', 'successes.html'];
+const HE_ONLY = ['open-company.html', 'careers.html', 'successes.html'];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -21,7 +23,7 @@ const up = (lang) => (lang === 'he' ? '' : '../');
 const href = (lang, file) => (lang === 'he' ? '' : '../' + base(lang)) + file;
 const dirOf = (lang) => (lang === 'he' || lang === 'ar' ? 'rtl' : 'ltr');
 const wa = (text) => `https://wa.me/${OFFICE.wa}${text ? '?text=' + encodeURIComponent(text) : ''}`;
-const hasPage = (lang, file) => file === 'index.html' || (lang === 'he' && HE_ONLY.includes(file)) || (!!GUIDE_UI[lang] && (file === 'guides.html' || GUIDES.some((g) => g.slug + '.html' === file)))
+const hasPage = (lang, file) => ['index.html', 'office.html'].includes(file) || (lang === 'he' && HE_ONLY.includes(file)) || (!!GUIDE_UI[lang] && (file === 'guides.html' || GUIDES.some((g) => g.slug + '.html' === file)))
   || (file === 'child-savings.html' && !!CHILD[lang]) || (file === 'client-area.html' && !!CLIENT[lang])
   || AREAS.some((a) => a.slug + '.html' === file && a[lang].body);
 const area = (slug) => AREAS.find((a) => a.slug === slug);
@@ -63,17 +65,28 @@ ${seo}
 <a class="skip" href="#main">${UI[lang].skip}</a>`;
 }
 
+const areaLabel = (lang, slug) => (slug === 'child-savings' ? CHILD_LABEL[lang] : area(slug)[lang].label);
+// An area without its own page in this language leads to the short questionnaire.
+const areaHref = (lang, file, slug) => (hasPage(lang, slug + '.html') ? href(lang, slug + '.html') : (file === 'index.html' ? '' : href(lang, 'index.html')) + '#check');
+const areaGroups = (lang) => GROUPS.map((g) => ({ h: g.h[lang], slugs: g.slugs.filter((x) => x !== 'child-savings' || CHILD[lang]) }));
+const GLOBE = '<svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M3 12h18M12 3c3.500 3 3.500 15 0 18M12 3c-3.500 3-3.500 15 0 18"/></svg>';
 function header(lang, file) {
-  const u = UI[lang];
-  const navHref = (h) => (h.startsWith('#') ? (file === 'index.html' ? h : href(lang, 'index.html') + h) : href(lang, h));
-  const langs = LANGS.map((l) => `<a href="${href2(lang, l, hasPage(l, file) ? file : 'index.html')}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${UI[l].self}</a>`).join('');
+  const u = UI[lang], home = file === 'index.html' ? '' : href(lang, 'index.html');
+  const link = (h, t, attr = '') => `<li><a href="${h}"${attr}>${t}</a></li>`, here = (f) => (f === file ? ' aria-current="page"' : '');
+  const drop = (cls, label, body) => `<details class="drop ${cls}"><summary>${label}</summary><div class="menu">${body}</div></details>`;
+  const areas = drop('mega', T.areas[lang], areaGroups(lang).map((g) => `<div><b>${g.h}</b><ul>${g.slugs.map((x) => link(areaHref(lang, file, x), areaLabel(lang, x), here(x + '.html'))).join('')}</ul></div>`).join(''));
+  const online = lang === 'he' ? drop('', T.online.he, `<ul>${ONLINE.map(([h, t]) => link(`${home}#${h}`, t)).join('')}</ul>`) : '';
+  const guides = GUIDE_UI[lang] ? `<a href="${href(lang, 'guides.html')}"${here('guides.html')}>${GUIDE_UI[lang].nav}</a>` : '';
+  const office = lang === 'he' ? drop('', T.office.he, `<ul>${[['office.html', 'מי אנחנו'], ['office.html#faq', 'שאלות נפוצות'], ['careers.html', 'קריירה ושותפויות'], ['client-area.html', 'איך עובדים איתנו'], ['office.html#contact', 'יצירת קשר']].map(([h, t]) => link(h, t, here(h))).join('')}</ul>`) : `<a href="${href(lang, 'office.html')}"${here('office.html')}>${T.office[lang]}</a>`;
+  const langs = drop('lang', `${GLOBE}<span class="sr">${u.langLabel}: </span>${u.self}`, `<ul>${LANGS.map((l) => `<li><a href="${href2(lang, l, hasPage(l, file) ? file : 'index.html')}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${UI[l].self}</a></li>`).join('')}</ul>`);
   return `
-<div class="strip"><div class="wrap">${lang === 'he' ? audiences(file) : ''}<nav class="langs" aria-label="${u.langLabel}">${langs}</nav><a class="tel" href="tel:${OFFICE.phoneIntl}"><bdi dir="ltr">${OFFICE.phone}</bdi></a></div></div>
 <header class="site"><div class="wrap">
   <a class="logo" href="${href(lang, 'index.html')}">${mark}<span><b>${LOGO[lang][0]}</b><small>${LOGO[lang][1]}</small></span></a>
+  <nav class="main" id="nav" aria-label="${u.menu}">${areas}${online}${guides}${office}<a class="only-m" href="${href2(lang, 'he', 'index.html')}#my">${T.portal[lang]}</a></nav>
+  ${langs}
+  <a class="tel" href="tel:${OFFICE.phoneIntl}"><bdi dir="ltr">${OFFICE.phone}</bdi></a>
+  <a class="btn red portal-link" href="${href2(lang, 'he', 'index.html')}#my">${T.portal[lang]}</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">${u.menu}</button>
-  <nav class="main" id="nav" aria-label="${u.menu}">${[...u.nav.slice(0, -1), ...(GUIDE_UI[lang] ? [['guides.html', GUIDE_UI[lang].nav]] : []), u.nav.at(-1)].map(([h, t]) => `<a href="${navHref(h)}"${h === file ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
-  <a class="btn red portal-link" href="${href2(lang, 'he', 'index.html')}#my">${{ he: 'האזור האישי', ar: 'المنطقة الشخصية (بالعبرية)', en: 'Client portal (Hebrew)', de: 'Kundenportal (Hebräisch)', tr: 'Müşteri portalı (İbranice)' }[lang]}</a>
 </div></header>`;
 }
 const href2 = (from, to, file) => up(from) + base(to) + file;
@@ -89,14 +102,14 @@ const CONTACT = { he: ['טלפון ופקס', 'דוא״ל'], ar: ['هاتف وف
 const portrait = (lang, m) => !m.file ? '' : existsSync(`assets/img/${m.file}`) ? `<img class="face" src="${up(lang)}assets/img/${m.file}" alt="${m.name[lang]}" loading="lazy">` : `<span class="face" aria-hidden="true">${m.initial[lang]}</span>`;
 function footer(lang) {
   const u = UI[lang];
-  const areas = AREAS.map((a) => `<li>${a[lang].body ? `<a href="${href(lang, a.slug + '.html')}">${a[lang].label}</a>` : a[lang].label}</li>`).join('');
+  const areas = areaGroups(lang).flatMap((g) => g.slugs).map((x) => `<li><a href="${areaHref(lang, '', x)}">${areaLabel(lang, x)}</a></li>`).join('');
   return `
 <footer class="site"><div class="wrap">
   <div class="cols${lang === 'he' ? ' four' : ''}">
     <div><h2>${u.ctaBandH}</h2><p>${u.ctaBandP}</p>
       <div class="actions"><a class="btn light" href="${wa(u.intake.hello)}" target="_blank" rel="noopener">${u.ctaWa}</a><a class="btn line" href="tel:${OFFICE.phoneIntl}"><bdi dir="ltr">${OFFICE.phone}</bdi></a></div></div>
     <div><h3>${u.footAreas}</h3><ul class="two">${areas}</ul></div>
-    ${lang === 'he' ? footLinks : ''}<div><h3>${u.footContact}</h3><ul><li>${OFFICE.address[lang]}</li><li>${CONTACT[lang][0]}: <a href="tel:${OFFICE.phoneIntl}"><bdi dir="ltr">${OFFICE.phone}</bdi></a></li><li>WhatsApp: <a href="${wa()}" target="_blank" rel="noopener"><bdi dir="ltr">${OFFICE.mobile}</bdi></a></li><li>${CONTACT[lang][1]}: <a href="mailto:${OFFICE.email}"><bdi dir="ltr">${OFFICE.email}</bdi></a></li><li>${u.footHours}: ${OFFICE.hours[lang]}</li></ul></div>
+    ${lang === 'he' ? footLinks : ''}<div><h3>${u.footContact}</h3>${contactList(lang)}</div>
   </div>
   <img class="lockup" src="${up(lang)}assets/img/logo-white.svg" alt="MK Kabha Law Firm" loading="lazy"><p class="legal">© ${new Date().getFullYear()} ${OFFICE.name[lang]}. ${u.legal}</p>
 </div></footer>
@@ -106,51 +119,42 @@ function footer(lang) {
 `;
 }
 
+const contactList = (lang) => `<ul><li>${OFFICE.address[lang]}</li><li>${CONTACT[lang][0]}: <a href="tel:${OFFICE.phoneIntl}"><bdi dir="ltr">${OFFICE.phone}</bdi></a></li><li>WhatsApp: <a href="${wa()}" target="_blank" rel="noopener"><bdi dir="ltr">${OFFICE.mobile}</bdi></a></li><li>${CONTACT[lang][1]}: <a href="mailto:${OFFICE.email}"><bdi dir="ltr">${OFFICE.email}</bdi></a></li><li>${UI[lang].footHours}: ${OFFICE.hours[lang]}</li></ul>`;
+const gallery = (lang) => `<div class="gallery" tabindex="0" role="group" aria-label="${T.renderNote[lang]}">${GALLERY.map(([k, t]) => `<figure>${photo(lang, k)}<figcaption>${t[lang]} <small>(${T.render[lang]})</small></figcaption></figure>`).join('')}</div>`;
+const person = (lang, m) => `<div${m.file ? ' class="lead"' : ''}>${portrait(lang, m)}<h3>${m.name[lang]}</h3><p class="role">${m.role[lang]}</p><p>${m.bio[lang]}</p></div>`;
+const intake = (lang) => `<section id="check"><div class="wrap intake">
+  <div><h2>${UI[lang].checkH}</h2><p>${UI[lang].checkP}</p>${list(UI[lang].checkTicks)}</div>
+  <div class="box" id="intake" aria-live="polite"></div>
+</div></section>`;
+const mosaic = (lang) => `<div class="mosaic">${TILES.map(([x, p]) => (x === 'child-savings' && !CHILD[lang] ? ['company-disputes', 'business'] : [x, p])).map(([x, p]) => `<a href="${areaHref(lang, 'index.html', x)}">${photo(lang, p)}<span><b>${areaLabel(lang, x)}</b>${LEADS[x] ? `<small>${LEADS[x][lang]}</small>` : ''}</span></a>`).join('')}</div>`;
+
 function home(lang) {
-  const u = UI[lang];
-  const row = (slug) => {
-    const a = area(slug), inner = `<h4>${a[lang].label}</h4><p>${a[lang].short}</p>`;
-    return a[lang].body ? `<li><a href="${href(lang, slug + '.html')}">${inner}</a></li>` : `<li><div>${inner}</div></li>`;
-  };
-  const groups = u.groups.map((g, i) => `
-  <div class="group${i % 2 ? ' flip' : ''}">${photo(lang, g.photo)}<div><h3>${g.h}</h3><ul class="rows">${g.slugs.map(row).join('')}</ul></div></div>`).join('');
-  const finder = u.finder.map(([t, slug]) => `<a href="${hasPage(lang, slug + '.html') ? href(lang, slug + '.html') : '#check'}">${t}</a>`).join('');
+  const u = UI[lang], he = lang === 'he';
   const ld = { '@context': 'https://schema.org', '@type': 'LegalService', name: OFFICE.name[lang], telephone: OFFICE.phoneIntl, faxNumber: OFFICE.phoneIntl, email: OFFICE.email,
     address: { '@type': 'PostalAddress', addressLocality: OFFICE.address[lang], addressCountry: 'IL' }, areaServed: 'IL',
     knowsLanguage: LANGS, ...(OFFICE.domain ? { url: OFFICE.domain } : {}) };
   return head(lang, { title: ({ he: 'עורך דין ונוטריון בברטעה ובוואדי ערה | ', ar: 'محامٍ وكاتب عدل في برطعة ووادي عارة | ' }[lang] || '') + OFFICE.name[lang], desc: u.lead, file: 'index.html' }) + header(lang, 'index.html') + `
-<main id="main">${lang === 'he' ? '<div id="app" class="app" hidden></div><div id="home">' : ''}
-${lang === 'he' ? homeTop({ photo, wa }) : `<section class="hero"><div class="wrap"><div class="panel"><h1>${u.h1}</h1><p>${u.lead}</p>
-    <div class="actions"><a class="btn red" href="#check">${u.ctaCheck}</a><a class="btn ghost" href="${wa(u.intake.hello)}" target="_blank" rel="noopener">${u.ctaWa}</a></div></div>${photo(lang, 'hero', '', true)}</div>
-</section>
-<section class="finder"><div class="wrap"><h2>${u.finderH}</h2><div class="find">${finder}</div></div></section>`}
+<main id="main">${he ? '<div id="app" class="app" hidden></div><div id="home">' : ''}
+${he ? homeTop({ photo }) : `<section class="start">${photo(lang, 'office-hall', '', true)}<div class="wrap"><div class="lead"><h1>${u.h1}</h1><p>${u.lead}</p>
+    <div class="actions"><a class="btn light" href="#check">${u.ctaCheck}</a><a class="btn line" href="${wa(u.intake.hello)}" target="_blank" rel="noopener">${u.ctaWa}</a></div></div><small class="cap">${T.renderNote[lang]}</small></div></section>`}
+<section id="areas"><div class="wrap"><h2>${T.help[lang]}</h2>${mosaic(lang)}</div></section>
+${he ? homeTools() : ''}
+<section id="about"${he ? '' : ' class="stone"'}><div class="wrap"><div class="row-head"><h2>${u.aboutH}</h2><a class="btn ghost" href="${href(lang, 'office.html')}">${T.more[lang]}</a></div>
+  ${gallery(lang)}<div class="team">${OFFICE.team.filter((m) => m.file).map((m) => person(lang, m)).join('')}</div></div></section>
+${he ? '</div>' : intake(lang)}</main>
+${he ? '' : intakeData(lang)}
+<script type="application/ld+json">${json(ld)}</script>` + footer(lang).replace('</body>', he ? () => `<script>${PORTAL}</script></body>` : '</body>');
+}
 
-<section id="areas"><div class="wrap"><div class="sec-head"><h2>${u.areasH}</h2><p>${u.areasP}</p></div>${groups}</div></section>
-
-${CHILD[lang] ? `<section class="child"><div class="wrap split">${photo(lang, 'family')}<div><h2>${lang === 'he' ? 'כמה מחכה לילד בגיל 18?' : CHILD[lang].h1}</h2><p>${lang === 'he' ? 'המדינה מפקידה לכל ילד כסף בכל חודש. בדקו מתי אפשר למשוך וכמה הופקד.' : CHILD[lang].lead}</p>
-  ${childCalc(lang)}<p class="mute"><a href="${href(lang, 'child-savings.html')}">${lang === 'he' ? 'כל מה שצריך לדעת על החיסכון' : u.childCta}</a></p></div></div></section>` : ''}
-${lang === 'he' ? homeFollow : ''}
-
-${GUIDE_UI[lang] ? `<section class="guides"><div class="wrap"><div class="sec-head"><h2>${GUIDE_UI[lang].h1}</h2><p>${GUIDE_UI[lang].lead}</p></div>${guideCards(lang, GUIDES.slice(0, 3))}<p class="actions"><a class="btn ghost" href="${href(lang, 'guides.html')}">${GUIDE_UI[lang].all}</a></p></div></section>` : ''}
-
-${lang === 'he' ? '' : `<section id="remote"><div class="wrap"><div class="sec-head"><h2>${u.remoteH}</h2><p>${u.remoteP}</p></div>
-  <ol class="steps">${u.steps.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></div></section>`}
-
-<section id="about" class="stone"><div class="wrap split">
-  <div><h2>${u.aboutH}</h2><p>${u.aboutP}</p><p class="quote">${u.approach}</p>${list(u.aboutTicks)}</div>
-  <figure>${photo(lang, 'office')}<figcaption>${PHOTOS.office.note[lang]}</figcaption></figure>
-</div>
-<div class="wrap team">${OFFICE.team.map((m) => `<div${m.file ? ' class="lead"' : ''}>${portrait(lang, m)}<h3>${m.name[lang]}</h3><p class="role">${m.role[lang]}</p><p>${m.bio[lang]}</p></div>`).join('')}</div></section>
-
-${lang === 'he' ? '' : `<section id="check"><div class="wrap intake">
-  <div><h2>${u.checkH}</h2><p>${u.checkP}</p>${list(u.checkTicks)}</div>
-  <div class="box" id="intake" aria-live="polite"></div>
-</div></section>`}
-
-<section id="faq" class="stone"><div class="wrap"><div class="sec-head"><h2>${u.faqH}</h2></div>${faq(u.faq)}</div></section>
-${lang === 'he' ? '</div>' : ''}</main>
-${intakeData(lang)}
-<script type="application/ld+json">${json(ld)}</script>` + footer(lang).replace('</body>', lang === 'he' ? () => `<script>${PORTAL}</script></body>` : '</body>');
+const PRIVACY = { he: 'פרטיות', ar: 'الخصوصية', en: 'Privacy', de: 'Datenschutz', tr: 'Gizlilik' };
+function officePage(lang) {
+  const u = UI[lang];
+  return head(lang, { title: `${T.office[lang]} | ${OFFICE.name[lang]}`, desc: u.aboutP, file: 'office.html' }) + header(lang, 'office.html') + `
+<main id="main"><section><div class="wrap"><div class="split top"><div><h1>${u.aboutH}</h1><p>${u.aboutP}</p><p>${u.approach}</p></div>${list(u.aboutTicks)}</div>${gallery(lang)}</div></section>
+<section class="stone" id="team"><div class="wrap"><h2>${u.teamH || T.team[lang]}</h2><div class="team">${OFFICE.team.filter((m) => m.file).map((m) => person(lang, m)).join('')}</div><div class="team rest">${OFFICE.team.filter((m) => !m.file).map((m) => person(lang, m)).join('')}</div></div></section>
+<section><div class="wrap"><div class="sec-head"><h2>${u.remoteH}</h2><p>${u.remoteP}</p></div><ol class="steps">${u.steps.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></div></section>
+<section id="faq" class="stone"><div class="wrap split top"><div><h2>${u.faqH}</h2>${faq(u.faq)}</div><div class="box contact" id="contact"><h2>${u.footContact}</h2>${contactList(lang)}<h3>${PRIVACY[lang]}</h3><p class="mute">${u.intake.fine}</p></div></div></section>
+</main>` + footer(lang);
 }
 
 const guideCards = (lang, gs) => `<div class="gcards">${gs.map((g) => `<a href="${href(lang, g.slug + '.html')}">${photo(lang, g.photo)}<b>${g[lang].title}</b><span>${g[lang].desc}</span></a>`).join('')}</div>`;
@@ -171,20 +175,24 @@ const guidesPage = (lang) => head(lang, { title: `${GUIDE_UI[lang].h1} | ${OFFIC
 const subHero = (lang, key, h1, lead, actions) => `
 <section class="hero sub"><div class="wrap"><div class="panel"><h1>${h1}</h1><p>${lead}</p>${actions ? `<div class="actions">${actions}</div>` : ''}</div>${photo(lang, key, '', true)}</div></section>`;
 
-const FORM = { notary: 'trans', 'rental-contracts': 'rent', 'inheritance-land': 'heir', business: 'company', 'company-disputes': 'ask', 'import-trade': 'ask', aviation: 'ask', 'work-accidents': 'ask', 'road-accidents': 'ask', 'national-insurance': 'board', 'labor-law': 'pay', 'insurance-claims': 'ask' };
+const FORM = { notary: 'trans', 'rental-contracts': 'rent', 'inheritance-land': 'heir', business: 'company', 'company-disputes': 'ask', 'import-trade': 'ask', aviation: 'ask', 'work-accidents': 'injury', 'road-accidents': 'injury', torts: 'injury', 'medical-malpractice': 'injury', 'national-insurance': 'nii', insolvency: 'insol', 'labor-law': 'pay', 'insurance-claims': 'ask' };
+const benefits = (lang, form) => { const b = BENEFITS[lang]; return `<section class="stone benefits"><div class="wrap"><div class="sec-head"><h2>${b.h}</h2><p>${b.p}</p></div><div class="bgrid">${b.groups.map(([h, items]) => `<div><h3>${h}</h3>${items.map(([n, t]) => `<details><summary>${n}</summary><p>${t}</p></details>`).join('')}</div>`).join('')}</div><p class="actions"><a class="btn red" href="${form}">${b.cta}</a></p><p class="mute"><a href="${BENEFITS.src}" target="_blank" rel="noopener">${b.src}</a></p></div></section>`; };
 function areaPage(lang, a) {
   const u = UI[lang], c = a[lang], file = a.slug + '.html';
-  const body = c.body.map(([h, p]) => `<h2>${h}</h2>` + (Array.isArray(p) ? list(p) : `<p>${p}</p>`)).join('');
-  const related = AREAS.filter((x) => x.slug !== a.slug && x[lang].body).map((x) => `<a href="${href(lang, x.slug + '.html')}">${x[lang].label}</a>`).join('');
+  // The benefits section already lists what this area covers.
+  const body = (a.slug === 'national-insurance' && BENEFITS[lang] ? c.body.slice(1) : c.body).map(([h, p]) => `<h2>${h}</h2>` + (Array.isArray(p) ? list(p) : `<p>${p}</p>`)).join('');
+  const mates = GROUPS.find((g) => g.slugs.includes(a.slug)).slugs.filter((x) => x !== a.slug && hasPage(lang, x + '.html'));
+  const related = mates.map((x) => `<a href="${href(lang, x + '.html')}">${areaLabel(lang, x)}</a>`).join('');
+  const start = lang === 'he' && FORM[a.slug] ? 'index.html#new-' + FORM[a.slug] : '#intake';
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) };
   return head(lang, { title: `${c.label} | ${OFFICE.name[lang]}`, desc: c.short, file }) + header(lang, file) + `
 <main id="main">` + subHero(lang, a.photo, c.title, c.short,
-    `<a class="btn red" href="${lang === 'he' && FORM[a.slug] ? 'index.html#new-' + FORM[a.slug] : '#intake'}">${lang === 'he' && FORM[a.slug] ? 'למילוי הטופס' : u.ctaCheck}</a><a class="btn ghost" href="${wa(u.intake.hello + ' ' + c.label)}" target="_blank" rel="noopener">${u.ctaWa}</a>`) + `
+    `<a class="btn red" href="${start}">${lang === 'he' && FORM[a.slug] ? 'למילוי הטופס' : u.ctaCheck}</a><a class="btn ghost" href="${wa(u.intake.hello + ' ' + c.label)}" target="_blank" rel="noopener">${u.ctaWa}</a>`) + (a.slug === 'national-insurance' && BENEFITS[lang] ? benefits(lang, start) : '') + `
 <section><div class="wrap page-grid">
   <article class="prose"><p class="intro">${c.intro}</p>${body}
     <p class="warn">${c.warn}</p>
     <h2>${u.faqH2}</h2>${faq(c.faq)}
-    <h2>${u.relatedH}</h2><div class="related">${related}</div>
+    ${related ? `<h2>${u.relatedH}</h2><div class="related">${related}</div>` : ''}
   </article>
   <aside><div class="box"><h3>${u.asideH}</h3><p>${u.asideP}</p><div id="intake" data-area="${a.slug}" aria-live="polite"></div></div></aside>
 </div></section>
@@ -220,13 +228,14 @@ function out(rel, html) { const p = join(ROOT, rel); mkdirSync(dirname(p), { rec
 for (const [f, h] of HE_PAGES) out(f, h);
 for (const lang of LANGS) {
   out(base(lang) + 'index.html', home(lang));
+  out(base(lang) + 'office.html', officePage(lang));
   for (const a of AREAS) if (a[lang].body) out(base(lang) + a.slug + '.html', areaPage(lang, a));
   if (CHILD[lang]) out(base(lang) + 'child-savings.html', childPage(lang));
   if (GUIDE_UI[lang]) { out(base(lang) + 'guides.html', guidesPage(lang)); for (const g of GUIDES) out(base(lang) + g.slug + '.html', guidePage(lang, g)); }
   if (CLIENT[lang]) out(base(lang) + 'client-area.html', clientPage(lang));
 }
 if (OFFICE.domain) {
-  const files = ['index.html', 'guides.html', 'child-savings.html', 'open-company.html', 'lawyers.html', ...GUIDES.map((g) => g.slug + '.html'), ...AREAS.map((a) => a.slug + '.html')];
+  const files = ['index.html', 'office.html', 'guides.html', 'child-savings.html', 'open-company.html', 'careers.html', ...GUIDES.map((g) => g.slug + '.html'), ...AREAS.map((a) => a.slug + '.html')];
   const urls = LANGS.flatMap((l) => files.filter((f) => hasPage(l, f)).map((f) => `<url><loc>${OFFICE.domain}/${base(l)}${f === 'index.html' ? '' : f}</loc></url>`));
   writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
   writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${OFFICE.domain}/sitemap.xml\n`);
