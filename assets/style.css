@@ -137,6 +137,7 @@ mark { background: var(--stone); color: var(--deep); font-weight: 700; font-size
 .sum { display: grid; grid-template-columns: 1fr auto; gap: .3rem 1.5rem; max-width: 26rem; margin: 1rem 0 0 } .sum dt { margin: 0; font-weight: 600 } .sum dd { color: var(--ink) } .sum :nth-last-child(-n+2) { font-weight: 800; border-top: 1.5px solid var(--ink); padding-top: .4rem }
 .priv summary { font-weight: 700; cursor: pointer; padding-block: .6rem } .priv p { color: var(--soft); font-size: 1rem } .desk + .priv, .cases ~ .priv { margin-top: 2.5rem } .plist { display: grid; grid-template-columns: 1fr 160px; gap: .6rem 1rem; align-items: center; max-width: 34rem; margin-top: 1rem } .app .plist label { margin: 0 }
 .sign canvas { display: block; width: 100%; aspect-ratio: 640/200; border: 1.5px dashed #8B8EA3; border-radius: 10px; background: #fff; touch-action: none; margin-top: 1rem } .sign .row { align-items: center } .sig { max-width: 260px; border-bottom: 1px solid var(--ink) }
+.nii { border: 1.5px solid var(--red); border-radius: 14px; padding: 1.3rem !important } .nii p, .nii .btn { margin-top: .6rem } .nii .btn { width: 100% }
 .app select { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1.5px solid #8B8EA3; border-radius: 10px; min-height: 50px; padding: .4rem .8rem }
 
 @media (max-width: 1020px) {

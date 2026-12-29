@@ -79,7 +79,7 @@ const SERVICES = [
     draft: 'הכן תיק לעורך הדין לבקשה לצו ירושה או צו קיום צוואה: סוג הבקשה, רשימת יורשים כפי שנמסרה, מסמכים חסרים, שאלות פתוחות, וטיוטת תיאור עובדתי לבקשה. אל תקבע חלקי ירושה סופיים.' },
   { id: 'trans', g: 2, t: 'תרגום ואישור נוטריוני', d: 'מצלמים מסמך, מקבלים טיוטת תרגום, והנוטריון בודק ומאשר.', out: 'תרגום לבדיקת הנוטריון', page: 'notary.html', img: 1,
     fields: [pick('from', 'שפת המסמך', 'עברית', 'ערבית', 'אנגלית', 'גרמנית', 'טורקית'), pick('to', 'לאיזו שפה?', 'עברית', 'ערבית', 'אנגלית', 'גרמנית', 'טורקית'), pick('for', 'למי מגישים?', 'משרד הפנים', 'אוניברסיטה או מכללה', 'קונסוליה או שגרירות', 'בנק', 'בית משפט', 'גוף אחר'), pick('doc', 'סוג המסמך', 'תעודת לידה', 'תעודת נישואין או גירושין', 'תעודה או ציונים', 'ייפוי כוח', 'מסמך רפואי', 'אחר'), F('file', 'צילום ברור של המסמך', 'file'), F('text', 'או הדביקו כאן את הטקסט', 'area'), pick('when', 'מתי צריך?', 'תוך יום עבודה אם אפשר', 'השבוע', 'לא דחוף')],
-    instant: (v) => { const w = (v.text || '').trim().split(/\s+/).filter(Boolean).length, r = []; if (w) r.push(`בטקסט שהדבקתם יש ${w} מילים.`); if (v.when.startsWith('תוך יום')) r.push('המשרד יאשר אם אפשר לסיים בתוך יום עבודה, לפי האורך והשפות.'); r.push('נוטריון מאשר תרגום רק כשהוא שולט בשתי השפות. אם לא, נציע הצהרת מתרגם ונבדוק שהיא מתאימה לגוף שמבקש.'); r.push('את המסמך המקורי מביאים למשרד. צילום מספיק רק להכנה.'); return r; },
+    instant: (v) => { const w = (v.text || '').trim().split(/\s+/).filter(Boolean).length, r = []; if (w) r.push(`בטקסט שהדבקתם יש ${w} מילים.`); if (v.when.startsWith('תוך יום')) r.push('המשרד יאשר אם אפשר לסיים בתוך יום עבודה, לפי האורך והשפות.'); r.push([v.from, v.to].includes('טורקית') ? 'תרגום מטורקית או לטורקית מכין מתרגם חיצוני, והוא מצהיר עליו בפני הנוטריון. זה אישור אחר מאישור תרגום של נוטריון, אז נבדוק קודם שהגוף שמבקש מקבל אותו.' : 'הנוטריון במשרד שולט בשתי השפות, ולכן הוא יכול לבדוק ולאשר את התרגום בעצמו.'); r.push('את המסמך המקורי מביאים למשרד. צילום מספיק רק להכנה.'); return r; },
     check: (v) => v.from === v.to ? 'בחרו שפת יעד שונה משפת המסמך.' : !v.text && !v._img ? 'צרפו צילום או הדביקו את הטקסט.' : '',
     draft: 'תרגם את המסמך במלואו משפת המקור לשפת היעד. שמור על המבנה, השמות, התאריכים והמספרים. סמן [לא קריא] במקום לנחש. בסוף הוסף בעברית "לבדיקת הנוטריון" עם רשימת שמות ותאריכים לאימות.' },
   { id: 'debt', g: 0, t: 'חובות והסדרים', d: 'רואים איפה עומדים מול בנק, ספק או הוצאה לפועל, ובונים הצעת הסדר.', out: 'תמונת מצב והצעת הסדר',
@@ -194,6 +194,17 @@ function preview(c, s) {
   return `<div class="sheet"><p class="stampline">טיוטת AI שלא נבדקה. אין לה תוקף.</p><h2>${s.out}</h2><pre>${esc(opening(c.draft))}</pre>${veil(c.outline?.length ? c.outline : ['המשך המסמך', 'פרטים ותנאים', 'חתימות'])}${send}</div>`;
 }
 const recView = (c) => (c.rec ? `<div class="rec"><small>ההמלצה של עורך הדין</small><h2>${esc(c.rec.t)}</h2>${c.rec.note ? `<p>${esc(c.rec.note)}</p>` : ''}${c.rec.call ? `<p><b>שיחת ייעוץ: ${fmt(new Date(c.rec.call))}</b></p>` : ''}</div>` : '');
+// Representation at National Insurance: https://www.btl.gov.il/Pages/MeyatzegGimlaot.aspx (lawyer's smart card, client's consent)
+const NII = ['board', 'child'], NII_ST = ['עוד לא התחיל', 'נשלח ללקוח לחתימה', 'נחתם אצל הלקוח', 'שודר לביטוח הלאומי, אישור עד 48 שעות', 'אושר, אפשר לראות את התיק'];
+const intl = (t) => String(t || '').replace(/\D/g, '').replace(/^0/, '972');
+const niiText = (c) => `שלום ${c.data.name}, כאן משרד עו״ד מוניר כבהא. כדי שנוכל לבדוק את התיק שלכם בביטוח הלאומי צריך ייפוי כוח וויתור סודיות. הטופס מצורף כאן. קראו אותו, חתמו בעט ליד כל סימון, ושלחו צילום ברור. אפשר גם לחתום במשרד. אל תשלחו לנו סיסמה או קוד כניסה, אנחנו לא צריכים אותם.`;
+const niiDesk = (c) => (!NII.includes(c.service) || ['drafting', 'done', 'closed'].includes(c.status) ? '' : `<section class="nii"><h2>הרשאה לביטוח הלאומי</h2><p><b>${NII_ST[c.nii || 0]}</b></p>${[
+  `<p>נכנסים עם הכרטיס החכם, מוסיפים את הלקוח, ומדפיסים את ייפוי הכוח שהמערכת מכינה. מצרפים אותו להודעה.</p><div class="row"><a class="btn ghost" href="https://mygimla.btl.gov.il/" target="_blank" rel="noopener">מערכת המייצגים</a><a class="btn dark" href="https://wa.me/${intl(c.data.phone)}?text=${encodeURIComponent(niiText(c))}" target="_blank" rel="noopener">הודעה בוואטסאפ ללקוח</a></div><button class="btn ghost" data-act="nii">שלחתי ללקוח</button>`,
+  '<p>בודקים שיש תאריך, ושהלקוח חתם ליד כל נושא.</p><button class="btn ghost" data-act="nii">קיבלתי טופס חתום</button>',
+  '<p>סורקים את הטופס ומשדרים אותו במערכת המייצגים.</p><button class="btn ghost" data-act="nii">שידרתי</button>',
+  '<p>כשהסמל של האזור האישי במערכת הופך לכחול, אפשר להיכנס.</p><button class="btn ghost" data-act="nii">ההרשאה אושרה</button>',
+  '<p>נכנסים לאזור האישי של הלקוח דרך מערכת המייצגים, ומעדכנים כאן בהודעה מה מצאתם.</p>'][c.nii || 0]}</section>`);
+const niiClient = (c) => (c.nii ? `<div class="paybox"><h2>ההרשאה לביטוח הלאומי</h2><p>${['', 'שלחנו לכם בוואטסאפ ייפוי כוח וויתור סודיות. חתמו בעט ושלחו צילום.', 'הטופס החתום הגיע. אנחנו משדרים אותו לביטוח הלאומי.', 'הטופס שודר. האישור מגיע בדרך כלל עד 48 שעות.', 'ההרשאה אושרה. עורך הדין יכול לראות את התיק שלכם בביטוח הלאומי.'][c.nii]}</p></div>` : '');
 const RECS = ['להגיע לבד, עם תיק ההכנה', 'להגיע יחד עם עורך דין', 'לבקש דחייה ולהשלים מסמכים', 'לבקש ועדה בווידאו או לפי מסמכים', 'נחליט בשיחת הייעוץ'];
 function vCase(id) {
   const c = cases.find((x) => x.id === id); if (!c) return vMissing();
@@ -201,7 +212,7 @@ function vCase(id) {
   const q = price(c.quote), rows = `<dl class="sum"><dt>${CAP[c.service] ? 'דמי פתיחת תיק' : 'שכר טרחה'}</dt><dd>${nis(q.fee)}</dd>${CAP[c.service] ? '' : `<dt>הוצאות${q.what ? ' (' + esc(q.what) + ')' : ''}</dt><dd>${nis(q.exp)}</dd>`}<dt>לתשלום עכשיו, כולל מע״מ</dt><dd>${nis(+q.fee + +(q.exp || 0))}</dd></dl>`;
   const main = c.status === 'preview' ? preview(c, s) : c.status === 'sent' ? '<div class="paybox"><h2>הבקשה אצל עורך הדין</h2><p>המשרד קורא את הפרטים ושולח לכאן הצעת מחיר. אין חיוב לפני שתאשרו.</p></div>' : c.status === 'done' ? `<div class="doc"><p class="ok">עורך הדין בדק ואישר ב־${fmt(c.approved)}</p><pre>${esc(c.draft)}</pre></div><div class="row"><button class="btn red" data-act="dl">הורדת המסמך</button></div>`
     : c.status === 'pay' ? `<div class="paybox"><h2>אחרי התשלום עורך דין מתחיל לעבוד</h2>${rows}${CAP[c.service] ? '<p>בתביעות נכות החוק מגביל את שכר הטרחה. עכשיו משלמים רק פתיחת תיק, והיתרה תלויה בקצבה שתאושר. ההכנה והליווי לוועדה כלולים. אפשר גם לקבל הכנה בחינם במרכזי ״יד מכוונת״ של הביטוח הלאומי, 2496*.</p>' : ''}<button class="btn red" data-act="paid">תשלום בהדגמה</button><p class="mute">הסליקה עוד לא מחוברת. הכפתור לא מחייב כסף.</p></div>` : '';
-  return `${bar('my')}<a class="backlink" href="#my">כל התיקים</a><h1>${s.t}</h1><p class="sub">${ST[c.status][1]}</p>${track(c)}${main}${recView(c)}
+  return `${bar('my')}<a class="backlink" href="#my">כל התיקים</a><h1>${s.t}</h1><p class="sub">${ST[c.status][1]}</p>${track(c)}${main}${recView(c)}${niiClient(c)}
   <section><h2>התשובה הראשונית שלכם</h2><ul class="ticks">${c.instant.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
   ${c.status !== 'done' && c.missing?.length ? `<section><h2>כדאי להשלים</h2><ul class="ticks">${c.missing.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="mute">כתבו את התשובות בהודעה למטה.</p></section>` : ''}${msgs(c, 'client')}`;
 }
@@ -217,6 +228,7 @@ function vDeskCase(id) {
     ${open ? '<div class="row"><button class="btn dark">שמירת העריכה</button></div>' : ''}</form>
     ${open && c.ai ? `<form data-act="redo" class="inline"><label for="redo">בקשו מה־AI תיקון או טיוטה חדשה</label><input id="redo" placeholder="למשל: להוסיף סעיף על שיפוצים"><button class="btn ghost">הכנת טיוטה מחדש</button></form>` : ''}
   </div><aside class="side">
+    ${niiDesk(c)}
     ${c.summary ? `<section><h2>סיכום</h2><p>${esc(c.summary)}</p></section>` : ''}
     ${c.flags?.length ? `<section><h2>לבדוק לפני אישור</h2><ul class="ticks">${c.flags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
     <section><h2>מה הלקוח מסר</h2><dl>${svc(c.service).fields.filter((f) => c.data[f.k] && f.type !== 'sign').map((f) => `<dt>${f.l}</dt><dd>${esc(c.data[f.k])}</dd>`).join('')}</dl>${c.sign ? `<h2>ויתור סודיות</h2>${c.sign.startsWith('data:image/png') ? `<img class="sig" src="${esc(c.sign)}" alt="חתימת הלקוח">` : `<p>נחתם בהקלדת השם: ${esc(c.data.name)}</p>`}<p class="mute">${fmt(c.created)}</p>` : ''}</section>
@@ -280,6 +292,7 @@ app.addEventListener('click', async (ev) => {
   try {
     if (a === 'send') { if (fixed(c.service)) { c.quote = prices[c.service]; c.status = 'pay'; } else c.status = 'sent'; await save(c); route(true); }
     if (a === 'paid' || a === 'free') { if (a === 'free' && $('#draft')) c.draft = $('#draft').value; c.status = 'review'; await save(c); route(true); }
+    if (a === 'nii') { c.nii = Math.min((c.nii || 0) + 1, 4); await save(c); route(true); }
     if (a === 'close') { c.status = 'closed'; await save(c); route(true); }
     if (a === 'dl') {
       const html = `<html dir="rtl"><meta charset="utf-8"><body style="font:12pt David,Arial;white-space:pre-wrap"><p>מסמך מפיילוט, לא לשימוש.</p>${esc(c.draft)}</body></html>`, name = svc(c.service).id + '-' + c.id + '.doc';
