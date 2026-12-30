@@ -11,10 +11,6 @@ export const OFFICE_INTL = {
     { name: { en: 'Anas Kabha', de: 'Anas Kabha', tr: 'Anas Kabha' },
       role: { he: 'מנהל מחלקת סחר, יבוא, חברות ותרגומים', ar: 'مدير قسم التجارة والاستيراد والشركات والترجمات', en: 'Head of trade, import, companies and translations', de: 'Leiter Handel, Import, Unternehmen und Übersetzungen', tr: 'Ticaret, ithalat, şirketler ve çeviri bölümü yöneticisi' },
       bio: { en: 'Runs trade and import files, company services, translations and aviation, from the first enquiry to delivery. Legal advice is given by the firm’s lawyers.', de: 'Betreut Handel und Import, Unternehmensservice, Übersetzungen und Luftfahrt von der ersten Anfrage bis zur Übergabe. Die Rechtsberatung erfolgt durch die Anwälte der Kanzlei.', tr: 'Ticaret ve ithalat, şirket hizmetleri, çeviri ve havacılık dosyalarını ilk başvurudan teslime kadar yürütür. Hukuki danışmanlığı ofisin avukatları verir.' } },
-    { name: { en: 'Associate lawyer', de: 'Rechtsanwalt/Rechtsanwältin der Kanzlei', tr: 'Ofis avukatı' }, role: { en: 'Case work', de: 'Fallbearbeitung', tr: 'Dosya takibi' },
-      bio: { en: 'Follows cases from opening to decision and handles documents and deadlines with clients.', de: 'Begleitet Fälle von der Eröffnung bis zur Entscheidung und kümmert sich um Unterlagen und Fristen.', tr: 'Dosyaları açılıştan karara kadar izler, belge ve süreleri müvekkillerle birlikte yürütür.' } },
-    { name: { en: 'Office manager', de: 'Büroleitung', tr: 'Ofis yönetimi' }, role: { en: 'First contact', de: 'Erster Kontakt', tr: 'İlk iletişim' },
-      bio: { en: 'Receives enquiries, collects documents and keeps you updated on WhatsApp.', de: 'Nimmt Anfragen entgegen, sammelt Unterlagen und informiert Sie per WhatsApp.', tr: 'Başvuruları alır, belgeleri toplar ve WhatsApp üzerinden bilgi verir.' } },
   ],
 };
 

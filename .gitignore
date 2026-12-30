@@ -5,3 +5,5 @@ data/
 # Unapproved case texts. This repository is public.
 src/cases.draft.mjs
 preview/
+# The launch version is built on demand: node src/build.mjs --launch
+launch/

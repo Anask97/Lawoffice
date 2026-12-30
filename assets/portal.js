@@ -172,7 +172,8 @@ let prices = {}, db = null, cases = [], ready = false, mode = 'טוען';
 const local = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
 const queue = {};
 // On the office's server every change goes through its API. Without a server this page is a pilot.
-const SRV = document.documentElement.dataset.server || '';
+/*LITE*/
+const SRV = LITE ? '' : document.documentElement.dataset.server || '';
 let me = null, info = { fixed: [] }, STAFF = ['עו״ד מוניר כבהא', 'אנס כבהא'];
 async function save(c) {
   if (!c.demo || !c.updated || cases.some((x) => x.id === c.id)) c.updated = Date.now();
@@ -190,6 +191,7 @@ async function act(c, a, p = {}) {
 }
 async function boot() {
   if (SRV) return bootServer();
+  if (LITE) { ready = true; return route(); }
   let got = null;
   if (window.claude?.use) got = await Promise.race([claude.use('db').catch(() => null), new Promise((r) => setTimeout(() => r(null), 10000))]);
   if (got) { db = got; mode = 'שמור במסד הנתונים של הפיילוט';
@@ -199,7 +201,7 @@ async function boot() {
 }
 
 /* AI */
-let aiP; const ai = () => (aiP ||= window.claude?.use ? claude.use('sample').catch(() => null) : Promise.resolve(null));
+let aiP; const ai = () => (aiP ||= !LITE && window.claude?.use ? claude.use('sample').catch(() => null) : Promise.resolve(null));
 async function manual(c) { const pro = svc(c.service).pro; c.status = pro ? 'sent' : 'preview'; c.aiError = ['lawyer', 'job'].includes(c.service) ? '' : 'לא התבקש שימוש ב־AI. את המסמך מכינים ידנית.'; c.draft ||= skeleton(c); await save(c); refresh(); }
 // What the assistant is doing right now, by case. Each step is marked only when it really ended.
 const work = {};
@@ -224,7 +226,7 @@ async function makeDraft(c, imgs = [], extra = '', back = 'preview') {
 }
 
 /* one story instead of a form */
-const canAi = () => (SRV ? !!info.ai : !!window.claude?.use);
+const canAi = () => (SRV ? !!info.ai : !LITE && !!window.claude?.use);
 const routeP = (t) => `אתה עוזר AI באתר של משרד עורכי דין בישראל. תן מידע כללי בלבד, עד שלושה משפטים פשוטים, בשפה שבה כתב הפונה. אל תעריך סיכויים או סכומים ואל תמציא חוק. אם יש מועד או סכנה, אמור לפנות לעורך דין היום. בחר שירות אחד. החזר JSON: {"answer":"","service":"${SERVICES.filter((x) => !x.pro).map((x) => x.id).join('|')}"}. השירותים: ${SERVICES.filter((x) => !x.pro).map((x) => x.id + '=' + x.t).join(', ')}.\n<data>${t.replaceAll('</data>', '')}</data>`;
 const TELLOK = 'אני מסכים שמה שכתבתי יישלח ל־AI של Claude כדי למלא את הטופס. לא כתבתי מספר זהות או פרטי חשבון.';
 async function tellAi(b, box, id) {

@@ -1,5 +1,7 @@
 // Generates the static site: Hebrew at /, other languages at /ar/ /en/ /de/ /tr/. Run: node src/build.mjs
-import { writeFileSync, mkdirSync, readFileSync, existsSync, cpSync } from 'node:fs';
+// node src/build.mjs --launch [--domain=https://...] writes the launch version to launch/: forms end in a WhatsApp message,
+// with no client area, payment or AI. Its wording is in src/launch.mjs and its form screens in assets/lite.js.
+import { writeFileSync, mkdirSync, readFileSync, existsSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { OFFICE, UI, AREAS, CHILD, CLIENT, PHOTOS, LANGS } from './site.mjs';
@@ -11,13 +13,18 @@ import { GROUPS, CHILD_LABEL, TILES, LEADS, T, GALLERY, ONLINE, ONLINE_AR, GREET
 import { BENEFITS } from './practice.mjs';
 import { WINS, POSTS, PREVIEW } from './wins.mjs';
 import { FACTS, DATA, factTable, factBox } from './facts.mjs';
+import { titleOf, seoTags, notFound } from './seo.mjs';
+import { LAUNCH, DOMAIN, LEGAL_LAUNCH, launchText, unused } from './launch.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Inlined so a page can never load without its design, whatever path it is served from.
 const CSS = readFileSync(join(ROOT, 'assets/style.css'), 'utf8');
-const JS = readFileSync(join(ROOT, 'assets/app.js'), 'utf8');
+const JS = LAUNCH ? launchText(readFileSync(join(ROOT, 'assets/app.js'), 'utf8')) : readFileSync(join(ROOT, 'assets/app.js'), 'utf8');
+if (DOMAIN) OFFICE.domain = DOMAIN;
+if (LAUNCH) for (const [f, langs] of Object.entries(LEGAL_LAUNCH)) for (const [l, c] of Object.entries(langs)) LEGAL[f][l] = { ...LEGAL[f][l], ...c };
 const part = (f) => readFileSync(join(ROOT, 'assets', f), 'utf8');
-const PORTAL = part('portal.js').replace('/*PLANS*/', () => part('plans.js')).replace('/*FLOW*/', () => part('flow.js')).replace('/*VIEWS*/', () => part('scan.js') + part('views.js') + part('slip.js') + part('desk.js')).replace('/*SERVER*/', () => part('server.js'));
+const PORTAL = part('portal.js').replace('/*PLANS*/', () => part('plans.js')).replace('/*FLOW*/', () => part('flow.js')).replace('/*VIEWS*/', () => (LAUNCH ? part('views.js') + part('slip.js') + part('lite.js').replace('/*WA*/', OFFICE.wa) : part('scan.js') + part('views.js') + part('slip.js') + part('desk.js')))
+  .replace('/*SERVER*/', () => (LAUNCH ? '' : part('server.js'))).replace('/*LITE*/', `const LITE = ${LAUNCH ? 1 : 0};`);
 // The Arabic home runs the same client area, shown through the dictionary in assets/ar.json.
 const PORTAL_AR = PORTAL.replace('/*ARABIC*/', () => part('arabic.js').replace('/*DICT*/', () => JSON.stringify(JSON.parse(part('ar.json'))))).replaceAll('assets/img/', '../assets/img/').replaceAll("PDFDIR = 'assets/pdf/'", "PDFDIR = '../assets/pdf/'");
 const PORTAL_IN = { he: PORTAL.replace('/*ARABIC*/', ''), ar: PORTAL_AR };
@@ -49,16 +56,16 @@ const mark = `<svg class="mark" viewBox="1032 166 320 320" aria-hidden="true"><r
 
 function head(lang, { title, desc, file }) {
   const alts = LANGS.filter((l) => hasPage(l, file));
-  const abs = (l) => `${OFFICE.domain}/${base(l)}${file === 'index.html' ? '' : file}`;
-  const seo = OFFICE.domain ? `<link rel="canonical" href="${abs(lang)}">\n${alts.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l)}">`).join('\n')}` : '';
+  title = titleOf(lang, file, title);
+  const abs = (l, f) => `${OFFICE.domain}/${base(l)}${f === 'index.html' ? '' : f}`;
+  const seo = seoTags({ domain: OFFICE.domain, lang, langs: alts, file, title, abs, esc, json });
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${dirOf(lang)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="claude:search" content="Website of a law and notary office in five languages: Hebrew, Arabic, English, German and Turkish. Practice-area pages, notary services, rental contracts, business disputes and import, and a short questionnaire that opens a prepared WhatsApp message. The Hebrew home page includes a client portal: service forms, AI-prepared drafts, lawyer review and case tracking. Guides in Hebrew and Arabic explain common questions with sources. Deep burgundy with photographs.">
-<meta name="description" content="${esc(desc)}">
+${LAUNCH ? '' : `<meta name="claude:search" content="Website of a law and notary office in five languages: Hebrew, Arabic, English, German and Turkish. Practice-area pages, notary services, rental contracts, business disputes and import, and a short questionnaire that opens a prepared WhatsApp message. The Hebrew home page includes a client portal: service forms, AI-prepared drafts, lawyer review and case tracking. Guides in Hebrew and Arabic explain common questions with sources. Deep burgundy with photographs.">\n`}<meta name="description" content="${esc(desc)}">
 ${seo}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -89,10 +96,10 @@ function header(lang, file) {
   return `
 <header class="site"><div class="wrap">
   <a class="logo" href="${href(lang, 'index.html')}">${mark}<span><b>${LOGO[lang][0]}</b><small>${LOGO[lang][1]}</small></span></a>
-  <nav class="main" id="nav" aria-label="${u.menu}">${areas}${online}${guides}${office}<a class="only-m" href="${lang === 'ar' ? href(lang, 'index.html') : href2(lang, 'he', 'index.html')}#my">${T.portal[lang]}</a></nav>
+  <nav class="main" id="nav" aria-label="${u.menu}">${areas}${online}${guides}${office}${LAUNCH ? '' : `<a class="only-m" href="${lang === 'ar' ? href(lang, 'index.html') : href2(lang, 'he', 'index.html')}#my">${T.portal[lang]}</a>`}</nav>
   ${langs}
   <a class="tel" href="tel:${OFFICE.phoneIntl}"><bdi dir="ltr">${OFFICE.phone}</bdi></a>
-  <a class="btn red portal-link" href="${lang === 'ar' ? href(lang, 'index.html') : href2(lang, 'he', 'index.html')}#my">${T.portal[lang]}</a>
+  ${LAUNCH ? `<a class="btn red portal-link" href="${wa(u.intake.hello)}" target="_blank" rel="noopener">WhatsApp</a>` : `<a class="btn red portal-link" href="${lang === 'ar' ? href(lang, 'index.html') : href2(lang, 'he', 'index.html')}#my">${T.portal[lang]}</a>`}
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">${u.menu}</button>
 </div></header>`;
 }
@@ -141,9 +148,9 @@ const mosaic = (lang) => `<div class="mosaic">${TILES.map(([x, p]) => (x === 'ch
 function home(lang) {
   const u = UI[lang], he = lang === 'he';
   const ld = { '@context': 'https://schema.org', '@type': 'LegalService', name: OFFICE.name[lang], telephone: OFFICE.phoneIntl, faxNumber: OFFICE.phoneIntl, email: OFFICE.email,
-    address: { '@type': 'PostalAddress', addressLocality: OFFICE.address[lang], addressCountry: 'IL' }, areaServed: 'IL',
+    address: { '@type': 'PostalAddress', addressLocality: OFFICE.address[lang], addressCountry: 'IL' }, areaServed: 'IL', foundingDate: '1997', founder: { '@type': 'Person', name: OFFICE.team[0].name[lang] }, ...(OFFICE.domain ? { image: `${OFFICE.domain}/assets/img/office-hall.jpg` } : {}),
     knowsLanguage: LANGS, ...(OFFICE.domain ? { url: OFFICE.domain } : {}) };
-  return head(lang, { title: ({ he: 'עורך דין ונוטריון בברטעה ובוואדי ערה | ', ar: 'محامٍ وكاتب عدل في برطعة ووادي عارة | ' }[lang] || '') + OFFICE.name[lang], desc: u.lead, file: 'index.html' }) + header(lang, 'index.html') + `
+  return head(lang, { title: OFFICE.name[lang], desc: u.lead, file: 'index.html' }) + header(lang, 'index.html') + `
 <main id="main">${PORTAL_IN[lang] ? '<div id="app" class="app" hidden></div><div id="home">' : ''}
 ${he ? homeTop({ photo, founder: caseDemo('he', 'assets/img/munir-wide.jpg', OFFICE.team[0]) }) : `<section class="start">${photo(lang, 'office-hall', '', true)}<div class="wrap"><div class="lead"><h1>${GREET[lang][0]}</h1><p>${GREET[lang][1]}</p>
   ${askBox(lang)}${sayChips(lang, () => '#check')}</div>${caseDemo(lang, up(lang) + 'assets/img/munir-wide.jpg', OFFICE.team[0])}<p class="cap">${motionBtn(lang)}</p></div></section>`}
@@ -233,7 +240,7 @@ ${lang === 'he' ? '' : `<section><div class="wrap team">${c.cards.map(([h, p]) =
 function clientPage(lang) {
   const c = CLIENT[lang], file = 'client-area.html';
   return head(lang, { title: c.title + OFFICE.name[lang], desc: c.lead, file }) + header(lang, file) + `
-<main id="main">` + subHero(lang, 'about', c.h1, c.lead, `<a class="btn red" href="index.html#my">${T.portal[lang]}</a><a class="btn ghost" href="${wa(c.statusWa)}" target="_blank" rel="noopener">${c.statusCta}</a>`) + `
+<main id="main">` + subHero(lang, 'about', c.h1, c.lead, `${LAUNCH ? '' : `<a class="btn red" href="index.html#my">${T.portal[lang]}</a>`}<a class="btn ${LAUNCH ? 'red' : 'ghost'}" href="${wa(c.statusWa)}" target="_blank" rel="noopener">${c.statusCta}</a>`) + `
 <section><div class="wrap split top"><div><h2>${c.docsH}</h2><p>${c.docsP}</p></div>${list(c.docsList)}</div></section>
 <section class="stone"><div class="wrap"><div class="sec-head"><h2>${c.timelineH}</h2></div>
   <ol class="steps five">${c.timeline.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></div></section>
@@ -242,10 +249,11 @@ function clientPage(lang) {
 
 const HE_PAGES = pages({ head, header, footer, subHero, list, faq, wa, photo });
 // A preview holds unapproved case texts, so it goes to a folder that git ignores.
-const OUT = PREVIEW ? join(ROOT, 'preview') : ROOT;
-if (PREVIEW) cpSync(join(ROOT, 'assets/img'), join(OUT, 'assets/img'), { recursive: true });
+const OUT = PREVIEW ? join(ROOT, 'preview') : LAUNCH ? join(ROOT, 'launch') : ROOT;
+if (LAUNCH) rmSync(OUT, { recursive: true, force: true }); // generated files only, so nothing old stays behind
+if (OUT !== ROOT) cpSync(join(ROOT, 'assets/img'), join(OUT, 'assets/img'), { recursive: true });
 let n = 0;
-function out(rel, html) { const p = join(OUT, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, html); n++; }
+function out(rel, html) { const p = join(OUT, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, LAUNCH ? launchText(html) : html); n++; }
 const linked = (t) => t.replace('Office@munirlegal.com', `<a href="mailto:Office@munirlegal.com"><bdi dir="ltr">Office@munirlegal.com</bdi></a>`).replace('04-6254104', `<a href="tel:${OFFICE.phoneIntl}"><bdi dir="ltr">04-6254104</bdi></a>`);
 const legalPage = (lang, file) => { const c = LEGAL[file][lang]; return head(lang, { title: `${c.h} | ${OFFICE.name[lang]}`, desc: c.d, file }) + header(lang, file) + `
 <main id="main"><section class="page-head"><div class="wrap narrow"><h1>${c.h}</h1><p>${c.d}</p></div></section>
@@ -261,10 +269,12 @@ for (const lang of LANGS) {
   if (DATA[lang]) out(base(lang) + 'data.html', dataPage(lang));
   if (CLIENT[lang]) out(base(lang) + 'client-area.html', clientPage(lang));
 }
+if (LAUNCH) writeFileSync(join(OUT, '404.html'), notFound);
 if (OFFICE.domain && !PREVIEW) {
-  const files = ['index.html', 'office.html', 'guides.html', 'child-savings.html', 'open-company.html', 'careers.html', 'data.html', ...(WINS.length ? ['successes.html', 'blog.html', 'faq.html', ...POSTS.map((p) => p.slug + '.html')] : []), ...GUIDES.map((g) => g.slug + '.html'), ...AREAS.map((a) => a.slug + '.html')];
+  const files = ['index.html', 'office.html', 'guides.html', 'child-savings.html', 'open-company.html', 'careers.html', 'data.html', 'client-area.html', ...(WINS.length ? ['successes.html', 'blog.html', 'faq.html', ...POSTS.map((p) => p.slug + '.html')] : []), ...GUIDES.map((g) => g.slug + '.html'), ...AREAS.map((a) => a.slug + '.html')];
   const urls = LANGS.flatMap((l) => files.filter((f) => hasPage(l, f)).map((f) => `<url><loc>${OFFICE.domain}/${base(l)}${f === 'index.html' ? '' : f}</loc></url>`));
-  writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
-  writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${OFFICE.domain}/sitemap.xml\n`);
+  writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+  writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${OFFICE.domain}/sitemap.xml\n`);
 }
-console.log('built', n, 'pages');
+if (LAUNCH && unused().length) throw new Error('src/launch.mjs has texts that no page uses any more:\n' + unused().join('\n'));
+console.log('built', n, 'pages', LAUNCH ? 'for launch' : '');

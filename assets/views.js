@@ -72,7 +72,8 @@ const REST = ['name', 'phone', 'sign'];
 function stepsOf(s) {
   const by = (k) => s.fields.find((f) => f.k === k), plan = (PLAN[s.id] || []).map(([t, hint, keys]) => ({ t, hint, fields: keys.split(' ').map(by).filter(Boolean) })), used = plan.flatMap((p) => p.fields);
   plan.at(-1).fields.push(...s.fields.filter((f) => !used.includes(f) && !REST.includes(f.k)));
-  return [...plan, { t: 'פרטי קשר', hint: 'לטלפון הזה נחזור אליכם.', fields: s.fields.filter((f) => REST.includes(f.k)) }];
+  const P = [...plan, { t: 'פרטי קשר', hint: 'לטלפון הזה נחזור אליכם.', fields: s.fields.filter((f) => REST.includes(f.k)) }];
+  return LITE ? liteSteps(P) : P;
 }
 const details = (c, edit) => stepsOf(svc(c.service)).map((p, i) => { const fs = p.fields.filter((f) => !['sign', 'slip', 'file'].includes(f.type) && text(f, c.data[f.k])); return fs.length || edit ? `<div class="group-d"><h3>${p.t}${edit ? ` <button type="button" class="link" data-act="goto" data-i="${i}">תיקון</button>` : ''}</h3><dl>${fs.map((f) => `<dt>${f.l}</dt><dd>${esc(text(f, c.data[f.k]))}</dd>`).join('')}</dl></div>` : ''; }).join('');
 function rowsHtml(f, v) {
@@ -109,19 +110,21 @@ const PRIVACY = '<details class="priv"><summary>מה קורה עם הפרטים 
 const attached = () => [...form.files, ...(form.id === 'pay' ? slipFiles() : [])];
 const verified = () => cases.some((c) => c.service === 'lawyer' && c.status === 'done');
 function vNew(id) {
-  const s = svc(id); if (!s) return vMissing();
-  if (s.pro && id !== 'lawyer' && id !== 'job' && !verified()) return vPro();
+  const s = svc(id); if (!s) return LITE ? vServices() : vMissing();
+  if (LITE && s.pro && !['lawyer', 'job'].includes(id)) return vServices();
+  if (!LITE && s.pro && id !== 'lawyer' && id !== 'job' && !verified()) return vPro();
   if (!form || form.id !== id) { let v = {}; try { v = JSON.parse(localStorage.getItem(dkey(id))) || {}; } catch {} form = { id, step: 0, top: 0, v, files: [] }; }
+  if (form.sent) return liteSent();
   const P = stepsOf(s), n = P.length, last = form.step >= n, p = P[form.step], need = NEED[id] || [];
   form.top = Math.max(form.top || 0, form.step);
   const names = [...P.map((x) => x.t), 'בדיקה ושליחה'];
-  return `<a class="backlink" href="${id === 'job' ? 'careers.html' : s.pro ? '#pro' : form.edit ? '#case-' + form.edit : '#services'}">${id === 'job' ? 'קריירה' : s.pro ? 'עורכי דין שותפים' : form.edit ? 'חזרה לתיק' : 'כל השירותים'}</a><div class="fill"><aside class="path"><h1>${s.t}</h1><p>${s.d}</p>
+  return `<a class="backlink" href="${id === 'job' ? 'careers.html' : s.pro ? (LITE ? 'careers.html#partners' : '#pro') : form.edit ? '#case-' + form.edit : '#services'}">${id === 'job' ? 'קריירה' : s.pro ? 'עורכי דין שותפים' : form.edit ? 'חזרה לתיק' : 'כל השירותים'}</a><div class="fill"><aside class="path"><h1>${s.t}</h1><p>${s.d}</p>
   <div class="prog" role="img" aria-label="שלב ${form.step + 1} מתוך ${n + 1}">${names.map((_, i) => `<i class="${i <= form.step ? 'on' : ''}"></i>`).join('')}</div>
   <ol>${names.map((t, i) => `<li class="${i < form.step ? 'past' : i === form.step ? 'now' : ''}">${i !== form.step && i <= form.top ? `<button type="button" data-act="goto" data-i="${i}">${t}</button>` : `<span${i === form.step ? ' aria-current="step"' : ''}>${t}</span>`}</li>`).join('')}</ol>
-  ${need.length ? `<details class="prep"${innerWidth > 1020 ? ' open' : ''}><summary>מה כדאי להכין</summary><ul>${need.map(([t, r]) => `<li>${t}${r ? '' : ', אם יש'}</li>`).join('')}</ul><p>אפשר להעלות גם אחר כך, בתיק.</p></details>` : ''}</aside>
-  <form class="form card" data-act="step"><div class="stephead"><small>שלב ${form.step + 1} מתוך ${n + 1}</small><h2>${last ? 'בדיקה ושליחה' : p.t}</h2><p>${last ? 'עברו על הפרטים. אפשר לתקן כל חלק.' : p.hint}</p></div>
-  ${last ? `<div class="review">${details({ service: id, data: form.v }, 1)}</div>${attached().length ? `<p>${attached().length === 1 ? 'יצורף לתיק קובץ אחד.' : `יצורפו לתיק ${attached().length} קבצים.`}</p>` : ''}${id === 'lawyer' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני עורך דין עם רישיון בתוקף, ומאשר למשרד לבדוק זאת מול לשכת עורכי הדין.</span></label>' : id === 'job' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני מאשר למשרד לשמור את הפרטים כדי לטפל במועמדות שלי.</span></label>' : `<label class="agree"><input type="checkbox" id="agree" required><span>ברור לי שאין למסמך תוקף לפני בדיקה ואישור של עורך דין.</span></label>${SRV && !info.ai ? '' : '<label class="agree"><input type="checkbox" id="useai"><span>אני מסכים שהפרטים שמסרתי כאן, כולל צילומים ומידע רפואי, יישלחו ל־AI של Claude (חברת Anthropic, ארצות הברית) כדי להכין טיוטה. ההסכמה היא לטופס הזה בלבד. אפשר לבטל אותה בהודעה למשרד, אבל מה שכבר נשלח אי אפשר להחזיר. בלי סימון, עורך דין יכין את הטיוטה בעצמו.</span></label>'}`}${PRIVACY}` : tellBox(id) + (id === 'pay' && form.step && form.step < 4 ? slipSide() : '') + p.fields.map((f) => (form.ai?.includes(f.k) && text(f, form.v[f.k]) ? `<div class="byai">${fieldHtml(f, form.v)}<small>ה־AI מילא. בדקו.</small></div>` : fieldHtml(f, form.v))).join('')}
-  <p class="err" role="alert"></p><div class="row"><button class="btn red">${last ? (s.pro ? 'שליחה למשרד' : form.edit ? 'שמירה ועדכון התיק' : 'פתיחת התיק ותצוגה מקדימה') : 'המשך'}</button>${form.step ? '<button type="button" class="btn ghost" data-act="prev">חזרה</button>' : ''}<small class="saved">${form.edit ? '' : 'נשמר בדפדפן הזה. אפשר לעצור ולחזור.'}</small></div></form></div>`;
+  ${need.length ? `<details class="prep"${innerWidth > 1020 ? ' open' : ''}><summary>מה כדאי להכין</summary><ul>${need.map(([t, r]) => `<li>${t}${r ? '' : ', אם יש'}</li>`).join('')}</ul><p>${LITE ? 'אל תשלחו עדיין. המשרד יגיד לכם מה צריך.' : 'אפשר להעלות גם אחר כך, בתיק.'}</p></details>` : ''}</aside>
+  <form class="form card" data-act="step"><div class="stephead"><small>שלב ${form.step + 1} מתוך ${n + 1}</small><h2>${last ? 'בדיקה ושליחה' : p.t}</h2><p>${last ? (LITE ? 'עברו על הפרטים. בלחיצה הבאה נפתח וואטסאפ עם הודעה מוכנה.' : 'עברו על הפרטים. אפשר לתקן כל חלק.') : p.hint}</p></div>
+  ${last ? `<div class="review">${details({ service: id, data: form.v }, 1)}</div>${LITE ? liteLast(s) : `${attached().length ? `<p>${attached().length === 1 ? 'יצורף לתיק קובץ אחד.' : `יצורפו לתיק ${attached().length} קבצים.`}</p>` : ''}${id === 'lawyer' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני עורך דין עם רישיון בתוקף, ומאשר למשרד לבדוק זאת מול לשכת עורכי הדין.</span></label>' : id === 'job' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני מאשר למשרד לשמור את הפרטים כדי לטפל במועמדות שלי.</span></label>' : `<label class="agree"><input type="checkbox" id="agree" required><span>ברור לי שאין למסמך תוקף לפני בדיקה ואישור של עורך דין.</span></label>${SRV && !info.ai ? '' : '<label class="agree"><input type="checkbox" id="useai"><span>אני מסכים שהפרטים שמסרתי כאן, כולל צילומים ומידע רפואי, יישלחו ל־AI של Claude (חברת Anthropic, ארצות הברית) כדי להכין טיוטה. ההסכמה היא לטופס הזה בלבד. אפשר לבטל אותה בהודעה למשרד, אבל מה שכבר נשלח אי אפשר להחזיר. בלי סימון, עורך דין יכין את הטיוטה בעצמו.</span></label>'}`}${PRIVACY}`}` : tellBox(id) + (id === 'pay' && form.step && form.step < 4 ? slipSide() : '') + p.fields.map((f) => (form.ai?.includes(f.k) && text(f, form.v[f.k]) ? `<div class="byai">${fieldHtml(f, form.v)}<small>ה־AI מילא. בדקו.</small></div>` : fieldHtml(f, form.v))).join('')}
+  <p class="err" role="alert"></p><div class="row"><button class="btn red">${last ? (LITE ? 'פתיחת ההודעה בוואטסאפ' : s.pro ? 'שליחה למשרד' : form.edit ? 'שמירה ועדכון התיק' : 'פתיחת התיק ותצוגה מקדימה') : 'המשך'}</button>${form.step ? '<button type="button" class="btn ghost" data-act="prev">חזרה</button>' : ''}<small class="saved">${form.edit ? '' : 'נשמר בדפדפן הזה. אפשר לעצור ולחזור.'}</small></div></form></div>`;
 }
 function collect(f, final) {
   for (const el of f.elements) {
@@ -238,13 +241,14 @@ function vDeskCase(id) {
     ${['paid', 'review', 'info'].includes(c.status) ? `<form data-act="approve" class="inline"><label for="remark">הערות ללקוח <small>(לא חובה)</small></label><textarea id="remark" rows="3" placeholder="למשל: תיקנתי את סעיף הפיצוי, ולפני החתימה צריך לצרף נסח."></textarea><label class="agree"><input type="checkbox" id="read" required><span>קראתי, תיקנתי ואני מאשר את המסמך כעורך הדין המטפל.</span></label><button class="btn red">אישור ומסירה ${s.pro ? 'לעורך הדין' : 'ללקוח'}</button></form>` : ''}${open && !busy ? '<button class="btn ghost" data-act="close">סגירה בלי מסמך</button>' : ''}
   </aside></div>${msgs(c, 'office')}`;
 }
-const vServices = () => `<h1>במה נתחיל?</h1><p class="sub">ממלאים, רואים תצוגה מקדימה, ורק אז מחליטים אם לשלוח לעורך דין.</p>${canAi() ? `<form data-act="tell" class="tellbox"><label for="tell">ספרו מה קרה, וה־AI ימלא את הטופס</label><textarea id="tell" rows="3" required maxlength="3000" placeholder="למשל: עבדתי ארבע שנים בחנות, הרווחתי 7,000 ש״ח בחודש, ולפני חודש פיטרו אותי בלי מכתב."></textarea><label class="agree"><input type="checkbox" required><span>${TELLOK}</span></label><button class="btn red">מילוי הטופס</button><p class="tellmsg" role="status"></p></form><h2>או בחרו לבד</h2>` : ''}${`<div class="tiles">${CATS.map(([t, ids]) => `<section class="scat"><img src="assets/img/${SHOT[ids[0]]}.jpg" alt="" loading="lazy"><h2>${t}</h2><ul>${ids.map((i) => `<li><a href="#new-${i}">${svc(i).t}</a></li>`).join('')}${ids[0] === 'pay' ? '<li><a href="#salary">חישוב שכר ובדיקת תלוש</a></li>' : ''}</ul></section>`).join('')}</div>`}`;
+const vServices = () => `<h1>במה נתחיל?</h1><p class="sub">${LITE ? 'עונים על כמה שאלות, ושולחים את התשובות למשרד בוואטסאפ. עורך דין קורא וחוזר אליכם.' : 'ממלאים, רואים תצוגה מקדימה, ורק אז מחליטים אם לשלוח לעורך דין.'}</p>${canAi() ? `<form data-act="tell" class="tellbox"><label for="tell">ספרו מה קרה, וה־AI ימלא את הטופס</label><textarea id="tell" rows="3" required maxlength="3000" placeholder="למשל: עבדתי ארבע שנים בחנות, הרווחתי 7,000 ש״ח בחודש, ולפני חודש פיטרו אותי בלי מכתב."></textarea><label class="agree"><input type="checkbox" required><span>${TELLOK}</span></label><button class="btn red">מילוי הטופס</button><p class="tellmsg" role="status"></p></form><h2>או בחרו לבד</h2>` : ''}${`<div class="tiles">${CATS.map(([t, ids]) => `<section class="scat"><img src="assets/img/${SHOT[ids[0]]}.jpg" alt="" loading="lazy"><h2>${t}</h2><ul>${ids.map((i) => `<li><a href="#new-${i}">${svc(i).t}</a></li>`).join('')}${ids[0] === 'pay' ? '<li><a href="#salary">חישוב שכר ובדיקת תלוש</a></li>' : ''}</ul></section>`).join('')}</div>`}`;
 
 let last = '';
 function route(keep) {
   const h = location.hash.slice(1), [v, ...r] = h.split('-'), id = r.join('-');
   if (SRV === 'desk' && !h) return void location.replace('#desk');
-  const map = SRV === 'desk' ? { desk: () => (!me ? (ready ? vOffice() : vMissing()) : id ? vDeskCase(id) : vDesk()) } : { services: vServices, salary: vSalary, new: () => vNew(id), my: vMy, case: () => (SRV && ready && !me ? vEnter() : vCase(id)), pro: vPro, ...(SRV ? { in: () => vInvite(id) } : { desk: () => (id ? vDeskCase(id) : vDesk()) }) };
+  if (LITE && ['my', 'case', 'pro', 'desk'].includes(v)) return void location.replace(v === 'pro' && !document.documentElement.lang.startsWith('ar') ? 'careers.html#partners' : 'client-area.html');
+  const map = SRV === 'desk' ? { desk: () => (!me ? (ready ? vOffice() : vMissing()) : id ? vDeskCase(id) : vDesk()) } : LITE ? { services: vServices, salary: vSalary, new: () => vNew(id) } : { services: vServices, salary: vSalary, new: () => vNew(id), my: vMy, case: () => (SRV && ready && !me ? vEnter() : vCase(id)), pro: vPro, ...(SRV ? { in: () => vInvite(id) } : { desk: () => (id ? vDeskCase(id) : vDesk()) }) };
   const fn = map[v]; homeEl.hidden = !!fn; app.hidden = !fn;
   if (fn) { app.innerHTML = `<div class="wrap">${fn()}</div>`; hydrate(); if (!keep && h !== last) { window.enter?.(app); scrollTo(0, 0); } }
   else if (!keep && h) document.getElementById(h)?.scrollIntoView();
@@ -273,7 +277,8 @@ app.addEventListener('submit', async (ev) => {
         return step(form.step + 1);
       }
       const hole = P.findIndex((q) => q.fields.some((x) => x.req && !text(x, form.v[x.k]) || x.type === 'sign' && !form.sign && !form.edit)); if (hole >= 0) { step(hole); return fail('חסר כאן פרט אחד. מלאו אותו והמשיכו.'); }
-      const old = form.edit && cases.find((x) => x.id === form.edit), bad = s.check?.({ ...form.v, _img: form.files.length || old?.files?.length }); if (bad) return fail(bad);
+      const old = form.edit && cases.find((x) => x.id === form.edit), bad = s.check?.({ ...form.v, _img: LITE || form.files.length || old?.files?.length }); if (bad) return fail(bad);
+      if (LITE) return liteSend();
       const data = form.v, files = attached(), calc = { data, instant: s.instant(data), ...(s.money ? { money: s.money(data) } : {}), ai: !!f.querySelector('#useai')?.checked, status: 'drafting', draft: '', missing: [], flags: [], outline: [], summary: '', aiError: '' };
       if (SRV) {
         if (!me && info.sms && !(await signIn(data.phone))) return;
@@ -319,6 +324,7 @@ app.addEventListener('click', async (ev) => {
   const b = ev.target.closest('button[data-act]'); if (!b) return; const c = cur(), a = b.dataset.act, k = b.dataset.k, i = +b.dataset.i;
   if (a === 'unfile') { form.files.splice(i, 1); return showFiles(); }
   if (slipAct(a, b) || salAct(a, b)) return;
+  if (LITE && ['copymsg', 'unsend', 'wipeform'].includes(a)) return void liteAct(a);
   if (a === 'scan') return openScan(b.dataset.need, (L) => { if (b.closest('.slip')) return addSlips(L); if (form && b.closest('.form')) addFiles(L, b.dataset.need); else if (c) sendFiles(c.id, L, b.dataset.need, 'client'); });
   if (['prev', 'goto', 'add', 'del', 'copy'].includes(a)) {
     const f = app.querySelector('form[data-act=step]'); collect(f);

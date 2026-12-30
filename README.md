@@ -9,6 +9,15 @@
 - תמונות: `assets/img/`, מקורות ורישיונות ב־`assets/img/CREDITS.md`. ה־CSS מוטמע בכל דף בזמן הבנייה.
 - אחסון: אפשר לגרור את התיקייה ל־Netlify Drop או לחבר את המאגר ל־Cloudflare Pages.
 
+## Launch version
+
+`node src/build.mjs --launch --domain=https://www.example.com` writes a ready-to-upload site to `launch/` (ignored by git). Upload the contents of that folder to any static host.
+
+- Same pages and forms, without the client area, payment, uploads and AI. A form ends in a prepared WhatsApp message to the office; nothing reaches the office until the visitor presses send there.
+- `assets/lite.js` holds the form screens and the message, `src/launch.mjs` the wording that differs. The build stops if a replaced sentence no longer exists in the source.
+- `--domain` adds canonical links, language alternates, sharing tags, breadcrumbs, `sitemap.xml` and `robots.txt` (`src/seo.mjs`). Without it the site works, but search engines get less.
+- The full version is still built by `node src/build.mjs` and needs the server.
+
 ## Client portal (pilot)
 
 `assets/portal.js` is inlined into the Hebrew home page: service forms, an instant rule-based answer, a partly blurred AI preview, demo payment, lawyer review and case tracking.
