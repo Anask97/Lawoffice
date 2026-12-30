@@ -201,21 +201,48 @@ async function boot() {
 /* AI */
 let aiP; const ai = () => (aiP ||= window.claude?.use ? claude.use('sample').catch(() => null) : Promise.resolve(null));
 async function manual(c) { const pro = svc(c.service).pro; c.status = pro ? 'sent' : 'preview'; c.aiError = ['lawyer', 'job'].includes(c.service) ? '' : 'לא התבקש שימוש ב־AI. את המסמך מכינים ידנית.'; c.draft ||= skeleton(c); await save(c); refresh(); }
+// What the assistant is doing right now, by case. Each step is marked only when it really ended.
+const work = {};
+function tick(id, o) { Object.assign(work[id] ||= { at: Date.now() }, o); const b = app.querySelector('.live'), c = cur(); if (b && c?.id === id) b.outerHTML = liveView(c); }
+setInterval(() => { const e = app.querySelector('.live time'), w = e && (work[cur()?.id] || cur()?.prog); if (w?.at) e.textContent = `עברו ${Math.max(0, Math.round((Date.now() - w.at) / 1000))} שניות`; }, 1000);
 async function makeDraft(c, imgs = [], extra = '', back = 'preview') {
+  const id = c.id, t0 = Date.now(); work[id] = { at: t0 };
   c.back = back; c.status = 'drafting'; c.aiError = ''; await save(c); refresh();
   try {
     const s = await ai(); if (!s) throw { code: 'none' };
     const data = `\n<data>\n${facts(c)}\n${c.msgs.filter((m) => m.by === 'client').map((m) => 'השלמה: ' + m.t).join('\n')}\n</data>`;
     imgs = imgs.slice(0, 5); const images = imgs.length && (await s.limits()).images ? { images: imgs } : {};
+    const arr = (x) => (Array.isArray(x) ? x.map(String).slice(0, 6) : []); let drawn = 0;
     const [chk, doc] = await Promise.all([
-      s.json(RULES + CHECK(c) + data, images),
-      s(RULES + '\nהמשימה: ' + svc(c.service).draft + (extra ? '\nהנחיית עורך הדין: ' + extra : '') + data, images)]);
-    const arr = (x) => (Array.isArray(x) ? x.map(String).slice(0, 6) : []);
-    c = cases.find((x) => x.id === c.id) || c; // messages may have arrived meanwhile
-    c.summary = String(chk?.summary || ''); c.missing = arr(chk?.missing); c.flags = arr(chk?.flags); c.outline = arr(chk?.outline); c.draft = doc.text; if (doc.truncated) c.flags.unshift('הטיוטה נקטעה. יש להשלים את סופה.');
-  } catch (e) { c = cases.find((x) => x.id === c.id) || c; c.aiError = e?.code === 'none' ? 'ה־AI לא זמין בתצוגה הזו. הפנייה נשמרה לטיפול ידני.' : 'ה־AI לא הצליח להכין טיוטה. הפנייה נשמרה, ואפשר לנסות שוב מעמדת המשרד.'; }
-  c.draft ||= skeleton(c); c.status = back; await save(c); refresh();
+      s.json(RULES + CHECK(c) + data, images).then((r) => { tick(id, { chk: 1, miss: arr(r?.missing).length }); return r; }),
+      s(RULES + '\nהמשימה: ' + svc(c.service).draft + (extra ? '\nהנחיה נוספת: ' + extra : '') + data, { ...images, onText: ({ text: t }) => { if (Date.now() - drawn > 250) { drawn = Date.now(); tick(id, { open: t.slice(0, 380), words: t.split(/\s+/).length }); } } }).then((r) => { tick(id, { doc: 1, open: opening(r.text), words: r.text.trim().split(/\s+/).length }); return r; })]);
+    let test = null; try { test = arr((await s.json(RULES + TEST(doc.text) + data, images))?.issues); tick(id, { test: 1 }); } catch {}
+    c = cases.find((x) => x.id === id) || c; // messages may have arrived meanwhile
+    c.summary = String(chk?.summary || ''); c.missing = arr(chk?.missing); c.flags = [...(test ? test.map((x) => 'בבדיקה מול הפרטים: ' + x) : ['הבדיקה מול הפרטים לא הושלמה.']), ...arr(chk?.flags)]; c.outline = arr(chk?.outline); c.draft = doc.text; c.byAi = 1; if (back === 'preview') { c.aiAt = Date.now(); c.took = c.aiAt - t0; c.checked = test ? test.length : null; } if (doc.truncated) c.flags.unshift('הטיוטה נקטעה. יש להשלים את סופה.');
+  } catch (e) { c = cases.find((x) => x.id === id) || c; c.aiError = e?.code === 'none' ? 'ה־AI לא זמין בתצוגה הזו. הפנייה נשמרה לטיפול ידני.' : 'ה־AI לא הצליח להכין טיוטה. הפנייה נשמרה, ואפשר לנסות שוב מעמדת המשרד.'; }
+  delete work[id]; c.draft ||= skeleton(c); c.status = back; await save(c); refresh();
 }
+
+/* one story instead of a form */
+const canAi = () => (SRV ? !!info.ai : !!window.claude?.use);
+const routeP = (t) => `אתה עוזר AI באתר של משרד עורכי דין בישראל. תן מידע כללי בלבד, עד שלושה משפטים פשוטים, בשפה שבה כתב הפונה. אל תעריך סיכויים או סכומים ואל תמציא חוק. אם יש מועד או סכנה, אמור לפנות לעורך דין היום. בחר שירות אחד. החזר JSON: {"answer":"","service":"${SERVICES.filter((x) => !x.pro).map((x) => x.id).join('|')}"}. השירותים: ${SERVICES.filter((x) => !x.pro).map((x) => x.id + '=' + x.t).join(', ')}.\n<data>${t.replaceAll('</data>', '')}</data>`;
+const TELLOK = 'אני מסכים שמה שכתבתי יישלח ל־AI של Claude כדי למלא את הטופס. לא כתבתי מספר זהות או פרטי חשבון.';
+async function tellAi(b, box, id) {
+  const text = box.querySelector('textarea').value.trim(), m = box.querySelector('.tellmsg'), say = (t, on) => { if (m.isConnected) { m.textContent = t; m.classList.toggle('on', !!on); } };
+  if (text.length < 10) return say('כתבו לפחות משפט אחד.'); if (!box.querySelector('input[type=checkbox]').checked) return say('סמנו קודם שאתם מסכימים לשליחה ל־AI.');
+  const here = location.hash; b.disabled = true; say('ה־AI קורא מה שכתבתם', 1);
+  try {
+    const s = SRV ? null : await ai(); if (!SRV && !s) throw { say: 'ה־AI לא זמין כרגע. אפשר למלא את הטופס לבד.' };
+    if (!id) { const r = SRV ? await api('ask', { body: { text } }) : await s.json(routeP(text)); id = svc(r?.service) && !svc(r.service).pro ? r.service : 'ask'; say(`מצאנו את הטופס: ${svc(id).t}. ה־AI ממלא אותו`, 1); }
+    const S = svc(id), v = tellIn(S, SRV ? await api('tell', { body: { id, text } }) : await s.json(TELLP(S, text)));
+    if (location.hash !== here) return; // the client moved on
+    let old = {}; try { old = JSON.parse(localStorage.getItem(dkey(id))) || {}; } catch {} if (form?.id === id) old = form.v;
+    const own = S.fields.find((f) => f.k === 'more' || f.k === 'deal'); if (own && !v[own.k] && !old[own.k]) v[own.k] = text;
+    form = { id, step: 0, top: 0, v: { ...old, ...v }, files: form?.id === id ? form.files : [], ai: Object.keys(v), tell: text, left: S.fields.filter((f) => f.req && !['name', 'phone', 'sign', 'file'].includes(f.k) && f.type !== 'sign' && !text1(f, { ...old, ...v })).length };
+    keep(); if (here === '#new-' + id) { route(true); scrollTo(0, 0); } else location.hash = 'new-' + id;
+  } catch (e) { b.disabled = false; say(e?.say || 'ה־AI לא הצליח הפעם. נסו שוב, או מלאו את הטופס לבד.'); }
+}
+const text1 = (f, v) => text(f, v[f.k]);
 
 // Reads one payslip photo into the form. The worker checks every field before anything is calculated.
 const SLIP = { start: /^\d{4}-\d\d-\d\d$/, base: /^(משכורת חודשית|לפי שעה)$/, pay: 0, hours: 0, days: 0, vac: 0, got: 0 };
@@ -260,7 +287,7 @@ askF?.addEventListener('submit', async (e) => {
   let id = guess[1] ? guess[0] : 'ask', txt = 'מצאנו את המסלול שמתאים למה שכתבתם. ממלאים כמה פרטים, ועורך דין בודק.';
   out.hidden = false; out.textContent = 'בודק מה מתאים לכם'; const s = guess[1] ? null : SRV ? (info.ai ? { json: () => api('ask', { body: { text: t } }) } : null) : await ai();
   if (s) try {
-    const r = await s.json(`אתה עוזר AI באתר של משרד עורכי דין בישראל. תן מידע כללי בלבד, עד שלושה משפטים פשוטים, בשפה שבה כתב הפונה. אל תעריך סיכויים או סכומים ואל תמציא חוק. אם יש מועד או סכנה, אמור לפנות לעורך דין היום. בחר שירות אחד. החזר JSON: {"answer":"","service":"${SERVICES.filter((x) => !x.pro).map((x) => x.id).join('|')}"}. השירותים: ${SERVICES.filter((x) => !x.pro).map((x) => x.id + '=' + x.t).join(', ')}.\n<data>${t}</data>`);
+    const r = await s.json(routeP(t));
     if (r?.answer) txt = String(r.answer); if (svc(r?.service)) id = r.service;
   } catch {}
   out.innerHTML = '<small>תשובת AI כללית, לא ייעוץ משפטי</small><p></p><a class="btn red"></a>'; if (!s) out.querySelector('small').remove();

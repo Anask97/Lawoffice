@@ -190,3 +190,26 @@ document.querySelectorAll('[data-child]').forEach(function (f) {
     document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'), h = a ? a.getAttribute('href') : ''; if (/^tel:/.test(h)) hit('tel'); else if (/wa\.me/.test(h)) hit('wa'); else if (/#new-/.test(h)) hit('form'); });
   }
 })();
+
+// The board of decisions: moves on by itself until someone touches it, and can be stopped. The live numbers come only from the office's server.
+(function () {
+  var reel = document.querySelector('.reel'), bar = document.querySelector('.reelbar > div'); if (!reel) return;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, on = !calm, seen = false, busy = false, stop = bar.querySelector('[data-reel="0"]');
+  var go = function (n) {
+    var w = reel.firstElementChild.offsetWidth + 18, at = Math.abs(reel.scrollLeft), max = reel.scrollWidth - reel.clientWidth, to = at + n * w;
+    if (n > 0 && at >= max - 6) to = 0; else if (n < 0 && at <= 6) to = max;
+    reel.scrollTo({ left: -Math.max(0, Math.min(max, to)) });
+  };
+  var set = function (v) { on = v; stop.textContent = on ? 'עצירה' : 'הפעלה'; };
+  bar.hidden = false; set(on);
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var n = +b.dataset.reel; if (!n) return set(!on); set(false); go(n); });
+  ['mouseenter', 'focusin'].forEach(function (k) { reel.addEventListener(k, function () { busy = true; }); });
+  ['mouseleave', 'focusout'].forEach(function (k) { reel.addEventListener(k, function () { busy = false; }); });
+  ['touchstart', 'wheel', 'pointerdown'].forEach(function (k) { reel.addEventListener(k, function (e) { if (k !== 'wheel' || Math.abs(e.deltaX) > Math.abs(e.deltaY)) set(false); }, { passive: true }); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: .4 }).observe(reel);
+  setInterval(function () { if (on && seen && !busy && !document.hidden) go(1); }, 4000);
+  if (document.documentElement.dataset.server === 'client') {
+    var pulse = function () { if (!document.hidden) fetch('/api/pulse', { headers: { 'X-Kabaha': 'client' } }).then(function (r) { return r.json(); }).then(function (x) { ['open', 'done'].forEach(function (k) { var e = document.getElementById('pulse-' + k); e.parentNode.hidden = !(x[k] > 0); e.textContent = x[k] || ''; }); }).catch(function () {}); };
+    pulse(); setInterval(pulse, 60000);
+  }
+})();

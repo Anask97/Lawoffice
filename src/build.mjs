@@ -147,7 +147,7 @@ function home(lang) {
 ${he ? homeTop({ photo, founder: caseDemo('he', 'assets/img/munir-wide.jpg', OFFICE.team[0]) }) : `<section class="start">${photo(lang, 'office-hall', '', true)}<div class="wrap"><div class="lead"><h1>${GREET[lang][0]}</h1><p>${GREET[lang][1]}</p>
   ${askBox(lang)}${sayChips(lang, () => '#check')}</div>${caseDemo(lang, up(lang) + 'assets/img/munir-wide.jpg', OFFICE.team[0])}<p class="cap">${motionBtn(lang)}</p></div></section>`}
 <section id="areas"><div class="wrap"><h2>${T.help[lang]}</h2>${mosaic(lang)}</div></section>
-${he ? homeTools() : ''}
+${he ? homeTools(photo) : ''}
 <section id="about"${he ? '' : ' class="stone"'}><div class="wrap"><div class="row-head"><h2>${u.aboutH}</h2><a class="btn ghost" href="${href(lang, 'office.html')}">${T.more[lang]}</a></div>
   ${gallery(lang)}<div class="team one">${person(lang, OFFICE.team[0])}</div></div></section>
 ${he ? '' : intake(lang)}${PORTAL_IN[lang] ? '</div>' : ''}</main>

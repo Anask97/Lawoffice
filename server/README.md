@@ -43,3 +43,7 @@ A copy of the database is made daily in `data/backup` (seven kept). Uploaded fil
 ## Tests
 
 `node --test server/test.mjs`
+
+## Numbers on the home page
+
+`GET /api/pulse` returns two totals counted from the cases: open now, and completed in the last 30 days. A total under 10 is returned as 0 and the page hides it. The pages without a server never show these numbers.

@@ -58,17 +58,18 @@ const tellOffice = (t) => { if (sms.on && E.OFFICE_PHONE) try { limit('office', 
 /* drafting in the background; the case shows "drafting" until it ends */
 const busy = new Set();
 const images = (c) => c.files.filter((f) => f.by === 'client' && f.type.startsWith('image/')).slice(0, 5).map((f) => ({ type: f.type, data: S.readFile(f.k).toString('base64') }));
-function finish(id, r) { const c = S.case(id); if (!c || c.status !== 'drafting') return; Object.assign(c, r); c.status = c.back || 'preview'; delete c.back; c.draft ||= core.skeleton(c); S.save(c); }
+function finish(id, r) { const c = S.case(id); if (!c || c.status !== 'drafting') return; Object.assign(c, r); c.status = c.back || 'preview'; delete c.back; delete c.prog; c.draft ||= core.skeleton(c); S.save(c); }
 function draft(c, extra) {
   if (!ai || !c.ai) return finish(c.id, {});
   try { limit('ai', +E.AI_DAILY || 200, DAY); limit('ai:' + c._client, 15, DAY); } catch { return finish(c.id, { aiError: 'ה־AI עמוס כרגע. עורך דין יכין את המסמך.' }); }
-  busy.add(c.id);
-  ai.draft(c, images(c), extra).then((r) => { const L = (x) => (x || []).map(String).slice(0, 6); finish(c.id, { byAi: 1, aiError: '', summary: String(r.summary), missing: L(r.missing), flags: [...(r.cut ? ['הטיוטה נקטעה. יש להשלים את סופה.'] : []), ...L(r.flags)], outline: L(r.outline), draft: r.draft }); },
+  busy.add(c.id); const t0 = Date.now(), first = (c.back || 'preview') === 'preview', step = (o) => { const n = S.case(c.id); if (n?.status === 'drafting') { n.prog = { at: t0, ...n.prog, ...o }; S.save(n); } }; step({});
+  ai.draft(c, images(c), extra, step).then((r) => { const L = (x) => (x || []).map(String).slice(0, 6); finish(c.id, { byAi: 1, aiError: '', summary: String(r.summary), missing: L(r.missing), ...(first ? { aiAt: Date.now(), took: Date.now() - t0, checked: r.test ? r.test.length : null } : {}), flags: [...(r.cut ? ['הטיוטה נקטעה. יש להשלים את סופה.'] : []), ...(r.test ? r.test.map((x) => 'בבדיקה מול הפרטים: ' + x) : ['הבדיקה מול הפרטים לא הושלמה.']), ...L(r.flags)], outline: L(r.outline), draft: r.draft }); },
     (e) => { console.error('draft failed:', e.name, e.status || ''); finish(c.id, { aiError: 'ה־AI לא הצליח להכין טיוטה. עורך דין יכין אותה.' }); }).finally(() => busy.delete(c.id));
 }
 // A restart or a closed page must not leave a case stuck.
 const heal = (c) => { if (c.status === 'drafting' && !busy.has(c.id) && Date.now() - c.updated > 10 * MIN) { finish(c.id, {}); return S.case(c.id); } return c; };
 
+let pulse;
 const api = {
   async 'GET me'({ desk, user, client }) {
     const base = { ai: !!ai };
@@ -124,8 +125,9 @@ const api = {
   async 'POST cases/:id/redo'({ q, c, user, show }) { if (!user) stop(403, 'הפעולה הזו לא מותרת.'); const b = await json(q); c = S.case(c.id); if (!c || !core.OPEN(c) || c.status === 'drafting' || !c.ai || !ai) stop(409, 'אי אפשר להכין טיוטה עכשיו.'); Object.assign(c, { draft: String(b.draft ?? c.draft).slice(0, 2e5), back: c.status, status: 'drafting' }); c = S.save(c); draft(c, String(b.x || '').slice(0, 2000) + (c.draft ? '\nהטיוטה הקיימת:\n' + c.draft : '')); S.audit(user.login, 'redo', c.id); return { case: show(S.case(c.id)) }; },
   async 'POST cases/:id/do'({ q, id, user, client, show }) {
     const b = await json(q, 1e6), c = S.case(id) || stop(404, 'התיק לא נמצא.'), before = c.status, a = String(b.a), p = { ...(b.p && typeof b.p === 'object' ? b.p : {}), by: user?.name };
-    core.move(c, user ? user.role : 'client', a, p); if (a === 'fdel') S.dropFile(String(p.k)); const n = S.save(c); S.audit(user ? user.login : 'client:' + client, a, id);
+    if (a === 'answer' && !ai) stop(409, 'ה־AI לא זמין כרגע. כתבו את התשובות בהודעה.'); core.move(c, user ? user.role : 'client', a, p); if (a === 'answer') Object.assign(c, { status: 'drafting', back: 'preview' }); if (a === 'fdel') S.dropFile(String(p.k)); const n = S.save(c); S.audit(user ? user.login : 'client:' + client, a, id);
     if (user) { if (n.status !== before) tell(n, n.status); else if (['need', 'btl'].includes(a)) tell(n, a); } else if (a === 'send') tellOffice('לקוח שלח תיק לבדיקה.'); else if (a === 'msg') tellOffice('הודעה חדשה מלקוח.');
+    if (a === 'answer') { draft(n, 'עדכן את הטיוטה הקיימת לפי ההשלמות של הלקוח.\nהטיוטה הקיימת:\n' + n.draft); return { case: show(S.case(id)) }; }
     return { case: show(n) };
   },
   async 'POST cases/:id/files'({ q, id, url, user, client, show }) {
@@ -139,6 +141,9 @@ const api = {
   async 'POST prices'({ q, user }) { if (!user) stop(403, 'הפעולה הזו לא מותרת.'); S.meta('prices', JSON.stringify(cleanPrices((await json(q)).prices))); S.audit(user.login, 'prices'); prices = loadPrices(); return { prices }; },
   async 'POST hit'({ q, from }) { const b = await json(q, 500); if (!site.get(b.page)?.h['Content-Security-Policy'] || !['view', 'tel', 'wa', 'form'].includes(b.what)) return {}; try { limit('hit:' + from, 300, 60 * MIN); } catch { return {}; } S.run('INSERT INTO hits VALUES(?,?,?,1) ON CONFLICT(day, page, what) DO UPDATE SET n=n+1', new Date().toISOString().slice(0, 10), b.page, b.what); return {}; },
   async 'GET stats'({ user }) { if (!user) stop(403, 'הפעולה הזו לא מותרת.'); const d = new Date(Date.now() - 30 * DAY).toISOString().slice(0, 10); return { all: Object.fromEntries(S.all('SELECT what, sum(n) n FROM hits WHERE day>=? GROUP BY what', d).map((r) => [r.what, r.n])), pages: S.all("SELECT page, sum(n) n FROM hits WHERE day>=? AND what='view' GROUP BY page ORDER BY n DESC LIMIT 8", d) }; },
+  // Two totals for the board on the home page. Small numbers are not shown: they say little, and could point to a person.
+  async 'GET pulse'() { if (!pulse || Date.now() - pulse.at > 5 * MIN) { const L = S.changed(0).cases.filter((c) => !core.svc(c.service).pro), big = (n) => (n >= 10 ? n : 0); pulse = { at: Date.now(), open: big(L.filter((c) => core.OPEN(c) && c.status !== 'preview').length), done: big(L.filter((c) => c.status === 'done' && c.approved > Date.now() - 30 * DAY).length) }; } return { open: pulse.open, done: pulse.done }; },
+  async 'POST tell'({ q, from }) { if (!ai) stop(503, 'ה־AI לא זמין כרגע. אפשר למלא את הטופס לבד.'); const b = await json(q, 2e4), s = core.svc(b.id); if (!s || s.pro) stop(400, 'השירות לא נמצא.'); limit('tell-ip:' + from, 15, DAY); limit('ai', +E.AI_DAILY || 200, DAY); return ai.tell(s.id, String(b.text || '').slice(0, 3000)); },
   async 'POST ask'({ q, from }) { if (!ai) stop(503, ''); limit('ask:' + from, 10, 60 * MIN); limit('ai', +E.AI_DAILY || 200, DAY); return ai.route(String((await json(q)).text || '').slice(0, 1500)); },
   async 'POST slip'({ q, from, client }) {
     if (!ai) stop(503, ''); if (!client && sms.on) stop(401, 'צריך לאמת את הטלפון.'); limit('slip:' + from, 8, DAY); limit('ai', +E.AI_DAILY || 200, DAY);

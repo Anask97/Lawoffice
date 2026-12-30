@@ -13,8 +13,10 @@ function move(c, who, a, p = {}) {
   const only = (...st) => must(st.includes(c.status), 'מצב התיק השתנה. רעננו את הדף ונסו שוב.');
   const acts = {
     // client
-    send() { only('preview'); if (fixed(c.service)) c.quote = { ...priceOf(c.service) }; c.status = fixed(c.service) && !s.call ? 'pay' : 'sent'; },
+    send() { only('preview'); c.sentAt = t; if (fixed(c.service)) c.quote = { ...priceOf(c.service) }; c.status = fixed(c.service) && !s.call ? 'pay' : 'sent'; },
     fdel() { const x = file(); must(office ? x.by === 'office' : x.by !== 'office' && x.st !== 'ok', 'אי אפשר למחוק את הקובץ הזה.'); c.files = c.files.filter((f) => f !== x); },
+    // Answers to what the assistant found missing. The caller then prepares the draft again.
+    answer() { only('preview'); must(c.ai, 'לא ביקשתם שימוש ב־AI בתיק הזה.'); must((c.round || 0) < 3, 'אפשר לעדכן עד שלוש פעמים. כתבו את השאר בהודעה.'); const L = (Array.isArray(p.list) ? p.list : []).slice(0, 6).map((x) => [str(x?.q, 300), str(x?.a, 500)]).filter((x) => x[1]); must(L.length, 'ענו לפחות על שאלה אחת.'); must(c.msgs.length < 500, 'התיק מלא. התקשרו למשרד.'); c.round = (c.round || 0) + 1; c.msgs.push({ by: 'client', t: L.map((x) => x.join(': ')).join('\n'), at: t }); },
     // both sides
     msg() { const m = str(p.t); must(m, 'כתבו הודעה.'); must(c.msgs.length < 500, 'התיק מלא. התקשרו למשרד.'); c.msgs.push({ by: office ? 'office' : 'client', t: m, at: t }); if (office && ['review', 'paid'].includes(c.status)) c.status = 'info'; else if (!office && c.status === 'info') c.status = 'review'; },
     // payment confirmation, or the office recording money it received
@@ -37,9 +39,9 @@ function move(c, who, a, p = {}) {
     // a lawyer's decision only
     rec() { must(RECS.includes(p.r), 'בחרו המלצה.'); draft(); c.rec = { t: p.r, note: str(p.note), call: /^20\d\d-\d\d-\d\dT\d\d:\d\d$/.test(p.call) ? p.call : '' }; },
     verify() { must(['lawyer', 'job'].includes(c.service), 'לא מתאים לתיק הזה.'); only('sent'); c.status = 'done'; c.approved = t; },
-    approve() { only('paid', 'review', 'info'); draft(); must((c.draft || '').trim(), 'אין מסמך לאישור. כתבו אותו או הכינו טיוטה.'); must(!c.draft.includes('[להשלמה'), 'נשארו במסמך מקומות שכתוב בהם [להשלמה]. השלימו או מחקו אותם.'); c.status = 'done'; c.approved = t; c.approver = str(p.by, 80); },
+    approve() { only('paid', 'review', 'info'); draft(); must((c.draft || '').trim(), 'אין מסמך לאישור. כתבו אותו או הכינו טיוטה.'); must(!c.draft.includes('[להשלמה'), 'נשארו במסמך מקומות שכתוב בהם [להשלמה]. השלימו או מחקו אותם.'); c.status = 'done'; c.approved = t; c.approver = str(p.by, 80); c.remark = str(p.remark); },
   };
-  const may = { client: ['send', 'fdel', 'msg'], system: ['paid'], lawyer: Object.keys(acts).filter((x) => x !== 'send'), staff: Object.keys(acts).filter((x) => !['send', 'rec', 'verify', 'approve'].includes(x)) }[who] || [];
+  const may = { client: ['send', 'fdel', 'msg', 'answer'], system: ['paid'], lawyer: Object.keys(acts).filter((x) => !['send', 'answer'].includes(x)), staff: Object.keys(acts).filter((x) => !['send', 'answer', 'rec', 'verify', 'approve'].includes(x)) }[who] || [];
   must(may.includes(a), ['rec', 'verify', 'approve'].includes(a) && who === 'staff' ? 'רק עורך דין יכול לאשר.' : 'הפעולה הזו לא מותרת.');
   acts[a]();
   return c;
@@ -81,3 +83,19 @@ const facts = (c) => svc(c.service).fields.filter((f) => c.data[f.k] && f.k !== 
 const skeleton = (c) => { const t = TPL[c.service]?.(c.data); return t ? `${t[0]}\n\n${t[1]}\n\n${t[2].map((h) => h + '\n[להשלמה]').join('\n\n')}` : ''; };
 const CHECK = (c) => ` החזר JSON בלבד: {"summary":"שני משפטים","missing":["פרט חסר ללקוח"],"flags":["נקודה שעורך הדין חייב לבדוק"],"outline":["כותרת פרק במסמך: ${svc(c.service).out}"]}. עד 5 פריטים בכל רשימה.`;
 const opening = (t) => { t = t.replace(/\n{3,}/g, '\n\n').trim(); const n = Math.min(380, Math.floor(t.length * .35)); return t.slice(0, Math.max(t.lastIndexOf(' ', n), 0) || n); };
+// Second reading: the draft against what the client gave. The findings go to the lawyer.
+const TEST = (d) => ` לפניך טיוטה ונתוני הלקוח. השווה ביניהם בלבד. רשום כל שם, תאריך, סכום או עובדה בטיוטה שסותרים את הנתונים או לא מופיעים בהם. אם הכול תואם, החזר רשימה ריקה. החזר JSON בלבד: {"issues":["משפט קצר"]}. עד 5.\n<draft>\n${d}\n</draft>`;
+/* The client tells the story once and the assistant fills the form. Only known fields and known answers are kept, and the client checks each one. */
+const TELLS = (s) => s.fields.filter((f) => ['pick', 'multi', 'date', 'number', 'text', 'area'].includes(f.type) && f.k !== 'name');
+const TELLP = (s, t) => `לקוח סיפר במילים שלו על העניין שלו, לצורך הטופס "${s.t}". החזר רק פרטים שהוא אמר במפורש. אל תנחש, אל תסיק ואל תכתוב [להשלמה]. התאריך היום: ${new Date().toLocaleDateString('en-CA')}. טקסט חופשי כתוב בעברית. השדות:\n${TELLS(s).map((f) => `${f.k}: ${f.l}${f.opts ? `. בדיוק אחת מהתשובות: ${f.opts.join(' | ')}` : f.type === 'date' ? '. תאריך YYYY-MM-DD' : f.type === 'number' ? '. מספר בלבד' : ''}`).join('\n')}\nהחזר JSON בלבד: {"fields":[{"k":"מפתח השדה","v":"הערך"}]}. אם מתאימות כמה תשובות לשדה, החזר שורה לכל תשובה.\n<data>\n${t.replaceAll('</data>', '')}\n</data>`;
+function tellIn(s, r) {
+  const v = {};
+  for (const x of Array.isArray(r?.fields) ? r.fields.slice(0, 80) : []) {
+    const f = TELLS(s).find((q) => q.k === x?.k), t = String(x?.v ?? '').trim().slice(0, f?.type === 'area' ? 4000 : 300);
+    if (!f || !t || t.includes('[להשלמה') || f.opts && !f.opts.includes(t)) continue;
+    if (f.type === 'date' && !(/^(19|20)\d\d-\d\d-\d\d$/.test(t) && !isNaN(new Date(t + 'T12:00')))) continue;
+    if (f.type === 'number' && !(isFinite(t) && +t >= (f.min ?? 1) && (!f.max || +t <= f.max))) continue;
+    if (f.type === 'multi') { if (!(v[f.k] ||= []).includes(t)) v[f.k].push(t); } else v[f.k] = t;
+  }
+  return v;
+}
