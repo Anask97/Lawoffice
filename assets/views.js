@@ -26,10 +26,11 @@ const scanBtn = (need, main) => `<button type="button" class="btn ${main ? 'red'
 const up = (need, label, cls = 'ghost') => `<label class="btn ${cls} up">${label}<input type="file" data-up="${esc(need)}" accept="image/png,image/jpeg,image/webp,application/pdf" multiple></label>`;
 function docs(c, by) {
   const all = c.files || [], names = needs(c), desk = by === 'office';
+  const more = desk || isPro(c) ? [] : IDS.filter((_, i) => !names.some(([n]) => idKind(n) === i)).map((n) => [n]);
   const card = (f) => `<div class="fcard">${f.type === 'application/pdf' ? '<span class="pdf">PDF</span>' : `<img data-file="${f.k}" alt="">`}<div><b>${esc(f.n)}</b><small>${fmt(f.at)}</small><span class="fst f-${f.st}">${f.by === 'office' ? 'מהמשרד' : { new: 'התקבל, מחכה לבדיקה', ok: 'נבדק ומתאים', again: 'צריך צילום חדש' }[f.st]}</span></div><div class="fbtn"><a data-file="${f.k}" target="_blank" rel="noopener">פתיחה</a>${desk && f.by !== 'office' ? `<button data-act="fok" data-k="${f.k}">מתאים</button><button data-act="fno" data-k="${f.k}">לבקש שוב</button>` : f.by === by && f.st !== 'ok' ? `<button data-act="fdel" data-k="${f.k}">מחיקה</button>` : ''}</div></div>`;
-  const line = ([n, req]) => { const fs = all.filter((f) => f.need === n && f.by !== 'office'), good = fs.some((f) => f.st !== 'again'); return `<li class="${good ? 'has' : req ? 'miss' : ''}"><div class="nh"><div><b>${esc(n)}</b><small>${good ? 'יש בתיק' : fs.length ? 'צריך צילום חדש' : req ? 'חסר' : 'רק אם יש'}</small></div>${desk ? '' : `<div class="two">${scanBtn(n, isId(n) && !good)}${up(n, fs.length ? 'הוספת קבצים' : 'העלאת קבצים', good || !req || isId(n) ? 'ghost' : 'red')}</div>`}</div>${fs.map(card).join('')}</li>`; };
-  const rest = all.filter((f) => f.by !== 'office' && !names.some(([n]) => n === f.need)), mine = all.filter((f) => f.by === 'office');
-  return `<section class="docs"><h2>${desk ? 'מסמכי הלקוח' : 'המסמכים שלכם'}</h2><p class="mute">אפשר לבחור כמה קבצים יחד או לגרור אותם לכאן. תמונה או PDF, עד 15 מגה לקובץ.${SRV ? '' : ' בפיילוט העלו רק מסמכים לדוגמה.'}</p><ul class="needs">${names.map(line).join('')}<li class="${rest.length ? 'has' : ''}"><div class="nh"><div><b>${OTHER}</b><small>כל דבר שיכול לעזור</small></div>${desk ? '' : `<div class="two">${scanBtn(OTHER)}${up(OTHER, 'העלאת קבצים')}</div>`}</div>${rest.map(card).join('')}</li></ul>
+  const line = ([n, req]) => { const fs = all.filter((f) => f.need === n && f.by !== 'office'), good = fs.some((f) => f.st !== 'again'); return `<li class="${good ? 'has' : req ? 'miss' : ''}"><div class="nh">${isId(n) ? IDART[idKind(n)] : ''}<div><b>${esc(n)}</b><small>${good ? 'יש בתיק' : fs.length ? 'צריך צילום חדש' : req ? 'חסר' : isId(n) ? 'רק אם המשרד ביקש' : 'רק אם יש'}</small></div>${desk ? '' : `<div class="two">${scanBtn(n, isId(n) && !good)}${up(n, fs.length ? 'הוספת קבצים' : 'העלאת קבצים', good || !req || isId(n) ? 'ghost' : 'red')}</div>`}</div>${fs.map(card).join('')}</li>`; };
+  const rest = all.filter((f) => f.by !== 'office' && !names.some(([n]) => n === f.need) && !more.some(([n]) => n === f.need)), idRest = rest.filter((f) => isId(f.need)), other = rest.filter((f) => !isId(f.need)), ids = [...names.filter(([n]) => isId(n)), ...more], mine = all.filter((f) => f.by === 'office');
+  return `<section class="docs"><h2>${desk ? 'מסמכי הלקוח' : 'המסמכים שלכם'}</h2><p class="mute">אפשר לבחור כמה קבצים יחד או לגרור אותם לכאן. תמונה או PDF, עד 15 מגה לקובץ.${SRV ? '' : ' בפיילוט העלו רק מסמכים לדוגמה.'}</p>${ids.length || idRest.length ? `<h3>מסמכים מזהים</h3><p class="mute">תעודת זהות, דרכון ורישיון נהיגה, כל אחד במקום שלו. הם לא נשלחים ל־AI.</p><ul class="needs idl">${ids.map(line).join('')}${idRest.length ? `<li class="has">${idRest.map(card).join('')}</li>` : ''}</ul><h3>קבצים אחרים</h3><p class="mute">תלושים, חוזים, מכתבים ומסמכים רפואיים.</p>` : ''}<ul class="needs">${names.filter(([n]) => !isId(n)).map(line).join('')}<li class="${other.length ? 'has' : ''}"><div class="nh"><div><b>${OTHER}</b><small>כל דבר שיכול לעזור</small></div>${desk ? '' : `<div class="two">${scanBtn(OTHER)}${up(OTHER, 'העלאת קבצים')}</div>`}</div>${other.map(card).join('')}</li></ul>
   ${mine.length || desk ? `<h3>מסמכים מהמשרד</h3>${mine.map(card).join('')}${desk ? `<div class="row">${up('מהמשרד', 'העלאת מסמך ללקוח', 'dark')}</div><form data-act="need" class="inline"><label for="need">לבקש מהלקוח מסמך נוסף</label><input id="need" required placeholder="למשל: אישור ניהול חשבון"><button class="btn ghost">שליחת הבקשה</button></form>` : ''}` : ''}<p class="err" role="alert"></p></section>`;
 }
 
@@ -86,12 +87,12 @@ function fieldHtml(f, v) {
   const lab = `<label for="${id}">${f.l}${f.req ? '' : ' <small>(לא חובה)</small>'}</label>${hint}`;
   if (f.type === 'area') return `<div>${lab}<textarea id="${id}" name="${f.k}" rows="4"${r}${d}>${val}</textarea></div>`;
   if (f.type === 'sign') return `<div class="sign"><h2>${f.l}</h2><p>אני מאשר למשרד לקרוא את המסמכים הרפואיים שמסרתי, רק כדי להכין אותי לוועדה ולייעץ לי. אפשר לבטל את האישור בכל עת, בהודעה למשרד.</p><canvas width="640" height="200" aria-label="מקום לחתימה"></canvas><div class="row"><button type="button" class="btn ghost" data-act="wipe">ניקוי</button><label class="agree"><input type="checkbox" id="typed"><span>נוח לי יותר לחתום בשם שהקלדתי למעלה</span></label></div><p class="mute">כדי לבקש מסמכים מקופת חולים או מבית חולים, המשרד יחתים אתכם על הטופס שלהם.</p></div>`;
-  if (f.type === 'slip') return `<div class="slip"><label for="${id}">${f.l} <small>(לא חובה)</small></label>${pickFiles(id, 'תלושי שכר')}<div class="flist">${fileList()}</div><label class="agree"><input type="checkbox" id="slipok"><span>אני מסכים שעד שלושה צילומים אחרונים יישלחו ל־AI של Claude כדי לקרוא אותם. הסתירו קודם את מספר הזהות וחשבון הבנק.</span></label><button type="button" class="btn dark" data-act="slip">קריאת התלושים</button><p id="slipmsg" role="status">${esc(form?.note || '')}</p></div>`;
-  if (f.type === 'file') return `<div>${lab}<div class="two">${scanBtn(DROP[form.id] || OTHER)}${pickFiles(id, DROP[form.id] || OTHER)}</div><div class="flist" role="status">${fileList()}</div><p class="mute">אפשר לבחור כמה קבצים יחד ולהוסיף עוד, עד ${MANY}. הם נשמרים בתיק אחרי השליחה. ל־AI נשלחות רק חמש התמונות הראשונות, ורק אם תאשרו בסוף.</p></div>`;
+  if (f.type === 'slip') return slipBox();
+  if (f.type === 'file') return `<div>${lab}<div class="two">${scanBtn(DROP[form.id] || OTHER)}${pickFiles(id, DROP[form.id] || OTHER)}</div><div class="flist" role="status">${fileList()}</div><p class="mute">אפשר לבחור כמה קבצים יחד ולהוסיף עוד, עד ${MANY}. הם נשמרים בתיק אחרי השליחה. ל־AI נשלחות רק חמש התמונות הראשונות, ורק אם תאשרו בסוף.</p>${form.id === 'trans' ? '' : idPick()}</div>`;
   return `<div>${lab}<input id="${id}" name="${f.k}" type="${f.type}" value="${val}"${r}${d}${f.type === 'number' ? ` min="${f.min ?? 1}"${f.max ? ` max="${f.max}"` : ''} step="any" inputmode="decimal"` : ''}${f.auto ? ` autocomplete="${f.auto}"` : ''}></div>`;
 }
 const pickFiles = (id, need) => `<label class="btn ghost up">בחירת קבצים<input id="${id}" type="file" data-pick="${need}" accept="${ACCEPT}" multiple></label>`;
-const fileList = () => (form.files.length ? `<b>${form.files.length === 1 ? 'קובץ אחד מצורף' : `${form.files.length} קבצים מצורפים`}</b><ul>${form.files.map((x, i) => `<li><span>${esc(x.file.name)}</span><button type="button" class="link" data-act="unfile" data-i="${i}" aria-label="הסרת ${esc(x.file.name)}">הסרה</button></li>`).join('')}</ul>` : '');
+const fileList = () => { const item = (x, i) => `<li><span>${isId(x.need) ? `<b>${esc(x.need)}</b> ` : ''}${esc(x.file.name)}</span><button type="button" class="link" data-act="unfile" data-i="${i}" aria-label="הסרת ${esc(x.file.name)}">הסרה</button></li>`, part = (t, ok) => { const L = form.files.map((x, i) => [x, i]).filter(([x]) => isId(x.need) === ok); return L.length ? `<b>${t}</b><ul>${L.map(([x, i]) => item(x, i)).join('')}</ul>` : ''; }, n = form.files.filter((x) => !isId(x.need)).length; return part(n === 1 ? 'קובץ אחד מצורף' : `${n} קבצים מצורפים`, false) + part('מסמכים מזהים', true); };
 const showFiles = () => { const e = app.querySelector('.flist'); if (e) e.innerHTML = fileList(); };
 // Files add up over several choices. Unsuitable ones are named, and the rest stay.
 function addFiles(list, need) { const bad = []; for (const file of list) { const no = okFile(file); if (no) bad.push(`${file.name}: ${no}`); else if (form.files.length >= MANY) { bad.push(`אפשר לצרף עד ${MANY} קבצים. את השאר אפשר להעלות בתיק`); break; } else if (!form.files.some((x) => x.file.name === file.name && x.file.size === file.size && x.file.lastModified === file.lastModified)) form.files.push({ file, need }); } showFiles(); fail(bad.join('. ')); }
@@ -105,6 +106,7 @@ let form = null;
 const dkey = (id) => 'kabaha-form-' + id;
 const keep = () => { if (form && !form.edit) try { localStorage.setItem(dkey(form.id), JSON.stringify(form.v)); } catch {} };
 const PRIVACY = '<details class="priv"><summary>מה קורה עם הפרטים שלי?</summary><p>אין חובה בחוק למסור את הפרטים. בלי שם וטלפון לא נוכל לחזור אליכם, ובלי שאר הפרטים המסמך עלול להיות חלקי. הפרטים והקבצים מיועדים להכנת המסמך, לייעוץ ולקשר איתכם. אחראי עליהם: משרד עו״ד מוניר כבהא, 04-6254104. הם עוברים לשירות האחסון של האתר, ורק אם סימנתם אישור גם לשירות ה־AI של Claude מחברת Anthropic. אם תשלמו באתר, גם לחברת הסליקה. אפשר לבקש מהמשרד לראות את המידע ולתקן אותו. הפירוט המלא ב<a href="privacy.html">דף הפרטיות</a>.</p></details>';
+const attached = () => [...form.files, ...(form.id === 'pay' ? slipFiles() : [])];
 const verified = () => cases.some((c) => c.service === 'lawyer' && c.status === 'done');
 function vNew(id) {
   const s = svc(id); if (!s) return vMissing();
@@ -118,7 +120,7 @@ function vNew(id) {
   <ol>${names.map((t, i) => `<li class="${i < form.step ? 'past' : i === form.step ? 'now' : ''}">${i !== form.step && i <= form.top ? `<button type="button" data-act="goto" data-i="${i}">${t}</button>` : `<span${i === form.step ? ' aria-current="step"' : ''}>${t}</span>`}</li>`).join('')}</ol>
   ${need.length ? `<details class="prep"${innerWidth > 1020 ? ' open' : ''}><summary>מה כדאי להכין</summary><ul>${need.map(([t, r]) => `<li>${t}${r ? '' : ', אם יש'}</li>`).join('')}</ul><p>אפשר להעלות גם אחר כך, בתיק.</p></details>` : ''}</aside>
   <form class="form card" data-act="step"><div class="stephead"><small>שלב ${form.step + 1} מתוך ${n + 1}</small><h2>${last ? 'בדיקה ושליחה' : p.t}</h2><p>${last ? 'עברו על הפרטים. אפשר לתקן כל חלק.' : p.hint}</p></div>
-  ${last ? `<div class="review">${details({ service: id, data: form.v }, 1)}</div>${form.files.length ? `<p>יצורפו לתיק ${form.files.length} קבצים.</p>` : ''}${id === 'lawyer' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני עורך דין עם רישיון בתוקף, ומאשר למשרד לבדוק זאת מול לשכת עורכי הדין.</span></label>' : id === 'job' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני מאשר למשרד לשמור את הפרטים כדי לטפל במועמדות שלי.</span></label>' : `<label class="agree"><input type="checkbox" id="agree" required><span>ברור לי שאין למסמך תוקף לפני בדיקה ואישור של עורך דין.</span></label>${SRV && !info.ai ? '' : '<label class="agree"><input type="checkbox" id="useai"><span>אני מסכים שהפרטים שמסרתי, כולל צילומים ומידע רפואי, יישלחו ל־AI כדי להכין טיוטה. בלי סימון, עורך דין יכין אותה בעצמו.</span></label>'}`}${PRIVACY}` : tellBox(id) + p.fields.map((f) => (form.ai?.includes(f.k) && text(f, form.v[f.k]) ? `<div class="byai">${fieldHtml(f, form.v)}<small>ה־AI מילא. בדקו.</small></div>` : fieldHtml(f, form.v))).join('')}
+  ${last ? `<div class="review">${details({ service: id, data: form.v }, 1)}</div>${attached().length ? `<p>${attached().length === 1 ? 'יצורף לתיק קובץ אחד.' : `יצורפו לתיק ${attached().length} קבצים.`}</p>` : ''}${id === 'lawyer' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני עורך דין עם רישיון בתוקף, ומאשר למשרד לבדוק זאת מול לשכת עורכי הדין.</span></label>' : id === 'job' ? '<label class="agree"><input type="checkbox" id="agree" required><span>אני מאשר למשרד לשמור את הפרטים כדי לטפל במועמדות שלי.</span></label>' : `<label class="agree"><input type="checkbox" id="agree" required><span>ברור לי שאין למסמך תוקף לפני בדיקה ואישור של עורך דין.</span></label>${SRV && !info.ai ? '' : '<label class="agree"><input type="checkbox" id="useai"><span>אני מסכים שהפרטים שמסרתי, כולל צילומים ומידע רפואי, יישלחו ל־AI כדי להכין טיוטה. בלי סימון, עורך דין יכין אותה בעצמו.</span></label>'}`}${PRIVACY}` : tellBox(id) + (id === 'pay' && form.step && form.step < 4 ? slipSide() : '') + p.fields.map((f) => (form.ai?.includes(f.k) && text(f, form.v[f.k]) ? `<div class="byai">${fieldHtml(f, form.v)}<small>ה־AI מילא. בדקו.</small></div>` : fieldHtml(f, form.v))).join('')}
   <p class="err" role="alert"></p><div class="row"><button class="btn red">${last ? (s.pro ? 'שליחה למשרד' : form.edit ? 'שמירה ועדכון התיק' : 'פתיחת התיק ותצוגה מקדימה') : 'המשך'}</button>${form.step ? '<button type="button" class="btn ghost" data-act="prev">חזרה</button>' : ''}<small class="saved">${form.edit ? '' : 'נשמר בדפדפן הזה. אפשר לעצור ולחזור.'}</small></div></form></div>`;
 }
 function collect(f, final) {
@@ -134,7 +136,7 @@ async function start(c, files) {
   if (SRV) { let bad = 0; for (const x of files) try { await putFile(c.id, x.file, x.need, 'client'); } catch { bad = 1; } const n = put((await api(`cases/${c.id}/start`, { body: {} })).case); if (bad) n.fileErr = 1; watch(); return refresh(); }
   for (const x of files) try { await putFile(c.id, x.file, x.need, 'client'); } catch { const q = cases.find((y) => y.id === c.id); if (q) q.fileErr = 1; }
   c = cases.find((y) => y.id === c.id) || c;
-  return c.ai ? makeDraft(c, files.map((x) => x.file).filter((x) => x.type.startsWith('image/')), '', isPro(c) ? 'sent' : 'preview') : manual(c);
+  return c.ai ? makeDraft(c, await aiPics(files), '', isPro(c) ? 'sent' : 'preview') : manual(c);
 }
 
 /* client */
@@ -236,13 +238,13 @@ function vDeskCase(id) {
     ${['paid', 'review', 'info'].includes(c.status) ? `<form data-act="approve" class="inline"><label for="remark">הערות ללקוח <small>(לא חובה)</small></label><textarea id="remark" rows="3" placeholder="למשל: תיקנתי את סעיף הפיצוי, ולפני החתימה צריך לצרף נסח."></textarea><label class="agree"><input type="checkbox" id="read" required><span>קראתי, תיקנתי ואני מאשר את המסמך כעורך הדין המטפל.</span></label><button class="btn red">אישור ומסירה ${s.pro ? 'לעורך הדין' : 'ללקוח'}</button></form>` : ''}${open && !busy ? '<button class="btn ghost" data-act="close">סגירה בלי מסמך</button>' : ''}
   </aside></div>${msgs(c, 'office')}`;
 }
-const vServices = () => `<h1>במה נתחיל?</h1><p class="sub">ממלאים, רואים תצוגה מקדימה, ורק אז מחליטים אם לשלוח לעורך דין.</p>${canAi() ? `<form data-act="tell" class="tellbox"><label for="tell">ספרו מה קרה, וה־AI ימלא את הטופס</label><textarea id="tell" rows="3" required maxlength="3000" placeholder="למשל: עבדתי ארבע שנים בחנות, הרווחתי 7,000 ש״ח בחודש, ולפני חודש פיטרו אותי בלי מכתב."></textarea><label class="agree"><input type="checkbox" required><span>${TELLOK}</span></label><button class="btn red">מילוי הטופס</button><p class="tellmsg" role="status"></p></form><h2>או בחרו לבד</h2>` : ''}${`<div class="tiles">${CATS.map(([t, ids]) => `<section class="scat"><img src="assets/img/${SHOT[ids[0]]}.jpg" alt="" loading="lazy"><h2>${t}</h2><ul>${ids.map((i) => `<li><a href="#new-${i}">${svc(i).t}</a></li>`).join('')}</ul></section>`).join('')}</div>`}`;
+const vServices = () => `<h1>במה נתחיל?</h1><p class="sub">ממלאים, רואים תצוגה מקדימה, ורק אז מחליטים אם לשלוח לעורך דין.</p>${canAi() ? `<form data-act="tell" class="tellbox"><label for="tell">ספרו מה קרה, וה־AI ימלא את הטופס</label><textarea id="tell" rows="3" required maxlength="3000" placeholder="למשל: עבדתי ארבע שנים בחנות, הרווחתי 7,000 ש״ח בחודש, ולפני חודש פיטרו אותי בלי מכתב."></textarea><label class="agree"><input type="checkbox" required><span>${TELLOK}</span></label><button class="btn red">מילוי הטופס</button><p class="tellmsg" role="status"></p></form><h2>או בחרו לבד</h2>` : ''}${`<div class="tiles">${CATS.map(([t, ids]) => `<section class="scat"><img src="assets/img/${SHOT[ids[0]]}.jpg" alt="" loading="lazy"><h2>${t}</h2><ul>${ids.map((i) => `<li><a href="#new-${i}">${svc(i).t}</a></li>`).join('')}${ids[0] === 'pay' ? '<li><a href="#salary">חישוב שכר ובדיקת תלוש</a></li>' : ''}</ul></section>`).join('')}</div>`}`;
 
 let last = '';
 function route(keep) {
   const h = location.hash.slice(1), [v, ...r] = h.split('-'), id = r.join('-');
   if (SRV === 'desk' && !h) return void location.replace('#desk');
-  const map = SRV === 'desk' ? { desk: () => (!me ? (ready ? vOffice() : vMissing()) : id ? vDeskCase(id) : vDesk()) } : { services: vServices, new: () => vNew(id), my: vMy, case: () => (SRV && ready && !me ? vEnter() : vCase(id)), pro: vPro, ...(SRV ? { in: () => vInvite(id) } : { desk: () => (id ? vDeskCase(id) : vDesk()) }) };
+  const map = SRV === 'desk' ? { desk: () => (!me ? (ready ? vOffice() : vMissing()) : id ? vDeskCase(id) : vDesk()) } : { services: vServices, salary: vSalary, new: () => vNew(id), my: vMy, case: () => (SRV && ready && !me ? vEnter() : vCase(id)), pro: vPro, ...(SRV ? { in: () => vInvite(id) } : { desk: () => (id ? vDeskCase(id) : vDesk()) }) };
   const fn = map[v]; homeEl.hidden = !!fn; app.hidden = !fn;
   if (fn) { app.innerHTML = `<div class="wrap">${fn()}</div>`; hydrate(); if (!keep && h !== last) { window.enter?.(app); scrollTo(0, 0); } }
   else if (!keep && h) document.getElementById(h)?.scrollIntoView();
@@ -250,14 +252,14 @@ function route(keep) {
 }
 // Another update must not wipe what someone is typing.
 function refresh() {
-  if (/^#new-/.test(location.hash)) return;
+  if (/^#(new-|salary)/.test(location.hash)) return;
   const typed = [...app.querySelectorAll('textarea:not([readonly]),input:not([type=checkbox]):not([type=file]):not([type=search])')].some((e) => e.value !== e.defaultValue);
   if (typed || app.contains(document.activeElement) && /TEXTAREA|INPUT/.test(document.activeElement.tagName) && document.activeElement.type !== 'file') return;
   route(true);
 }
 const cur = () => cases.find((c) => c.id === location.hash.split('-').slice(1).join('-'));
 const fail = (t) => { const e = [...app.querySelectorAll('.err')].find((x) => x.offsetParent) || app.querySelector('.err') || app.querySelector('.wrap').appendChild(Object.assign(document.createElement('p'), { className: 'err' })); e.textContent = typeof t === 'string' ? t : t?.say ? t.say : 'השמירה נכשלה. בדקו את החיבור ונסו שוב.'; };
-const done = (n) => { if (!form.edit) try { localStorage.removeItem(dkey(form.id)); } catch {} form = null; tabFor = ''; location.hash = 'case-' + n.id; };
+const done = (n) => { if (!form.edit) try { localStorage.removeItem(dkey(form.id)); } catch {} if (form.id === 'pay') SL = SL0(); form = null; tabFor = ''; location.hash = 'case-' + n.id; };
 const step = (i) => { form.step = i; route(); window.enter?.(app); scrollTo(0, 0); app.querySelector('.stephead h2')?.setAttribute('tabindex', '-1'); app.querySelector('.stephead h2')?.focus({ preventScroll: true }); };
 
 app.addEventListener('submit', async (ev) => {
@@ -272,7 +274,7 @@ app.addEventListener('submit', async (ev) => {
       }
       const hole = P.findIndex((q) => q.fields.some((x) => x.req && !text(x, form.v[x.k]) || x.type === 'sign' && !form.sign && !form.edit)); if (hole >= 0) { step(hole); return fail('חסר כאן פרט אחד. מלאו אותו והמשיכו.'); }
       const old = form.edit && cases.find((x) => x.id === form.edit), bad = s.check?.({ ...form.v, _img: form.files.length || old?.files?.length }); if (bad) return fail(bad);
-      const data = form.v, files = form.files, calc = { data, instant: s.instant(data), ...(s.money ? { money: s.money(data) } : {}), ai: !!f.querySelector('#useai')?.checked, status: 'drafting', draft: '', missing: [], flags: [], outline: [], summary: '', aiError: '' };
+      const data = form.v, files = attached(), calc = { data, instant: s.instant(data), ...(s.money ? { money: s.money(data) } : {}), ai: !!f.querySelector('#useai')?.checked, status: 'drafting', draft: '', missing: [], flags: [], outline: [], summary: '', aiError: '' };
       if (SRV) {
         if (!me && info.sms && !(await signIn(data.phone))) return;
         const body = { service: s.id, data, ai: calc.ai, sign: form.sign, files: files.length }; f.querySelector('.btn').disabled = true;
@@ -302,21 +304,22 @@ app.addEventListener('submit', async (ev) => {
     if (op === 'got') return await go('paid', { how: val('#got') });
   } catch (e) { f.querySelector('.btn')?.removeAttribute('disabled'); fail(e); }
 });
-app.addEventListener('input', (ev) => { const f = ev.target.closest('form[data-act=step]'); if (f && form && ev.target.type !== 'file') { collect(f); } });
+app.addEventListener('input', (ev) => { if (ev.target.dataset.sal) return salIn(ev.target); const f = ev.target.closest('form[data-act=step]'); if (f && form && ev.target.type !== 'file') { collect(f); } });
 app.addEventListener('change', async (ev) => {
-  const el = ev.target; if (el.dataset.pick) { addFiles(el.files, el.dataset.pick); el.value = ''; return; }
+  const el = ev.target; if ('slip' in el.dataset) { const L = [...el.files]; el.value = ''; return void addSlips(L); } if (el.dataset.pick) { addFiles(el.files, el.dataset.pick); el.value = ''; return; }
   if (!el.dataset.up) return; const c = cur(), by = location.hash.startsWith('#desk') ? 'office' : 'client', box = el.closest('.up'); if (!c || !el.files.length) return;
   box.classList.add('busy'); sendFiles(c.id, el.files, el.dataset.up, by, (t) => { box.firstChild.textContent = t; });
 });
 /* dropping files on a line of the list, or on the form */
-const dropOn = (e) => e.dataTransfer?.types.includes('Files') && e.target.closest?.('.needs > li, .form')?.querySelector('[data-up],[data-pick]');
+const dropOn = (e) => e.dataTransfer?.types.includes('Files') && e.target.closest?.('.needs > li, .form')?.querySelector('[data-slip],[data-up],[data-pick]');
 app.addEventListener('dragover', (e) => { if (dropOn(e)) e.preventDefault(); });
-app.addEventListener('drop', (e) => { const i = dropOn(e); if (!i) return; e.preventDefault(); const L = e.dataTransfer.files, c = cur(); if (i.dataset.pick) addFiles(L, i.dataset.pick); else if (c) { const b = i.closest('.up'); b.classList.add('busy'); sendFiles(c.id, L, i.dataset.up, 'client', (t) => { b.firstChild.textContent = t; }); } });
+app.addEventListener('drop', (e) => { const i = dropOn(e); if (!i) return; e.preventDefault(); const L = e.dataTransfer.files, c = cur(); if ('slip' in i.dataset) addSlips(L); else if (i.dataset.pick) addFiles(L, i.dataset.pick); else if (c) { const b = i.closest('.up'); b.classList.add('busy'); sendFiles(c.id, L, i.dataset.up, 'client', (t) => { b.firstChild.textContent = t; }); } });
 app.addEventListener('click', async (ev) => {
   const go = ev.target.closest('a[data-tab]'); if (go) { tabFor = go.hash.slice(6); tab = go.dataset.tab; return; }
   const b = ev.target.closest('button[data-act]'); if (!b) return; const c = cur(), a = b.dataset.act, k = b.dataset.k, i = +b.dataset.i;
   if (a === 'unfile') { form.files.splice(i, 1); return showFiles(); }
-  if (a === 'scan') return openScan(b.dataset.need, (L) => { if (form && b.closest('.form')) addFiles(L, b.dataset.need); else if (c) sendFiles(c.id, L, b.dataset.need, 'client'); });
+  if (slipAct(a, b) || salAct(a, b)) return;
+  if (a === 'scan') return openScan(b.dataset.need, (L) => { if (b.closest('.slip')) return addSlips(L); if (form && b.closest('.form')) addFiles(L, b.dataset.need); else if (c) sendFiles(c.id, L, b.dataset.need, 'client'); });
   if (['prev', 'goto', 'add', 'del', 'copy'].includes(a)) {
     const f = app.querySelector('form[data-act=step]'); collect(f);
     if (a === 'prev') return step(form.step - 1); if (a === 'goto') return step(i);

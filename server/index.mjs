@@ -27,7 +27,7 @@ const backup = () => { try { S.backup(); } catch (e) { console.error('backup fai
 
 /* site files: only pages and assets, read once */
 const site = new Map(), TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2' };
-const csp = (html) => `default-src 'none'; script-src ${[...html.matchAll(/<script(?![^>]*type="application)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`).join(' ') || "'none'"}; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`;
+const csp = (html) => `default-src 'none'; script-src 'self' ${[...html.matchAll(/<script(?![^>]*type="application)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`).join(' ')}; worker-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`;
 function add(url, file, change = (x) => x) {
   let body = readFileSync(join(ROOT, file)); const ext = extname(file), h = { 'Content-Type': TYPES[ext] };
   if (ext === '.html') { const t = change(body.toString()); body = Buffer.from(t); h['Content-Security-Policy'] = csp(t); h['Cache-Control'] = 'no-cache'; } else h['Cache-Control'] = 'public, max-age=86400';
@@ -36,7 +36,7 @@ function add(url, file, change = (x) => x) {
 const mark = (m) => (t) => t.replace('<html ', `<html data-server="${m}" `);
 for (const d of ['', 'ar/', 'en/', 'de/', 'tr/']) for (const f of readdirSync(join(ROOT, d))) if (f.endsWith('.html')) { add('/' + d + f, d + f, mark('client')); if (f === 'index.html') add('/' + d, d + f, mark('client')); }
 add('/desk', 'index.html', (t) => mark('desk')(t).replace('<head>', '<head>\n<meta name="robots" content="noindex">'));
-(function walk(d) { for (const f of readdirSync(join(ROOT, d))) { const p = d + '/' + f; if (statSync(join(ROOT, p)).isDirectory()) walk(p); else if (TYPES[extname(f)] && !['.js', '.css'].includes(extname(f))) add('/' + p, p); } })('assets');
+(function walk(d) { for (const f of readdirSync(join(ROOT, d))) { const p = d + '/' + f; if (statSync(join(ROOT, p)).isDirectory()) walk(p); else if (TYPES[extname(f)] && (d === 'assets/pdf' || !['.js', '.css'].includes(extname(f)))) add('/' + p, p); } })('assets');
 for (const f of ['robots.txt', 'sitemap.xml']) if (existsSync(join(ROOT, f))) add('/' + f, f);
 
 /* requests */
@@ -57,7 +57,8 @@ const tellOffice = (t) => { if (sms.on && E.OFFICE_PHONE) try { limit('office', 
 
 /* drafting in the background; the case shows "drafting" until it ends */
 const busy = new Set();
-const images = (c) => c.files.filter((f) => f.by === 'client' && f.type.startsWith('image/')).slice(0, 5).map((f) => ({ type: f.type, data: S.readFile(f.k).toString('base64') }));
+// Never identity documents, payslips or a locked PDF; at most five files and 20 MB.
+const images = (c) => { let sum = 0; return c.files.filter((f) => f.by === 'client' && !core.isId(f.need || '') && f.need !== 'תלושי שכר' && /^(image\/|application\/pdf$)/.test(f.type)).map((f) => ({ type: f.type, b: S.readFile(f.k) })).filter((x) => (x.type !== 'application/pdf' || !x.b.includes('/Encrypt')) && (sum += x.b.length) < 2e7).slice(0, 5).map((x) => ({ type: x.type, data: x.b.toString('base64') })); };
 function finish(id, r) { const c = S.case(id); if (!c || c.status !== 'drafting') return; Object.assign(c, r); c.status = c.back || 'preview'; delete c.back; delete c.prog; c.draft ||= core.skeleton(c); S.save(c); }
 function draft(c, extra) {
   if (!ai || !c.ai) return finish(c.id, {});

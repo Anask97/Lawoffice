@@ -7,7 +7,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const part = (f) => readFileSync(join(ROOT, 'assets', f), 'utf8');
 const page = part('portal.js').replace('/*PLANS*/', () => part('plans.js')).replace('/*FLOW*/', () => part('flow.js'));
 const src = page.slice(page.indexOf('{\n') + 2, page.indexOf('/* storage */'));
-export const core = new Function(`"use strict"; const SRV = 'rules'; let prices = {};\n${src}\nreturn { svc, move, SERVICES, DEFAULTS, CAP, RULES, CHECK, TEST, TELLP, tellIn, TELLS, facts, skeleton, opening, sumOf, fixed, priceOf, OPEN, setPrices: (p) => { prices = p; } };`)();
+export const core = new Function(`"use strict"; const SRV = 'rules'; let prices = {};\n${src}\nreturn { svc, move, SERVICES, DEFAULTS, CAP, RULES, CHECK, TEST, TELLP, tellIn, TELLS, facts, isId, SLIPQ, SLIPP, skeleton, opening, sumOf, fixed, priceOf, OPEN, setPrices: (p) => { prices = p; } };`)();
 const { svc, SERVICES, CAP } = core;
 
 const no = (say) => { throw { say, code: 400 }; };

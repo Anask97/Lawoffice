@@ -55,7 +55,7 @@ function signIn(phone) {
   });
 }
 async function askSlip(imgs) {
-  if (!me && info.sms && !(await signIn(form.v.phone))) throw 0;
+  if (!me && info.sms && !(await signIn(form?.v.phone))) throw 0;
   const L = []; for (const f of imgs) { const b = await shrink(f), u = await new Promise((r) => { const x = new FileReader(); x.onload = () => r(x.result); x.readAsDataURL(b); }); L.push({ type: b.type, data: u.slice(u.indexOf(',') + 1) }); }
   return api('slip', { body: { imgs: L } });
 }

@@ -56,3 +56,10 @@ Money check (`RATE` and `money()` in `assets/portal.js`): estimates severance, n
 ## Successes and the case blog
 
 Texts live in `src/cases.mjs` (`WINS`, `POSTS`) and are published only once that file exists. Before approval they stay in `src/cases.draft.mjs`, which git ignores because this repository is public. See them with `node src/build.mjs --preview`, which writes to `preview/`. After a lawyer approves: rename the file to `cases.mjs`, build and commit. No names, case numbers, exact dates or fees.
+
+## Payslips, salary and identity documents
+
+- `assets/slip.js`: opens payslips on the visitor's device with Mozilla PDF.js 4.10.38 (`assets/pdf/`, Apache 2.0), covers numbers of eight digits or more, asks for the password of a locked file without keeping it, and sends only the covered picture to the AI after consent. What the AI may return is listed once, in `SLIPQ` in `assets/flow.js`, for the page and the server.
+- Salary page `#salary`: gross to net on the device. Review `TAX` in `assets/slip.js` every January (tax steps, credit point, National Insurance and health rates, pension cap).
+- Identity card, passport and driving licence have their own places (`IDS`, `isId` in `assets/flow.js`) and are never passed to the AI, in the page or on the server.
+- `src/questions.mjs`: questions and answers for `faq.html`, with the official source of each group (`SRC`). `STATS` in `src/cases.mjs`: totals from the office's case system; change them together with `UPDATED`.

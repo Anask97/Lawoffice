@@ -6,5 +6,6 @@ const file = new URL(PREVIEW ? './cases.draft.mjs' : './cases.mjs', import.meta.
 const cases = existsSync(file) ? await import(file) : { WINS: [], POSTS: [] };
 export const WINS = cases.WINS.filter((w) => !w.hold);
 export const UPDATED = cases.UPDATED || '';
+export const STATS = cases.STATS;
 export const POSTS = cases.POSTS.filter((p) => !p.hold);
-export const WIN_AREAS = [['road', 'תאונות דרכים', 'road'], ['work', 'תאונות עבודה ונזקי גוף', 'work'], ['nii', 'ביטוח לאומי', 'clinic'], ['debt', 'ערבויות וחובות', 'bills']];
+export const WIN_AREAS = [['road', 'תאונות דרכים', 'road'], ['work', 'תאונות עבודה ונזקי גוף', 'work'], ['nii', 'ביטוח לאומי', 'clinic'], ['job', 'דיני עבודה', 'about'], ['debt', 'ערבויות וחובות', 'bills']];

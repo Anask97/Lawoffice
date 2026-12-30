@@ -16,11 +16,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CSS = readFileSync(join(ROOT, 'assets/style.css'), 'utf8');
 const JS = readFileSync(join(ROOT, 'assets/app.js'), 'utf8');
 const part = (f) => readFileSync(join(ROOT, 'assets', f), 'utf8');
-const PORTAL = part('portal.js').replace('/*PLANS*/', () => part('plans.js')).replace('/*FLOW*/', () => part('flow.js')).replace('/*VIEWS*/', () => part('scan.js') + part('views.js') + part('desk.js')).replace('/*SERVER*/', () => part('server.js'));
+const PORTAL = part('portal.js').replace('/*PLANS*/', () => part('plans.js')).replace('/*FLOW*/', () => part('flow.js')).replace('/*VIEWS*/', () => part('scan.js') + part('views.js') + part('slip.js') + part('desk.js')).replace('/*SERVER*/', () => part('server.js'));
 // The Arabic home runs the same client area, shown through the dictionary in assets/ar.json.
-const PORTAL_AR = PORTAL.replace('/*ARABIC*/', () => part('arabic.js').replace('/*DICT*/', () => JSON.stringify(JSON.parse(part('ar.json'))))).replaceAll('assets/img/', '../assets/img/');
+const PORTAL_AR = PORTAL.replace('/*ARABIC*/', () => part('arabic.js').replace('/*DICT*/', () => JSON.stringify(JSON.parse(part('ar.json'))))).replaceAll('assets/img/', '../assets/img/').replaceAll("PDFDIR = 'assets/pdf/'", "PDFDIR = '../assets/pdf/'");
 const PORTAL_IN = { he: PORTAL.replace('/*ARABIC*/', ''), ar: PORTAL_AR };
-const HE_ONLY = ['open-company.html', 'careers.html', 'successes.html', 'blog.html', ...POSTS.map((p) => p.slug + '.html')];
+const HE_ONLY = ['open-company.html', 'careers.html', 'successes.html', 'blog.html', 'faq.html', ...POSTS.map((p) => p.slug + '.html')];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -82,7 +82,7 @@ function header(lang, file) {
   const drop = (cls, label, body) => `<details class="drop ${cls}"><summary>${label}</summary><div class="menu">${body}</div></details>`;
   const areas = drop('mega', T.areas[lang], areaGroups(lang).map((g) => `<div><b>${g.h}</b><ul>${g.slugs.map((x) => link(areaHref(lang, file, x), areaLabel(lang, x), here(x + '.html'))).join('')}</ul></div>`).join(''));
   const online = T.online[lang] ? drop('', T.online[lang], `<ul>${(lang === 'ar' ? ONLINE_AR : ONLINE).map(([h, t]) => link(`${home}#${h}`, t)).join('')}</ul>`) : '';
-  const guides = lang === 'he' && WINS.length ? drop('', 'הצלחות ומאמרים', `<ul>${[['successes.html', 'הצלחות המשרד'], ['blog.html', 'בלוג משפטי'], ['guides.html', 'מדריכים']].map(([h, t]) => link(h, t, here(h))).join('')}</ul>`) : GUIDE_UI[lang] ? `<a href="${href(lang, 'guides.html')}"${here('guides.html')}>${GUIDE_UI[lang].nav}</a>` : '';
+  const guides = lang === 'he' && WINS.length ? drop('', 'הצלחות ומאמרים', `<ul>${[['successes.html', 'הצלחות המשרד'], ['blog.html', 'בלוג משפטי'], ['faq.html', 'שאלות ותשובות'], ['guides.html', 'מדריכים']].map(([h, t]) => link(h, t, here(h))).join('')}</ul>`) : GUIDE_UI[lang] ? `<a href="${href(lang, 'guides.html')}"${here('guides.html')}>${GUIDE_UI[lang].nav}</a>` : '';
   const office = lang === 'he' ? drop('', T.office.he, `<ul>${[['office.html', 'מי אנחנו'], ['office.html#faq', 'שאלות נפוצות'], ['careers.html', 'קריירה ושותפויות'], ['client-area.html', 'איך עובדים איתנו'], ['office.html#contact', 'יצירת קשר']].map(([h, t]) => link(h, t, here(h))).join('')}</ul>`) : `<a href="${href(lang, 'office.html')}"${here('office.html')}>${T.office[lang]}</a>`;
   const langs = drop('lang', `${GLOBE}<span class="sr">${u.langLabel}: </span>${u.self}`, `<ul>${LANGS.map((l) => `<li><a href="${href2(lang, l, hasPage(l, file) ? file : 'index.html')}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${UI[l].self}</a></li>`).join('')}</ul>`);
   return `
@@ -252,7 +252,7 @@ for (const lang of LANGS) {
   if (CLIENT[lang]) out(base(lang) + 'client-area.html', clientPage(lang));
 }
 if (OFFICE.domain && !PREVIEW) {
-  const files = ['index.html', 'office.html', 'guides.html', 'child-savings.html', 'open-company.html', 'careers.html', ...(WINS.length ? ['successes.html', 'blog.html', ...POSTS.map((p) => p.slug + '.html')] : []), ...GUIDES.map((g) => g.slug + '.html'), ...AREAS.map((a) => a.slug + '.html')];
+  const files = ['index.html', 'office.html', 'guides.html', 'child-savings.html', 'open-company.html', 'careers.html', ...(WINS.length ? ['successes.html', 'blog.html', 'faq.html', ...POSTS.map((p) => p.slug + '.html')] : []), ...GUIDES.map((g) => g.slug + '.html'), ...AREAS.map((a) => a.slug + '.html')];
   const urls = LANGS.flatMap((l) => files.filter((f) => hasPage(l, f)).map((f) => `<url><loc>${OFFICE.domain}/${base(l)}${f === 'index.html' ? '' : f}</loc></url>`));
   writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
   writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${OFFICE.domain}/sitemap.xml\n`);

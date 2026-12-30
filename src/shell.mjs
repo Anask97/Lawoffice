@@ -32,8 +32,8 @@ export const GALLERY = [
   ['office-second', L('משרד נוסף', 'مكتب إضافي', 'Second office', 'Zweites Büro', 'İkinci oda')],
 ];
 // Hebrew only: the services people start with most often.
-export const ONLINE = [['new-nii', 'קצבה מהביטוח הלאומי'], ['new-board', 'הכנה לוועדה רפואית'], ['new-injury', 'תאונה או רשלנות רפואית'], ['new-pay', 'כמה כסף מגיע לי מהעבודה'], ['new-company', 'פתיחת חברה'], ['new-rent', 'חוזה שכירות'], ['new-trans', 'תרגום ונוטריון'], ['new-insol', 'חובות ושיקום כלכלי'], ['services', 'כל השירותים']];
-export const ONLINE_AR = [['new-nii', 'مخصّصات التأمين الوطني'], ['new-board', 'تحضير للجنة طبية'], ['new-injury', 'حادث أو إهمال طبي'], ['new-pay', 'كم أستحق من العمل'], ['new-company', 'فتح شركة'], ['new-rent', 'عقد إيجار'], ['new-trans', 'ترجمة وكاتب عدل'], ['new-insol', 'ديون وإعسار'], ['services', 'كل الخدمات']];
+export const ONLINE = [['new-nii', 'קצבה מהביטוח הלאומי'], ['new-board', 'הכנה לוועדה רפואית'], ['new-injury', 'תאונה או רשלנות רפואית'], ['new-pay', 'כמה כסף מגיע לי מהעבודה'], ['salary', 'חישוב שכר ובדיקת תלוש'], ['new-company', 'פתיחת חברה'], ['new-rent', 'חוזה שכירות'], ['new-trans', 'תרגום ונוטריון'], ['new-insol', 'חובות ושיקום כלכלי'], ['services', 'כל השירותים']];
+export const ONLINE_AR = [['new-nii', 'مخصّصات التأمين الوطني'], ['new-board', 'تحضير للجنة طبية'], ['new-injury', 'حادث أو إهمال طبي'], ['new-pay', 'كم أستحق من العمل'], ['salary', 'حساب الراتب وفحص القسيمة'], ['new-company', 'فتح شركة'], ['new-rent', 'عقد إيجار'], ['new-trans', 'ترجمة وكاتب عدل'], ['new-insol', 'ديون وإعسار'], ['services', 'كل الخدمات']];
 
 // What visitors say, in their own words. Each line opens the right form (Hebrew) or page. [text, form, area]
 const S = [['new-pay', 'labor-law'], ['new-injury', 'torts'], ['new-nii', 'national-insurance'], ['new-trans', 'notary'], ['new-insol', 'insolvency']];
