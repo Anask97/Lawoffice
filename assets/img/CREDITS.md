@@ -24,13 +24,13 @@
 - bills.jpg: https://images.unsplash.com/photo-1554224155-6726b3ff858f
 - lawyer.jpg: https://images.unsplash.com/photo-1507679799987-c73779587ccf
 - family.jpg: https://images.unsplash.com/photo-1511895426328-dc8714191300
-- office.jpg: הדמיית העיצוב של המשרד, מהקובץ שהמשרד מסר. מוצגת רק עם הכיתוב ״הדמיה״.
+- office.jpg: המשרד אחרי השיפוץ, מהקובץ שהמשרד מסר. המשרד אישר ב־30.12.2026 שכך הוא נראה.
 - logo-white.svg, logo-burgundy.svg: הלוגו של המשרד, שורטט מחדש מהתמונה שהמשרד מסר.
 - plane.jpg: Unsplash, photo-1436491865332-7a61a109cc05 (Unsplash License).
 - surgery.jpg: https://images.unsplash.com/photo-1551190822-a9333d879b1f
 - clinic.jpg: https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d
 - careers.jpg: https://images.unsplash.com/photo-1521737604893-d14cc237f11d
-- office-main.jpg, office-lounge.jpg, office-hall.jpg, office-second.jpg: הדמיות העיצוב של המשרד, מהקובץ שהמשרד מסר. מוצגות רק עם הכיתוב ״הדמיה״.
+- office-main.jpg, office-lounge.jpg, office-hall.jpg, office-second.jpg: המשרד אחרי השיפוץ, מהקובץ שהמשרד מסר. המשרד אישר ב־30.12.2026 שכך הוא נראה.
 - team-anas.jpg: תמונה שאנס כבהא מסר. נחתכה בלי הסימן של הסטודיו.
 - team-munir.jpg: תמונה שהמשרד מסר. נחתכה לגודל הכרטיס בלבד.
 - munir-wide.jpg: אותה תמונה כמו team-munir.jpg, בחיתוך רחב.

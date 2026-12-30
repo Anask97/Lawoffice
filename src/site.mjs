@@ -40,8 +40,8 @@ export const PHOTOS = {
   clinic: { file: 'clinic.jpg', alt: alt('דלפק קבלה במרפאה', 'استقبال في عيادة', 'A clinic reception', 'Empfang einer Klinik', 'Klinik resepsiyonu') },
   surgery: { file: 'surgery.jpg', alt: alt('רופאים בחדר ניתוח', 'أطباء في غرفة عمليات', 'Doctors in an operating room', 'Ärzte im Operationssaal', 'Ameliyathanede doktorlar') },
   careers: { file: 'careers.jpg', alt: alt('אנשים עובדים יחד', 'أشخاص يعملون معًا', 'People working together', 'Menschen bei der Arbeit', 'Birlikte çalışan insanlar') },
-  // Design renderings of the planned office, so they are always shown with a note.
-  ...Object.fromEntries(GALLERY.map(([k, t]) => [k, { file: k + '.jpg', alt: Object.fromEntries(LANGS.map((l) => [l, `${t[l]} (${T.render[l]})`])) }])),
+  // The office after the renovation.
+  ...Object.fromEntries(GALLERY.map(([k, t]) => [k, { file: k + '.jpg', alt: Object.fromEntries(LANGS.map((l) => [l, t[l]])) }])),
   house: { file: 'house.jpg', alt: alt('בית', 'بيت', 'A house', 'Ein Haus', 'Bir ev') },
   write: { file: 'write.jpg', alt: alt('כתיבה על נייר', 'كتابة على ورق', 'Writing on paper', 'Schreiben auf Papier', 'Kağıda yazı') },
   about: { file: 'about.jpg', alt: alt('ארון ספרים', 'خزانة كتب', 'Bookshelves', 'Bücherregale', 'Kitaplık') },

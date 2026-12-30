@@ -24,8 +24,7 @@ export const T = {
   help: L('במה אפשר לעזור לכם?', 'كيف يمكننا مساعدتك؟', 'How can we help?', 'Wie können wir helfen?', 'Nasıl yardımcı olabiliriz?'),
   more: L('עוד על המשרד', 'المزيد عن المكتب', 'More about the office', 'Mehr über die Kanzlei', 'Ofis hakkında daha fazla'),
   portal: L('האזור האישי', 'المنطقة الشخصية', 'Client portal (Hebrew)', 'Kundenportal (Hebräisch)', 'Müşteri portalı (İbranice)'),
-  render: L('הדמיה', 'تصوّر', 'Rendering', 'Visualisierung', 'Görsel'),
-  renderNote: L('תמונות המשרד הן הדמיות של העיצוב החדש.', 'صور المكتب هي تصوّرات للتصميم الجديد.', 'The office pictures are renderings of the new design.', 'Die Bilder der neuen Kanzlei sind Visualisierungen.', 'Ofis görselleri yeni tasarımın çizimleridir.'),
+  photos: L('תמונות המשרד', 'صور المكتب', 'Pictures of the office', 'Bilder der Kanzlei', 'Ofisten görüntüler'),
 };
 export const GALLERY = [
   ['office', L('עמדת הקבלה', 'الاستقبال', 'Reception', 'Empfang', 'Resepsiyon')], ['office-main', L('חדר המנהל', 'غرفة المدير', 'Main office', 'Hauptbüro', 'Ana oda')],

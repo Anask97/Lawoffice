@@ -127,7 +127,7 @@ ${helper(lang, lang === 'he' ? 'index.html#services' : href(lang, 'index.html') 
 }
 
 const contactList = (lang) => `<ul><li>${OFFICE.address[lang]}</li><li>${CONTACT[lang][0]}: <a href="tel:${OFFICE.phoneIntl}"><bdi dir="ltr">${OFFICE.phone}</bdi></a></li><li>WhatsApp: <a href="${wa()}" target="_blank" rel="noopener"><bdi dir="ltr">${OFFICE.mobile}</bdi></a></li><li>${CONTACT[lang][1]}: <a href="mailto:${OFFICE.email}"><bdi dir="ltr">${OFFICE.email}</bdi></a></li><li>${UI[lang].footHours}: ${OFFICE.hours[lang]}</li></ul>`;
-const gallery = (lang) => `<div class="gallery" tabindex="0" role="group" aria-label="${T.renderNote[lang]}">${GALLERY.map(([k, t]) => `<figure>${photo(lang, k)}<figcaption>${t[lang]} <small>(${T.render[lang]})</small></figcaption></figure>`).join('')}</div>`;
+const gallery = (lang) => `<div class="gallery" tabindex="0" role="group" aria-label="${T.photos[lang]}">${GALLERY.map(([k, t]) => `<figure>${photo(lang, k)}<figcaption>${t[lang]}</figcaption></figure>`).join('')}</div>`;
 // The trade department's page introduces its manager; his picture appears only there.
 const DEPT = 'import-trade.html', manager = (lang) => `<section class="stone" id="manager"><div class="wrap"><div class="team one">${person(lang, OFFICE.team[1])}</div></div></section>`;
 const person = (lang, m, more = '') => `<div${m.file ? ' class="lead"' : ''}>${portrait(lang, m)}<h3>${m.name[lang]}</h3><p class="role">${m.role[lang]}</p><p>${m.bio[lang]}</p>${more || ''}</div>`;
@@ -145,7 +145,7 @@ function home(lang) {
   return head(lang, { title: ({ he: 'עורך דין ונוטריון בברטעה ובוואדי ערה | ', ar: 'محامٍ وكاتب عدل في برطعة ووادي عارة | ' }[lang] || '') + OFFICE.name[lang], desc: u.lead, file: 'index.html' }) + header(lang, 'index.html') + `
 <main id="main">${PORTAL_IN[lang] ? '<div id="app" class="app" hidden></div><div id="home">' : ''}
 ${he ? homeTop({ photo, founder: caseDemo('he', 'assets/img/munir-wide.jpg', OFFICE.team[0]) }) : `<section class="start">${photo(lang, 'office-hall', '', true)}<div class="wrap"><div class="lead"><h1>${GREET[lang][0]}</h1><p>${GREET[lang][1]}</p>
-  ${askBox(lang)}${sayChips(lang, () => '#check')}</div>${caseDemo(lang, up(lang) + 'assets/img/munir-wide.jpg', OFFICE.team[0])}<p class="cap">${T.renderNote[lang]} ${motionBtn(lang)}</p></div></section>`}
+  ${askBox(lang)}${sayChips(lang, () => '#check')}</div>${caseDemo(lang, up(lang) + 'assets/img/munir-wide.jpg', OFFICE.team[0])}<p class="cap">${motionBtn(lang)}</p></div></section>`}
 <section id="areas"><div class="wrap"><h2>${T.help[lang]}</h2>${mosaic(lang)}</div></section>
 ${he ? homeTools() : ''}
 <section id="about"${he ? '' : ' class="stone"'}><div class="wrap"><div class="row-head"><h2>${u.aboutH}</h2><a class="btn ghost" href="${href(lang, 'office.html')}">${T.more[lang]}</a></div>

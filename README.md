@@ -37,7 +37,7 @@ Money check (`RATE` and `money()` in `assets/portal.js`): estimates severance, n
 - Partner lawyers: the office checks the licence by hand. Fees are shared only between lawyers and only by express agreement (Bar Association Law s. 58, ethics rule 30); the rules set no percentage.
 - Team portraits: add `assets/img/team-munir.jpg` and `assets/img/team-anas.jpg` and rebuild; the initials are replaced. The office was founded in 1997, so texts say "since 1997" and need no yearly update.
 - `src/aviation.mjs`: flights and aviation, in five languages. Passenger rights come from the 2012 Aviation Services Law; recheck when it changes.
-- `src/shell.mjs`: menu groups, home page tiles and the office gallery. The office pictures are design renderings and must keep their note until real photos replace them.
+- `src/shell.mjs`: menu groups, home page tiles and the office gallery. The office confirmed on 30 December 2026 that the renovation is finished and the office looks as in the pictures.
 - `src/practice.mjs`: torts, medical malpractice, insolvency and the National Insurance benefits list, checked in December 2026. `INSOL` in `assets/plans.js` and the same figure in `src/practice.mjs` are the 2026 insolvency threshold; check them every January.
 - Motion: CSS under "Motion" in `assets/style.css`, and the last block of `assets/app.js`. It is off when the visitor's device asks for less motion, and the home page has a stop button. What visitors say (`SAID`), the greeting and the example case are in `src/shell.mjs`.
 - The founder's card in the hero, the floating helper and the moving pictures of the quick checks are also in `src/shell.mjs` (`caseDemo`, `helper`, `ART`).
