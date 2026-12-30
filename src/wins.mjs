@@ -1,5 +1,9 @@
-// Office successes. Add a case only from a real file, after the client signed a consent that says:
-// they are free to refuse, the service did not depend on it, and where and for how long it will appear.
-// (Israel Bar advertising rules, ss. 2A, 3(i), 3(k).) Once the list is not empty the page is linked from the site.
-// { area: 'ביטוח לאומי', client: 'א׳, ואדי עארה' or a full name with consent, story: '...', result: '...', sum: 'כ־120,000 ש״ח', year: 2025, photo: 'medical' }
-export const WINS = [];
+// Office successes and case articles. The texts live in src/cases.mjs once a lawyer has approved them.
+// Until then they stay in src/cases.draft.mjs, which git ignores, and are seen only with: node src/build.mjs --preview
+import { existsSync } from 'node:fs';
+export const PREVIEW = process.argv.includes('--preview');
+const file = new URL(PREVIEW ? './cases.draft.mjs' : './cases.mjs', import.meta.url);
+const cases = existsSync(file) ? await import(file) : { WINS: [], POSTS: [] };
+export const WINS = cases.WINS.filter((w) => !w.hold);
+export const POSTS = cases.POSTS.filter((p) => !p.hold);
+export const WIN_AREAS = [['road', 'תאונות דרכים', 'road'], ['work', 'תאונות עבודה ונזקי גוף', 'work'], ['nii', 'ביטוח לאומי', 'clinic'], ['debt', 'ערבויות וחובות', 'bills']];

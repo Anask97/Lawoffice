@@ -42,5 +42,7 @@ export const PHOTOS = {
   careers: { file: 'careers.jpg', alt: alt('אנשים עובדים יחד', 'أشخاص يعملون معًا', 'People working together', 'Menschen bei der Arbeit', 'Birlikte çalışan insanlar') },
   // Design renderings of the planned office, so they are always shown with a note.
   ...Object.fromEntries(GALLERY.map(([k, t]) => [k, { file: k + '.jpg', alt: Object.fromEntries(LANGS.map((l) => [l, `${t[l]} (${T.render[l]})`])) }])),
+  house: { file: 'house.jpg', alt: alt('בית', 'بيت', 'A house', 'Ein Haus', 'Bir ev') },
+  write: { file: 'write.jpg', alt: alt('כתיבה על נייר', 'كتابة على ورق', 'Writing on paper', 'Schreiben auf Papier', 'Kağıda yazı') },
   about: { file: 'about.jpg', alt: alt('ארון ספרים', 'خزانة كتب', 'Bookshelves', 'Bücherregale', 'Kitaplık') },
 };

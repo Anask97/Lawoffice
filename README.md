@@ -52,3 +52,7 @@ Money check (`RATE` and `money()` in `assets/portal.js`): estimates severance, n
 - `assets/arabic.js`, `assets/ar.json`: the client area in Arabic. Screens are written in Hebrew and shown through the dictionary; stored answers and documents stay in Hebrew. Add a line to `ar.json` for every new client text.
 - `src/legal.mjs`: privacy and accessibility pages. **A lawyer must approve them.** Change them together with the code they describe.
 - `server/`: see `server/README.md`. Without it the site is a pilot and must not receive real client details.
+
+## Successes and the case blog
+
+Texts live in `src/cases.mjs` (`WINS`, `POSTS`) and are published only once that file exists. Before approval they stay in `src/cases.draft.mjs`, which git ignores because this repository is public. See them with `node src/build.mjs --preview`, which writes to `preview/`. After a lawyer approves: rename the file to `cases.mjs`, build and commit. No names, case numbers, exact dates or fees.

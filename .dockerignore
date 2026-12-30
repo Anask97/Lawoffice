@@ -5,3 +5,5 @@ data
 .env
 *.key
 archive
+preview
+src/cases.draft.mjs
