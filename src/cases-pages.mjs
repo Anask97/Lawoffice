@@ -1,6 +1,7 @@
 // Hebrew pages for real cases: successes, the case blog, and a short strip on the home page.
 import { WINS, POSTS, WIN_AREAS, UPDATED, STATS } from './wins.mjs';
 import { QA, SRC } from './questions.mjs';
+import { PQ } from './posts-qa.mjs';
 
 const TRUST = ['לכל תיק כאן יש מסמך במשרד: פסק דין, הסכם או מכתב מהמבטחת. פתחו תיק כדי לראות איזה.', 'שמות ומספרי תיקים לא מופיעים, כי דרך מספר תיק אפשר להגיע לשם הלקוח. כך נשמור גם עליכם.', 'הסכום הוא הסכום הכולל שבמסמך, ולא הסכום נטו שקיבל הלקוח.', 'כל תיק שונה, ותוצאה בעבר לא מבטיחה תוצאה בתיק אחר.'];
 const row = (w) => `<details><summary><b>${w.sum}</b><span>${w.title}<small>${meta(w)}</small></span></summary><div>${w.story.map((t) => `<p>${t}</p>`).join('')}<p class="mute">${w.fine ? w.fine + ' ' : ''}המסמך: ${w.proof}.</p>${w.post && POSTS.some((p) => p.slug === w.post) ? `<p><a href="${w.post}.html">לכתבה המלאה</a></p>` : ''}</div></details>`;
@@ -38,7 +39,7 @@ ${WIN_AREAS.map(([k, h, ph]) => [k, h, ph, WINS.filter((w) => w.area === k && w 
 <p class="mute">זה מידע כללי ולא ייעוץ משפטי. הכללים נבדקו באתרים הרשמיים בדצמבר 2026. המועד שקובע הוא זה שכתוב במכתב שקיבלתם.</p></div></section>`),
   ...POSTS.map((p) => page(p.slug + '.html', `${p.title} | מוניר כבהא`, p.desc,
     subHero('he', p.photo, p.title, p.desc, '') + `
-<section><div class="wrap narrow"><article class="prose"><p class="mute">${p.area}. ${p.court ? p.court + ', ' : ''}${p.year}. ${p.ours ? 'תיק שבו המשרד ייצג.' : 'ניתוח של מסמך.'}</p>${p.body.map(([h, t]) => (h ? `<h2>${h}</h2>` : '') + t).join('')}
+<section><div class="wrap narrow"><article class="prose"><p class="mute">${p.area}. ${p.court ? p.court + ', ' : ''}${p.year}. ${p.ours ? 'תיק שבו המשרד ייצג.' : 'ניתוח של מסמך.'}</p>${p.short ? `<div class="short"><h2>בקצרה</h2>${list(p.short)}</div>` : ''}${p.body.map(([h, t]) => (h ? `<h2>${h}</h2>` : '') + t).join('')}${PQ[p.slug] ? `<div class="pqa"><h2>שאלות שחוזרות</h2>${PQ[p.slug].map(([q, x]) => `<details><summary>${q}</summary><p>${x}</p></details>`).join('')}</div>` : ''}
   <div class="next"><h3>${p.keepH || 'מה כדאי לעשות במקרה דומה'}</h3>${list(p.keep)}<a class="btn red" href="index.html#new-${p.form}">לבדיקה של המקרה שלי</a>${p.src ? `<p class="srcs"><b>מקורות:</b> ${p.src.map(([t, u]) => `<a href="${u}" rel="noopener" target="_blank">${t}</a>`).join(', ')}</p>` : ''}<p class="mute">זה מידע כללי ולא ייעוץ משפטי.${p.ours ? ' פרטים מזהים הושמטו, ותוצאה בתיק אחד לא מבטיחה תוצאה בתיק אחר.' : ''}</p></div></article></div></section>
 <section class="stone"><div class="wrap"><div class="sec-head"><h2>עוד בבלוג</h2></div>${postCards(photo, [...POSTS.filter((x) => x !== p && x.area === p.area), ...POSTS.filter((x) => x !== p && x.area !== p.area)].slice(0, 3))}</div></section>`)),
 ];

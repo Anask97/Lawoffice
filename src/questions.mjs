@@ -1,6 +1,8 @@
 // Questions and answers, Hebrew. Rules were checked on the linked official pages on 30 December 2026.
 const B = 'https://www.btl.gov.il/', W = B + 'benefits/Work_Injury/';
+const WS = (t) => 'https://he.wikisource.org/wiki/' + encodeURI(t);
 export const SRC = {
+  nii: ['חוק הביטוח הלאומי', WS('חוק_הביטוח_הלאומי')], plt: ['חוק פיצויים לנפגעי תאונות דרכים', WS('חוק_פיצויים_לנפגעי_תאונות_דרכים')], guar: ['חוק הערבות', WS('חוק_הערבות')], courts: ['חוק בתי המשפט, סעיף 79א', WS('חוק_בתי_המשפט')], labour: ['תקנות בית הדין לעבודה, סדרי דין', WS('תקנות_בית_הדין_לעבודה_(סדרי_דין)')],
   live: ['ביטוח לאומי, מי נחשב לתושב', B + 'Insurance/Living_abroad/Pages/minehshavletoshavisrael.aspx'], police: ['משטרת ישראל, דיווח על תאונה קלה', 'https://www.gov.il/he/service/traffic-accident-notice'],
   way: ['ביטוח לאומי, מהי פגיעה בעבודה', encodeURI(W + 'Pages/מהי פגיעה בעבודה.aspx')], pay: ['ביטוח לאומי, תשלום דמי פגיעה', encodeURI(W + 'דמי פגיעה/Pages/תשלום דמי הפגיעה.aspx')], boss: ['ביטוח לאומי, מעסיק לפי תקנה 22', encodeURI(W + 'דמי פגיעה/maasik/Pages/MaasikTakana22.aspx')],
   rate: ['ביטוח לאומי, קצבה או מענק', encodeURI(W + 'Work_injury_benefit/Pages/שיעור ומקום תשלום קצבת הנכות ומענק הנכות מעבודה.aspx')], t15: ['ביטוח לאומי, תקנה 15', W + 'Work_injury_benefit/KviatDarga/Pages/Takana_15.aspx'], appeal: ['ביטוח לאומי, ערר בנכות מעבודה', B + 'benefits/vaadotRefuiyot/erurVadot/Pages/erurNechutMeavoda.aspx'],

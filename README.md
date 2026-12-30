@@ -55,7 +55,7 @@ Money check (`RATE` and `money()` in `assets/portal.js`): estimates severance, n
 
 ## Successes and the case blog
 
-Texts live in `src/cases.mjs` (`WINS`, `POSTS`) and are published only once that file exists. Before approval they stay in `src/cases.draft.mjs`, which git ignores because this repository is public. See them with `node src/build.mjs --preview`, which writes to `preview/`. After a lawyer approves: rename the file to `cases.mjs`, build and commit. No names, case numbers, exact dates or fees.
+Texts live in `src/cases.mjs` (`WINS`) and `src/posts.mjs` (`POSTS`) and are published only once that file exists. Before approval they stay in `src/cases.draft.mjs`, which git ignores because this repository is public. See them with `node src/build.mjs --preview`, which writes to `preview/`. After a lawyer approves: rename the file to `cases.mjs`, build and commit. No names, case numbers, exact dates or fees.
 
 ## Payslips, salary and identity documents
 
@@ -63,3 +63,4 @@ Texts live in `src/cases.mjs` (`WINS`, `POSTS`) and are published only once that
 - Salary page `#salary`: gross to net on the device. Review `TAX` in `assets/slip.js` every January (tax steps, credit point, National Insurance and health rates, pension cap).
 - Identity card, passport and driving licence have their own places (`IDS`, `isId` in `assets/flow.js`) and are never passed to the AI, in the page or on the server.
 - `src/questions.mjs`: questions and answers for `faq.html`, with the official source of each group (`SRC`). `STATS` in `src/cases.mjs`: totals from the office's case system; change them together with `UPDATED`.
+- `src/posts.mjs`: the articles (`short` is the summary box, `T()` a table, `keep` the checklist). `src/posts-qa.mjs`: three questions under each article.
