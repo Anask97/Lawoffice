@@ -355,6 +355,11 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
 .prose ul:not(.ticks) { margin: .7rem 0; padding-inline-start: 1.2rem; display: grid; gap: .45rem } .prose ul:not(.ticks) li::marker { color: var(--red) }
 .ptable { overflow-x: auto; margin: 1rem 0; border-radius: 12px; box-shadow: 0 0 0 1px var(--line) } .ptable table { width: 100%; border-collapse: collapse; font-size: .95rem } .ptable :is(th, td) { padding: .65rem .9rem; text-align: start; vertical-align: top; line-height: 1.5 } .ptable thead th { background: var(--stone); font-weight: 700 } .ptable tbody tr { border-top: 1px solid var(--line) } .ptable tbody th { font-weight: 600; width: 34% } .ptable + p { margin-top: .8rem }
 .pqa { margin-top: 2.2rem } .pqa h2 { margin-bottom: .4rem } .pqa details { border-bottom: 1px solid var(--line) } .pqa summary { padding: .85rem 0; font-weight: 600; cursor: pointer } .pqa details p { padding-bottom: 1rem; color: var(--soft) }
+/* Official figures and dates */
+.facts details { border: 1px solid var(--line); border-radius: 18px; margin-bottom: .9rem; overflow: hidden; background: #fff; transition: box-shadow .25s } .facts details[open] { box-shadow: var(--lift) }
+.facts summary { display: grid; grid-template-columns: 118px 1fr auto; gap: 1.1rem; align-items: center; cursor: pointer; list-style: none; padding-inline-end: 1.2rem } .facts summary::-webkit-details-marker { display: none } .facts summary .photo { height: 84px; width: 100%; border-radius: 0; object-fit: cover } .facts summary b { display: block; font-size: 1.1rem } .facts summary small { color: var(--soft); font-size: .9rem }
+.facts summary::after { content: "+"; font-size: 1.5rem; color: var(--red); transition: transform .25s } .facts details[open] summary::after { transform: rotate(45deg) } .facts details > div { padding: .3rem 1.3rem 1.2rem; scroll-margin-top: 190px }
+.facts > .mute { margin-top: 1.6rem } @media (max-width: 600px) { .facts summary { grid-template-columns: 84px 1fr auto; gap: .8rem; padding-inline-end: .9rem } .facts details > div { padding-inline: .8rem } }
 </style>
 </head>
 <body>
@@ -371,6 +376,7 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
 <section class="hero sub"><div class="wrap"><div class="panel"><h1>Partner disputes: settle them before the business stops</h1><p>Disagreements over money, control or a partner leaving. Negotiation, separation agreements and court when needed.</p><div class="actions"><a class="btn red" href="#intake">Tell us what happened</a><a class="btn ghost" href="https://wa.me/972505669505?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20a%20legal%20matter.%20Company%20and%20partner%20disputes" target="_blank" rel="noopener">Message us on WhatsApp</a></div></div><img class="photo " src="../assets/img/business.jpg" alt="A handshake"></div></section>
 <section><div class="wrap page-grid">
   <article class="prose"><p class="intro">If you hold shares or a partnership interest in Israel, the first question is what was agreed and how it can be proved.</p><h2>What we handle</h2><ul class="ticks"><li>Disputes over profits, salaries and shareholder loans</li><li>Partners excluded from management or information</li><li>A partner’s exit and buyout</li><li>Partnerships that were never registered</li><li>Founders’ and shareholders’ agreements</li></ul><h2>How it starts</h2><p>We collect the documents, assess the company’s position and try to reach a settlement. We go to court when negotiation stalls or an urgent order is needed.</p>
+    
     <p class="warn">Do not move money, customers or equipment before taking advice. It can harm your position later.</p>
     <h2>Common questions</h2><div class="faq"><details><summary>We have no written agreement. Is there anything to do?</summary><p>Yes. Conduct, payments and messages may show what was agreed. The evidence is examined case by case.</p></details></div>
     <h2>Related services</h2><div class="related"><a href="../en/import-trade.html">Import and international trade</a><a href="../en/aviation.html">Flights and aviation</a></div>
@@ -605,6 +611,11 @@ document.querySelectorAll('[data-child]').forEach(function (f) {
     var pulse = function () { if (!document.hidden) fetch('/api/pulse', { headers: { 'X-Kabaha': 'client' } }).then(function (r) { return r.json(); }).then(function (x) { ['open', 'done'].forEach(function (k) { var e = document.getElementById('pulse-' + k); e.parentNode.hidden = !(x[k] > 0); e.textContent = x[k] || ''; }); }).catch(function () {}); };
     pulse(); setInterval(pulse, 60000);
   }
+})();
+/* A link to a group on the figures page opens that group. */
+(() => {
+  const show = () => { const el = /^#[a-z]+$/.test(location.hash) && document.querySelector('.facts ' + location.hash); if (el) { for (const d of document.querySelectorAll('.facts details')) d.open = d.contains(el); el.scrollIntoView(); } };
+  addEventListener('hashchange', show); show();
 })();
 </script>
 </body></html>

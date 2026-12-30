@@ -64,3 +64,16 @@ Texts live in `src/cases.mjs` (`WINS`) and `src/posts.mjs` (`POSTS`) and are pub
 - Identity card, passport and driving licence have their own places (`IDS`, `isId` in `assets/flow.js`) and are never passed to the AI, in the page or on the server.
 - `src/questions.mjs`: questions and answers for `faq.html`, with the official source of each group (`SRC`). `STATS` in `src/cases.mjs`: totals from the office's case system; change them together with `UPDATED`.
 - `src/posts.mjs`: the articles (`short` is the summary box, `T()` a table, `keep` the checklist). `src/posts-qa.mjs`: three questions under each article.
+
+## Official figures and dates
+
+`src/facts.mjs` is the register behind `data.html` (Hebrew and Arabic) and the figures box on ten practice pages. Every row was read at the linked official source on 30 December 2026. No estimates, and no figures taken only from other firms' sites.
+
+Refresh calendar (check the official source, change the figure and its year together, rebuild):
+
+- **1 January**: National Insurance amounts (`facts.mjs`, `CAP` in `portal.js`), insolvency threshold (`facts.mjs`, `INSOL` in `plans.js`, `practice.mjs`), flight compensation, notary tariff, company fee and `VAT` (`DEFAULTS` in `plans.js`, `pages.mjs`), `TAX` in `slip.js`, `RATE` in `portal.js`. The notary tariff here is already the one for 2027; the other amounts are for 2026.
+- **16 January**: purchase tax steps (frozen until the end of 2027).
+- **1 April**: minimum wage (`facts.mjs`, `RATE`) and the nursing income test.
+- **July and August**: convalescence pay (`RATE`) and nursing cash amounts.
+
+Left out until the office confirms them: the ceiling for pain and suffering in road accidents, contractor classification amounts, the October 2026 ruling on travel agency fees, and the Bar's updated opinion on AI (60/24), whose full text was not read.

@@ -355,6 +355,11 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
 .prose ul:not(.ticks) { margin: .7rem 0; padding-inline-start: 1.2rem; display: grid; gap: .45rem } .prose ul:not(.ticks) li::marker { color: var(--red) }
 .ptable { overflow-x: auto; margin: 1rem 0; border-radius: 12px; box-shadow: 0 0 0 1px var(--line) } .ptable table { width: 100%; border-collapse: collapse; font-size: .95rem } .ptable :is(th, td) { padding: .65rem .9rem; text-align: start; vertical-align: top; line-height: 1.5 } .ptable thead th { background: var(--stone); font-weight: 700 } .ptable tbody tr { border-top: 1px solid var(--line) } .ptable tbody th { font-weight: 600; width: 34% } .ptable + p { margin-top: .8rem }
 .pqa { margin-top: 2.2rem } .pqa h2 { margin-bottom: .4rem } .pqa details { border-bottom: 1px solid var(--line) } .pqa summary { padding: .85rem 0; font-weight: 600; cursor: pointer } .pqa details p { padding-bottom: 1rem; color: var(--soft) }
+/* Official figures and dates */
+.facts details { border: 1px solid var(--line); border-radius: 18px; margin-bottom: .9rem; overflow: hidden; background: #fff; transition: box-shadow .25s } .facts details[open] { box-shadow: var(--lift) }
+.facts summary { display: grid; grid-template-columns: 118px 1fr auto; gap: 1.1rem; align-items: center; cursor: pointer; list-style: none; padding-inline-end: 1.2rem } .facts summary::-webkit-details-marker { display: none } .facts summary .photo { height: 84px; width: 100%; border-radius: 0; object-fit: cover } .facts summary b { display: block; font-size: 1.1rem } .facts summary small { color: var(--soft); font-size: .9rem }
+.facts summary::after { content: "+"; font-size: 1.5rem; color: var(--red); transition: transform .25s } .facts details[open] summary::after { transform: rotate(45deg) } .facts details > div { padding: .3rem 1.3rem 1.2rem; scroll-margin-top: 190px }
+.facts > .mute { margin-top: 1.6rem } @media (max-width: 600px) { .facts summary { grid-template-columns: 84px 1fr auto; gap: .8rem; padding-inline-end: .9rem } .facts details > div { padding-inline: .8rem } }
 </style>
 </head>
 <body>
@@ -371,6 +376,7 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
 <section class="hero sub"><div class="wrap"><div class="panel"><h1>Flüge und Luftfahrt: Ausfall, Verspätung und Geschäft</h1><p>Annullierte oder verspätete Flüge, verweigerte Beförderung, verlorenes Gepäck und Verträge für Luftfahrtunternehmen.</p><div class="actions"><a class="btn red" href="#intake">Anliegen schildern</a><a class="btn ghost" href="https://wa.me/972505669505?text=Guten%20Tag%2C%20ich%20habe%20eine%20rechtliche%20Frage.%20Fl%C3%BCge%20und%20Luftfahrt" target="_blank" rel="noopener">Per WhatsApp schreiben</a></div></div><img class="photo " src="../assets/img/plane.jpg" alt="Flugzeugflügel über den Wolken"></div></section>
 <section><div class="wrap page-grid">
   <article class="prose"><p class="intro">Schicken Sie uns Ihr Ticket und was passiert ist. Wir prüfen Ihre Ansprüche und schreiben der Fluggesellschaft.</p><h2>Fluggastrechte bei Flügen von und nach Israel</h2><ul class="ticks"><li>Ab 2 Stunden Verspätung: Essen, Getränke und Kommunikation</li><li>Bei 5 bis 8 Stunden: Erstattung oder Ersatzticket nach Ihrer Wahl</li><li>Ab 8 Stunden gilt der Flug als annulliert</li><li>Annullierter Flug: Erstattung oder Ersatzticket, Betreuung und in vielen Fällen eine Entschädigung</li><li>Auch bei verweigerter Beförderung wegen Überbuchung kann es eine Entschädigung geben</li></ul><h2>Für Unternehmen der Luftfahrt</h2><ul class="ticks"><li>Verträge mit Lieferanten, Agenten und Dienstleistern</li><li>Import von Ausrüstung und Teilen, Streit um Lieferungen</li><li>Übersetzung von Dokumenten und notarielle Beglaubigung</li></ul>
+    
     <p class="warn">Koffer beschädigt oder nicht angekommen? Melden Sie es noch am Flughafen und bewahren Sie Bestätigung und Gepäckabschnitt auf.</p>
     <h2>Häufige Fragen</h2><div class="faq"><details><summary>Gibt es bei einer Annullierung immer eine Entschädigung?</summary><p>Nein. Zum Beispiel nicht, wenn Sie 14 Tage vorher informiert wurden oder besondere Umstände außerhalb der Kontrolle der Fluggesellschaft vorlagen. Erstattung oder Ersatzticket bleiben. <a href="https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%AA%D7%A2%D7%95%D7%A4%D7%94_(%D7%A4%D7%99%D7%A6%D7%95%D7%99_%D7%95%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A9%D7%9C_%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%98%D7%99%D7%A1%D7%94_%D7%90%D7%95_%D7%A9%D7%99%D7%A0%D7%95%D7%99_%D7%91%D7%AA%D7%A0%D7%90%D7%99%D7%94)" target="_blank" rel="noopener">Gesetzestext auf Hebräisch</a></p></details><details><summary>Wann muss die Fluggesellschaft zahlen?</summary><p>Ticketerstattung: binnen 21 Tagen nach schriftlicher Aufforderung. Entschädigung bei Annullierung: binnen 45 Tagen.</p></details></div>
     <h2>Weitere Leistungen</h2><div class="related"><a href="../de/company-disputes.html">Gesellschafter- und Partnerstreit</a><a href="../de/import-trade.html">Import und internationaler Handel</a></div>
@@ -605,6 +611,11 @@ document.querySelectorAll('[data-child]').forEach(function (f) {
     var pulse = function () { if (!document.hidden) fetch('/api/pulse', { headers: { 'X-Kabaha': 'client' } }).then(function (r) { return r.json(); }).then(function (x) { ['open', 'done'].forEach(function (k) { var e = document.getElementById('pulse-' + k); e.parentNode.hidden = !(x[k] > 0); e.textContent = x[k] || ''; }); }).catch(function () {}); };
     pulse(); setInterval(pulse, 60000);
   }
+})();
+/* A link to a group on the figures page opens that group. */
+(() => {
+  const show = () => { const el = /^#[a-z]+$/.test(location.hash) && document.querySelector('.facts ' + location.hash); if (el) { for (const d of document.querySelectorAll('.facts details')) d.open = d.contains(el); el.scrollIntoView(); } };
+  addEventListener('hashchange', show); show();
 })();
 </script>
 </body></html>

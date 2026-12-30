@@ -355,6 +355,11 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
 .prose ul:not(.ticks) { margin: .7rem 0; padding-inline-start: 1.2rem; display: grid; gap: .45rem } .prose ul:not(.ticks) li::marker { color: var(--red) }
 .ptable { overflow-x: auto; margin: 1rem 0; border-radius: 12px; box-shadow: 0 0 0 1px var(--line) } .ptable table { width: 100%; border-collapse: collapse; font-size: .95rem } .ptable :is(th, td) { padding: .65rem .9rem; text-align: start; vertical-align: top; line-height: 1.5 } .ptable thead th { background: var(--stone); font-weight: 700 } .ptable tbody tr { border-top: 1px solid var(--line) } .ptable tbody th { font-weight: 600; width: 34% } .ptable + p { margin-top: .8rem }
 .pqa { margin-top: 2.2rem } .pqa h2 { margin-bottom: .4rem } .pqa details { border-bottom: 1px solid var(--line) } .pqa summary { padding: .85rem 0; font-weight: 600; cursor: pointer } .pqa details p { padding-bottom: 1rem; color: var(--soft) }
+/* Official figures and dates */
+.facts details { border: 1px solid var(--line); border-radius: 18px; margin-bottom: .9rem; overflow: hidden; background: #fff; transition: box-shadow .25s } .facts details[open] { box-shadow: var(--lift) }
+.facts summary { display: grid; grid-template-columns: 118px 1fr auto; gap: 1.1rem; align-items: center; cursor: pointer; list-style: none; padding-inline-end: 1.2rem } .facts summary::-webkit-details-marker { display: none } .facts summary .photo { height: 84px; width: 100%; border-radius: 0; object-fit: cover } .facts summary b { display: block; font-size: 1.1rem } .facts summary small { color: var(--soft); font-size: .9rem }
+.facts summary::after { content: "+"; font-size: 1.5rem; color: var(--red); transition: transform .25s } .facts details[open] summary::after { transform: rotate(45deg) } .facts details > div { padding: .3rem 1.3rem 1.2rem; scroll-margin-top: 190px }
+.facts > .mute { margin-top: 1.6rem } @media (max-width: 600px) { .facts summary { grid-template-columns: 84px 1fr auto; gap: .8rem; padding-inline-end: .9rem } .facts details > div { padding-inline: .8rem } }
 </style>
 </head>
 <body>
@@ -371,6 +376,7 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
 <section class="hero sub"><div class="wrap"><div class="panel"><h1>أُصبت؟ نفحص من المسؤول وما تستحقه</h1><p>حادث طرق، إصابة عمل، سقوط في الشارع أو في متجر، وضرر سببه إهمال.</p><div class="actions"><a class="btn red" href="index.html#new-injury">تعبئة النموذج</a><a class="btn ghost" href="https://wa.me/972505669505?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%81%D8%AD%D8%B5%20%D8%AD%D9%82%D9%88%D9%82%D9%8A.%20%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D8%AF%D8%AB%20%D9%88%D8%A7%D9%84%D8%A3%D8%B6%D8%B1%D8%A7%D8%B1" target="_blank" rel="noopener">راسلنا في واتساب</a></div></div><img class="photo " src="../assets/img/road.jpg" alt="شارع"></div></section>
 <section><div class="wrap page-grid">
   <article class="prose"><p class="intro">الإصابة نفسها قد تفتح أكثر من مسار: شركة التأمين، التأمين الوطني ودعوى ضد المسؤول. نفحصها كلها معًا.</p><h2>ما الذي نعالجه</h2><ul class="ticks"><li><a href="road-accidents.html">حوادث الطرق</a></li><li><a href="work-accidents.html">حوادث العمل والبناء</a></li><li>السقوط في الشارع أو المتجر أو البناية</li><li>إصابات الأطفال والطلاب</li><li><a href="medical-malpractice.html">الإهمال الطبي</a></li><li>أضرار الممتلكات</li></ul><h2>ماذا تفعل الآن</h2><ul class="ticks"><li>صوّر المكان قبل إصلاحه</li><li>احصل على علاج واطلب تقريرًا مكتوبًا</li><li>احفظ أسماء الشهود وأرقامهم</li><li>لا توقّع على تسوية أو تنازل قبل الفحص</li></ul>
+    
     <p class="warn">تسجيلات كاميرات المراقبة تُمحى بسرعة. إذا سقطت في مكان عام، اكتب لنا اليوم لنطلب حفظ التسجيل.</p>
     <h2>أسئلة شائعة</h2><div class="faq"><details><summary>كم من الوقت لدي لرفع دعوى؟</summary><p>عادةً سبع سنوات. لدى القاصرين يُحسب الوقت من سن 18. توجد استثناءات، لذلك لا تنتظر. <a href="https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%94%D7%AA%D7%99%D7%99%D7%A9%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">قانون التقادم بالعبرية</a></p></details><details><summary>هل يجب إثبات الذنب في حادث طرق؟</summary><p>لا. التعويض لا يتعلق بالذنب، مع استثناءات مثل القيادة دون رخصة أو تأمين. <a href="https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A4%D7%99%D7%A6%D7%95%D7%99%D7%99%D7%9D_%D7%9C%D7%A0%D7%A4%D7%92%D7%A2%D7%99_%D7%AA%D7%90%D7%95%D7%A0%D7%95%D7%AA_%D7%93%D7%A8%D7%9B%D7%99%D7%9D" target="_blank" rel="noopener">نص القانون بالعبرية</a></p></details><details><summary>السائق هرب أو لم يكن مؤمَّنًا</summary><p>في هذه الحالات يمكن التوجه إلى كرنيت، صندوق تعويض متضرري حوادث الطرق.</p></details></div>
     <h2>مجالات قد تهمك أيضًا</h2><div class="related"><a href="../ar/national-insurance.html">التأمين الوطني</a><a href="../ar/medical-malpractice.html">الإهمال الطبي</a><a href="../ar/work-accidents.html">إصابات العمل وحوادث البناء</a><a href="../ar/road-accidents.html">حوادث الطرق</a><a href="../ar/insurance-claims.html">التأمينات الخاصة وفقدان القدرة على العمل</a></div>
@@ -605,6 +611,11 @@ document.querySelectorAll('[data-child]').forEach(function (f) {
     var pulse = function () { if (!document.hidden) fetch('/api/pulse', { headers: { 'X-Kabaha': 'client' } }).then(function (r) { return r.json(); }).then(function (x) { ['open', 'done'].forEach(function (k) { var e = document.getElementById('pulse-' + k); e.parentNode.hidden = !(x[k] > 0); e.textContent = x[k] || ''; }); }).catch(function () {}); };
     pulse(); setInterval(pulse, 60000);
   }
+})();
+/* A link to a group on the figures page opens that group. */
+(() => {
+  const show = () => { const el = /^#[a-z]+$/.test(location.hash) && document.querySelector('.facts ' + location.hash); if (el) { for (const d of document.querySelectorAll('.facts details')) d.open = d.contains(el); el.scrollIntoView(); } };
+  addEventListener('hashchange', show); show();
 })();
 </script>
 </body></html>

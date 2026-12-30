@@ -355,6 +355,11 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
 .prose ul:not(.ticks) { margin: .7rem 0; padding-inline-start: 1.2rem; display: grid; gap: .45rem } .prose ul:not(.ticks) li::marker { color: var(--red) }
 .ptable { overflow-x: auto; margin: 1rem 0; border-radius: 12px; box-shadow: 0 0 0 1px var(--line) } .ptable table { width: 100%; border-collapse: collapse; font-size: .95rem } .ptable :is(th, td) { padding: .65rem .9rem; text-align: start; vertical-align: top; line-height: 1.5 } .ptable thead th { background: var(--stone); font-weight: 700 } .ptable tbody tr { border-top: 1px solid var(--line) } .ptable tbody th { font-weight: 600; width: 34% } .ptable + p { margin-top: .8rem }
 .pqa { margin-top: 2.2rem } .pqa h2 { margin-bottom: .4rem } .pqa details { border-bottom: 1px solid var(--line) } .pqa summary { padding: .85rem 0; font-weight: 600; cursor: pointer } .pqa details p { padding-bottom: 1rem; color: var(--soft) }
+/* Official figures and dates */
+.facts details { border: 1px solid var(--line); border-radius: 18px; margin-bottom: .9rem; overflow: hidden; background: #fff; transition: box-shadow .25s } .facts details[open] { box-shadow: var(--lift) }
+.facts summary { display: grid; grid-template-columns: 118px 1fr auto; gap: 1.1rem; align-items: center; cursor: pointer; list-style: none; padding-inline-end: 1.2rem } .facts summary::-webkit-details-marker { display: none } .facts summary .photo { height: 84px; width: 100%; border-radius: 0; object-fit: cover } .facts summary b { display: block; font-size: 1.1rem } .facts summary small { color: var(--soft); font-size: .9rem }
+.facts summary::after { content: "+"; font-size: 1.5rem; color: var(--red); transition: transform .25s } .facts details[open] summary::after { transform: rotate(45deg) } .facts details > div { padding: .3rem 1.3rem 1.2rem; scroll-margin-top: 190px }
+.facts > .mute { margin-top: 1.6rem } @media (max-width: 600px) { .facts summary { grid-template-columns: 84px 1fr auto; gap: .8rem; padding-inline-end: .9rem } .facts details > div { padding-inline: .8rem } }
 </style>
 </head>
 <body>
@@ -371,6 +376,7 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
 <section class="hero sub"><div class="wrap"><div class="panel"><h1>عقد إيجار: نفحص ونكتب وتوقّعون في المكتب</h1><p>لأصحاب البيوت والمستأجرين وأصحاب المصالح. كتابة العقد، فحص الملكية، الضمانات، تصديق التواقيع والإخلاء.</p><div class="actions"><a class="btn red" href="index.html#new-rent">تعبئة النموذج</a><a class="btn ghost" href="https://wa.me/972505669505?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%81%D8%AD%D8%B5%20%D8%AD%D9%82%D9%88%D9%82%D9%8A.%20%D8%B9%D9%82%D9%88%D8%AF%20%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1" target="_blank" rel="noopener">راسلنا في واتساب</a></div></div><img class="photo " src="../assets/img/keys.jpg" alt="مفاتيح بيت"></div></section>
 <section><div class="wrap page-grid">
   <article class="prose"><p class="intro">عقد من الإنترنت يبدو جيدًا إلى أن يتوقف الدفع أو يتسرّب السقف. نكتب عقدًا يناسب ملككم، نتحقق من هوية الأطراف ويوقّعون في المكتب.</p><h2>ما الذي نقوم به</h2><ul class="ticks"><li>كتابة عقد لبيت أو محل أو مخزن أو أرض</li><li>فحص عقد وصلك قبل التوقيع</li><li>التأكد أن المؤجّر يحق له التأجير فعلًا</li><li>كفلاء وسند دين وكفالة بنكية</li><li>التحقق من هوية الأطراف وتصديق التواقيع</li><li>رسالة إنذار ودعوى إخلاء</li></ul><h2>لماذا نصدّق التواقيع</h2><p>عقد إيجار سكني عادي لا يلزمه عادة تصديق كاتب عدل. ومع ذلك فإن التحقق من الهوية والتوقيع أمام محامٍ يصعّبان الادعاء لاحقًا "هذا ليس توقيعي".</p><h2>أرض غير مسجّلة في الطابو</h2><p>في بلدات كثيرة الملكية مشتركة بين إخوة أو غير مسجّلة بالكامل. قبل التأجير أو الاستثمار في الترميم نفحص تسلسل الملكية وموافقة الشركاء.</p><h2>قواعد من المفيد معرفتها</h2><ul class="ticks"><li>في الإيجار السكني يحدّد القانون سقفًا لأنواع معيّنة من الضمانات</li><li>الإيجار الطويل جدًا قد يستوجب التسجيل، وفترات التمديد تُحسب أيضًا</li></ul>
+    <h2 id="data">أرقام يجدر معرفتها</h2><div class="ptable" tabindex="0" role="group" aria-label="إيجار السكن"><table><thead><tr><th scope="col">الموضوع</th><th scope="col">بحسب القانون أو الموقع الرسمي</th></tr></thead><tbody><tr><th scope="row">ضمانات تكلّف المستأجر مالًا: نقد أو كفالة</th><td>حتى 3 أشهر إيجار أو إيجار ثلث المدة. يحدد الأقل</td></tr><tr><th scope="row">إعادة الضمانات</th><td>خلال 60 يومًا أو بعد تسديد الديون</td></tr></tbody></table></div><p class="mute">بحسب قانون الإيجار والإعارة. توجد استثناءات. المصادر: <a href="https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%A9%D7%90%D7%99%D7%9C%D7%94" target="_blank" rel="noopener">قانون الإيجار والإعارة</a></p><p><a href="data.html#rent">كل الأرقام والمواعيد</a></p>
     <p class="warn">قبل دخول الملك: صوّروا الحالة، سجّلوا قراءة العدادات وأرفقوها بالعقد.</p>
     <h2>أسئلة شائعة</h2><div class="faq"><details><summary>المستأجر توقف عن الدفع. هل أغيّر القفل؟</summary><p>لا يُنصح بذلك. هناك إجراء قانوني للإخلاء، والتصرف منفردًا قد يعرّضك لدعوى.</p></details><details><summary>هل يمكن فحص عقد دون الحضور؟</summary><p>نعم. ترسل العقد في الواتساب، وللتوقيع أمام محامٍ تحضر إلى المكتب.</p></details></div>
     <h2>مجالات قد تهمك أيضًا</h2><div class="related"><a href="../ar/notary.html">خدمات كاتب العدل</a><a href="../ar/inheritance-land.html">الميراث، الوصايا والأراضي</a><a href="../ar/child-savings.html">توفير لكل ولد</a></div>
@@ -605,6 +611,11 @@ document.querySelectorAll('[data-child]').forEach(function (f) {
     var pulse = function () { if (!document.hidden) fetch('/api/pulse', { headers: { 'X-Kabaha': 'client' } }).then(function (r) { return r.json(); }).then(function (x) { ['open', 'done'].forEach(function (k) { var e = document.getElementById('pulse-' + k); e.parentNode.hidden = !(x[k] > 0); e.textContent = x[k] || ''; }); }).catch(function () {}); };
     pulse(); setInterval(pulse, 60000);
   }
+})();
+/* A link to a group on the figures page opens that group. */
+(() => {
+  const show = () => { const el = /^#[a-z]+$/.test(location.hash) && document.querySelector('.facts ' + location.hash); if (el) { for (const d of document.querySelectorAll('.facts details')) d.open = d.contains(el); el.scrollIntoView(); } };
+  addEventListener('hashchange', show); show();
 })();
 </script>
 </body></html>

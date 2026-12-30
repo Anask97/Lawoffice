@@ -355,6 +355,11 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
 .prose ul:not(.ticks) { margin: .7rem 0; padding-inline-start: 1.2rem; display: grid; gap: .45rem } .prose ul:not(.ticks) li::marker { color: var(--red) }
 .ptable { overflow-x: auto; margin: 1rem 0; border-radius: 12px; box-shadow: 0 0 0 1px var(--line) } .ptable table { width: 100%; border-collapse: collapse; font-size: .95rem } .ptable :is(th, td) { padding: .65rem .9rem; text-align: start; vertical-align: top; line-height: 1.5 } .ptable thead th { background: var(--stone); font-weight: 700 } .ptable tbody tr { border-top: 1px solid var(--line) } .ptable tbody th { font-weight: 600; width: 34% } .ptable + p { margin-top: .8rem }
 .pqa { margin-top: 2.2rem } .pqa h2 { margin-bottom: .4rem } .pqa details { border-bottom: 1px solid var(--line) } .pqa summary { padding: .85rem 0; font-weight: 600; cursor: pointer } .pqa details p { padding-bottom: 1rem; color: var(--soft) }
+/* Official figures and dates */
+.facts details { border: 1px solid var(--line); border-radius: 18px; margin-bottom: .9rem; overflow: hidden; background: #fff; transition: box-shadow .25s } .facts details[open] { box-shadow: var(--lift) }
+.facts summary { display: grid; grid-template-columns: 118px 1fr auto; gap: 1.1rem; align-items: center; cursor: pointer; list-style: none; padding-inline-end: 1.2rem } .facts summary::-webkit-details-marker { display: none } .facts summary .photo { height: 84px; width: 100%; border-radius: 0; object-fit: cover } .facts summary b { display: block; font-size: 1.1rem } .facts summary small { color: var(--soft); font-size: .9rem }
+.facts summary::after { content: "+"; font-size: 1.5rem; color: var(--red); transition: transform .25s } .facts details[open] summary::after { transform: rotate(45deg) } .facts details > div { padding: .3rem 1.3rem 1.2rem; scroll-margin-top: 190px }
+.facts > .mute { margin-top: 1.6rem } @media (max-width: 600px) { .facts summary { grid-template-columns: 84px 1fr auto; gap: .8rem; padding-inline-end: .9rem } .facts details > div { padding-inline: .8rem } }
 </style>
 </head>
 <body>
@@ -371,6 +376,7 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
 <section class="hero sub"><div class="wrap"><div class="panel"><h1>مرافقة قانونية للشركات والمقاولين</h1><p>تأسيس شركات، عقود، علاقات عمل، جباية ديون ومرافقة شهرية ثابتة. محامٍ يعرف عملك قبل أن تحدث المشكلة.</p><div class="actions"><a class="btn red" href="index.html#new-company">تعبئة النموذج</a><a class="btn ghost" href="https://wa.me/972505669505?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%81%D8%AD%D8%B5%20%D8%AD%D9%82%D9%88%D9%82%D9%8A.%20%D9%85%D8%B1%D8%A7%D9%81%D9%82%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D9%8A%D9%86" target="_blank" rel="noopener">راسلنا في واتساب</a></div></div><img class="photo " src="../assets/img/business.jpg" alt="مصافحة"></div></section>
 <section><div class="wrap page-grid">
   <article class="prose"><p class="intro">المصالح التجارية الصغيرة والمتوسطة، وخاصة المقاولين، تواجه يوميًا عقودًا، عمّالًا، ديونًا ومناقصات. المرافقة القانونية الثابتة تساعد على منع المشكلة قبل أن تصبح دعوى.</p><h2>ما الذي نقدّمه</h2><ul class="ticks"><li>تأسيس شركة واتفاقيات بين الشركاء</li><li>عقود مع زبائن، مورّدين ومقاولين فرعيين</li><li>قانون العمل للمشغّلين: عقود، فصل ودفاع في الدعاوى</li><li>جباية الديون ورسائل التحذير</li><li>مرافقة شهرية ثابتة</li></ul><h2>للمقاولين بالذات</h2><p>نفهم عالم البناء من جهة العمّال ومن جهة الإصابات، ولهذا نعرف أين تكمن المخاطر عند المقاول: السلامة، العمّال، التأمين والعقود مع المقاول الرئيسي.</p>
+    <h2 id="data">أرقام يجدر معرفتها</h2><div class="ptable" tabindex="0" role="group" aria-label="المقاولون وأصحاب مشاريع البناء"><table><thead><tr><th scope="col">الموضوع</th><th scope="col">بحسب القانون أو الموقع الرسمي</th></tr></thead><tbody><tr><th scope="row">من يُعتبر طالب العمل</th><td>صاحب رخصة البناء. في عمل دون رخصة، صاحب العقار</td></tr><tr><th scope="row">قبل بدء البناء</th><td>خطة سلامة، مراقب سلامة، واتفاق مع المقاول يفصّل موارد السلامة</td></tr><tr><th scope="row">المراقب أبلغ عن خطر غير مقبول</th><td>تأكيد خطي خلال 48 ساعة أن الخطر عولج</td></tr><tr><th scope="row">إعفاء من واجبات طالب العمل</th><td>بيت خاص للسكن وترميم، ليس ضمن مصلحة</td></tr></tbody></table></div><p class="mute">القواعد الجديدة سارية منذ 16 تشرين الأول 2026. المصادر: <a href="https://www.gov.il/BlobFolder/news/construction-safety-orders/ar/safety-and-health_construction-safety-orders.pdf" target="_blank" rel="noopener">وزارة العمل، كتيّب السلامة في البناء</a></p><p><a href="data.html#build">كل الأرقام والمواعيد</a></p>
     <p class="warn">عقد جيد يُكتب قبل بداية العمل، لا بعد أن يتأخّر الدفع.</p>
     <h2>أسئلة شائعة</h2><div class="faq"><details><summary>كيف تعمل المرافقة الشهرية؟</summary><p>نتّفق مسبقًا على نطاق الخدمات، مثل فحص العقود والاستشارات الجارية ورسائل الجباية. يُحدَّد ذلك بحسب حجم المصلحة.</p></details></div>
     <h2>مجالات قد تهمك أيضًا</h2><div class="related"><a href="../ar/company-disputes.html">خلافات الشركات والشركاء</a><a href="../ar/import-trade.html">الاستيراد والتجارة الدولية</a><a href="../ar/aviation.html">الطيران والرحلات</a></div>
@@ -605,6 +611,11 @@ document.querySelectorAll('[data-child]').forEach(function (f) {
     var pulse = function () { if (!document.hidden) fetch('/api/pulse', { headers: { 'X-Kabaha': 'client' } }).then(function (r) { return r.json(); }).then(function (x) { ['open', 'done'].forEach(function (k) { var e = document.getElementById('pulse-' + k); e.parentNode.hidden = !(x[k] > 0); e.textContent = x[k] || ''; }); }).catch(function () {}); };
     pulse(); setInterval(pulse, 60000);
   }
+})();
+/* A link to a group on the figures page opens that group. */
+(() => {
+  const show = () => { const el = /^#[a-z]+$/.test(location.hash) && document.querySelector('.facts ' + location.hash); if (el) { for (const d of document.querySelectorAll('.facts details')) d.open = d.contains(el); el.scrollIntoView(); } };
+  addEventListener('hashchange', show); show();
 })();
 </script>
 </body></html>

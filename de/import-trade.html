@@ -355,6 +355,11 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
 .prose ul:not(.ticks) { margin: .7rem 0; padding-inline-start: 1.2rem; display: grid; gap: .45rem } .prose ul:not(.ticks) li::marker { color: var(--red) }
 .ptable { overflow-x: auto; margin: 1rem 0; border-radius: 12px; box-shadow: 0 0 0 1px var(--line) } .ptable table { width: 100%; border-collapse: collapse; font-size: .95rem } .ptable :is(th, td) { padding: .65rem .9rem; text-align: start; vertical-align: top; line-height: 1.5 } .ptable thead th { background: var(--stone); font-weight: 700 } .ptable tbody tr { border-top: 1px solid var(--line) } .ptable tbody th { font-weight: 600; width: 34% } .ptable + p { margin-top: .8rem }
 .pqa { margin-top: 2.2rem } .pqa h2 { margin-bottom: .4rem } .pqa details { border-bottom: 1px solid var(--line) } .pqa summary { padding: .85rem 0; font-weight: 600; cursor: pointer } .pqa details p { padding-bottom: 1rem; color: var(--soft) }
+/* Official figures and dates */
+.facts details { border: 1px solid var(--line); border-radius: 18px; margin-bottom: .9rem; overflow: hidden; background: #fff; transition: box-shadow .25s } .facts details[open] { box-shadow: var(--lift) }
+.facts summary { display: grid; grid-template-columns: 118px 1fr auto; gap: 1.1rem; align-items: center; cursor: pointer; list-style: none; padding-inline-end: 1.2rem } .facts summary::-webkit-details-marker { display: none } .facts summary .photo { height: 84px; width: 100%; border-radius: 0; object-fit: cover } .facts summary b { display: block; font-size: 1.1rem } .facts summary small { color: var(--soft); font-size: .9rem }
+.facts summary::after { content: "+"; font-size: 1.5rem; color: var(--red); transition: transform .25s } .facts details[open] summary::after { transform: rotate(45deg) } .facts details > div { padding: .3rem 1.3rem 1.2rem; scroll-margin-top: 190px }
+.facts > .mute { margin-top: 1.6rem } @media (max-width: 600px) { .facts summary { grid-template-columns: 84px 1fr auto; gap: .8rem; padding-inline-end: .9rem } .facts details > div { padding-inline: .8rem } }
 </style>
 </head>
 <body>
@@ -371,6 +376,7 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
 <section class="hero sub"><div class="wrap"><div class="panel"><h1>Handel mit Israel: Verträge, die über Grenzen hinweg schützen</h1><p>Liefer- und Vertriebsverträge, mangelhafte Ware, Verzug und offene Rechnungen.</p><div class="actions"><a class="btn red" href="#intake">Anliegen schildern</a><a class="btn ghost" href="https://wa.me/972505669505?text=Guten%20Tag%2C%20ich%20habe%20eine%20rechtliche%20Frage.%20Import%20und%20internationaler%20Handel" target="_blank" rel="noopener">Per WhatsApp schreiben</a></div></div><img class="photo " src="../assets/img/port.jpg" alt="Container im Hafen"></div></section><section class="stone" id="manager"><div class="wrap"><div class="team one"><div class="lead"><img class="face" src="../assets/img/team-anas.jpg" alt="Anas Kabha" loading="lazy"><h3>Anas Kabha</h3><p class="role">Leiter Handel, Import, Unternehmen und Übersetzungen</p><p>Betreut Handel und Import, Unternehmensservice, Übersetzungen und Luftfahrt von der ersten Anfrage bis zur Übergabe. Die Rechtsberatung erfolgt durch die Anwälte der Kanzlei.</p></div></div></div></section>
 <section><div class="wrap page-grid">
   <article class="prose"><p class="intro">Die meisten Handelsstreitigkeiten beginnen vor dem Versand: eine Bestellung ohne klare Bedingungen, eine Anzahlung ohne Sicherheit oder ein Vertrag ohne Gerichtsstand.</p><h2>Das übernehmen wir</h2><ul class="ticks"><li>Liefer-, Vertriebs- und Alleinvertriebsverträge</li><li>Mangelhafte, fehlende oder nicht gelieferte Ware</li><li>Zahlungsbedingungen, Anzahlungen und Incoterms</li><li>Streit mit Zollagenten, Spediteuren oder Versicherern</li><li>Einzug von Forderungen gegen Kunden in Israel</li></ul><h2>Vor der ersten Zahlung klären</h2><ul class="ticks"><li>Wer genau Vertragspartner ist</li><li>Spezifikation, Normen und Prüfung</li><li>Wann die Gefahr übergeht</li><li>Anwendbares Recht und Gerichtsstand</li></ul>
+    
     <p class="warn">Bei mangelhafter Ware: fotografieren, Verpackung aufbewahren und den Lieferanten sofort schriftlich informieren.</p>
     <h2>Häufige Fragen</h2><div class="faq"><details><summary>Können Sie eine Forderung gegen eine israelische Firma einziehen?</summary><p>Wir prüfen Vertrag und Rechnungen, mahnen und klagen in Israel, wenn es dafür eine Grundlage gibt.</p></details></div>
     <h2>Weitere Leistungen</h2><div class="related"><a href="../de/company-disputes.html">Gesellschafter- und Partnerstreit</a><a href="../de/aviation.html">Flüge und Luftfahrt</a></div>
@@ -605,6 +611,11 @@ document.querySelectorAll('[data-child]').forEach(function (f) {
     var pulse = function () { if (!document.hidden) fetch('/api/pulse', { headers: { 'X-Kabaha': 'client' } }).then(function (r) { return r.json(); }).then(function (x) { ['open', 'done'].forEach(function (k) { var e = document.getElementById('pulse-' + k); e.parentNode.hidden = !(x[k] > 0); e.textContent = x[k] || ''; }); }).catch(function () {}); };
     pulse(); setInterval(pulse, 60000);
   }
+})();
+/* A link to a group on the figures page opens that group. */
+(() => {
+  const show = () => { const el = /^#[a-z]+$/.test(location.hash) && document.querySelector('.facts ' + location.hash); if (el) { for (const d of document.querySelectorAll('.facts details')) d.open = d.contains(el); el.scrollIntoView(); } };
+  addEventListener('hashchange', show); show();
 })();
 </script>
 </body></html>

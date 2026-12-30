@@ -355,6 +355,11 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
 .prose ul:not(.ticks) { margin: .7rem 0; padding-inline-start: 1.2rem; display: grid; gap: .45rem } .prose ul:not(.ticks) li::marker { color: var(--red) }
 .ptable { overflow-x: auto; margin: 1rem 0; border-radius: 12px; box-shadow: 0 0 0 1px var(--line) } .ptable table { width: 100%; border-collapse: collapse; font-size: .95rem } .ptable :is(th, td) { padding: .65rem .9rem; text-align: start; vertical-align: top; line-height: 1.5 } .ptable thead th { background: var(--stone); font-weight: 700 } .ptable tbody tr { border-top: 1px solid var(--line) } .ptable tbody th { font-weight: 600; width: 34% } .ptable + p { margin-top: .8rem }
 .pqa { margin-top: 2.2rem } .pqa h2 { margin-bottom: .4rem } .pqa details { border-bottom: 1px solid var(--line) } .pqa summary { padding: .85rem 0; font-weight: 600; cursor: pointer } .pqa details p { padding-bottom: 1rem; color: var(--soft) }
+/* Official figures and dates */
+.facts details { border: 1px solid var(--line); border-radius: 18px; margin-bottom: .9rem; overflow: hidden; background: #fff; transition: box-shadow .25s } .facts details[open] { box-shadow: var(--lift) }
+.facts summary { display: grid; grid-template-columns: 118px 1fr auto; gap: 1.1rem; align-items: center; cursor: pointer; list-style: none; padding-inline-end: 1.2rem } .facts summary::-webkit-details-marker { display: none } .facts summary .photo { height: 84px; width: 100%; border-radius: 0; object-fit: cover } .facts summary b { display: block; font-size: 1.1rem } .facts summary small { color: var(--soft); font-size: .9rem }
+.facts summary::after { content: "+"; font-size: 1.5rem; color: var(--red); transition: transform .25s } .facts details[open] summary::after { transform: rotate(45deg) } .facts details > div { padding: .3rem 1.3rem 1.2rem; scroll-margin-top: 190px }
+.facts > .mute { margin-top: 1.6rem } @media (max-width: 600px) { .facts summary { grid-template-columns: 84px 1fr auto; gap: .8rem; padding-inline-end: .9rem } .facts details > div { padding-inline: .8rem } }
 </style>
 </head>
 <body>
@@ -371,6 +376,7 @@ html[data-server=desk] #home, html[data-server=desk] .help { display: none }
 <section class="hero sub"><div class="wrap"><div class="panel"><h1>İsrail noteri: İsrail ve Türkiye için onaylı belgeler</h1><p>İmza onayı, çeviri onayı, aslı gibidir onayı, beyanlar ve vekâletnameler.</p><div class="actions"><a class="btn red" href="#intake">Konunuzu anlatın</a><a class="btn ghost" href="https://wa.me/972505669505?text=Merhaba%2C%20hukuki%20bir%20konuda%20bilgi%20almak%20istiyorum.%20Noter%20hizmetleri" target="_blank" rel="noopener">WhatsApp’tan yazın</a></div></div><img class="photo " src="../assets/img/hero.jpg" alt="Belge imzalama"></div></section>
 <section><div class="wrap page-grid">
   <article class="prose"><p class="intro">Belgenin ve sizden istenen yazının fotoğrafını gönderin. Hangi onayın gerektiğini ve yanınızda ne getireceğinizi söyleyelim.</p><h2>Noter neler yapar</h2><ul class="ticks"><li>İmza ve vekâletname onayı</li><li>Çeviri onayı</li><li>Aslına uygun kopya onayı</li><li>Noter önünde beyan</li><li>Yurt dışı emekliliği gibi işlemler için yaşam belgesi</li></ul><h2>Belgenin yurt dışında kullanımı</h2><p>Apostil, belgeyi Türkiye ve Almanya dahil sözleşmeye taraf ülkelerde kullanım için onaylar. İsrail noter belgelerinde mahkeme, resmi belgelerde Dışişleri Bakanlığı üzerinden alınır.</p><h2>Yanınızda getirin</h2><ul class="ticks"><li>Geçerli kimlik veya pasaport</li><li>Belgenin aslı</li><li>Belgeyi isteyen kurumun yazısı</li><li>İmza onayı gerekiyorsa imzalanmamış belge</li></ul>
+    
     <p class="warn">Önceden imzalamayın. Kimliğinizi gösterip noterin önünde imzalarsınız.</p>
     <h2>Sık sorulan sorular</h2><div class="faq"><details><summary>Her dilde çeviri onaylıyor musunuz?</summary><p>İsrail noteri yalnızca iki dile de hâkimse çeviriyi onaylayabilir. Bizde bu diller İbranice, Arapça, İngilizce ve Almancadır. Türkçe için dışarıdan bir çevirmenle çalışıyoruz; çevirmen noter önünde çeviri hakkında beyanda bulunur. Belgeyi alacak kurumun bunu kabul edip etmediğini önce kontrol ederiz.</p></details></div>
     <h2>Diğer hizmetler</h2><div class="related"><a href="../tr/rental-contracts.html">Kira sözleşmeleri</a></div>
@@ -605,6 +611,11 @@ document.querySelectorAll('[data-child]').forEach(function (f) {
     var pulse = function () { if (!document.hidden) fetch('/api/pulse', { headers: { 'X-Kabaha': 'client' } }).then(function (r) { return r.json(); }).then(function (x) { ['open', 'done'].forEach(function (k) { var e = document.getElementById('pulse-' + k); e.parentNode.hidden = !(x[k] > 0); e.textContent = x[k] || ''; }); }).catch(function () {}); };
     pulse(); setInterval(pulse, 60000);
   }
+})();
+/* A link to a group on the figures page opens that group. */
+(() => {
+  const show = () => { const el = /^#[a-z]+$/.test(location.hash) && document.querySelector('.facts ' + location.hash); if (el) { for (const d of document.querySelectorAll('.facts details')) d.open = d.contains(el); el.scrollIntoView(); } };
+  addEventListener('hashchange', show); show();
 })();
 </script>
 </body></html>

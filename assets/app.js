@@ -213,3 +213,8 @@ document.querySelectorAll('[data-child]').forEach(function (f) {
     pulse(); setInterval(pulse, 60000);
   }
 })();
+/* A link to a group on the figures page opens that group. */
+(() => {
+  const show = () => { const el = /^#[a-z]+$/.test(location.hash) && document.querySelector('.facts ' + location.hash); if (el) { for (const d of document.querySelectorAll('.facts details')) d.open = d.contains(el); el.scrollIntoView(); } };
+  addEventListener('hashchange', show); show();
+})();
